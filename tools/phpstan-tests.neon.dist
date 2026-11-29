@@ -1,0 +1,12 @@
+parameters:
+	level: 1 # from 0 to 7
+	paths:
+		- %currentWorkingDirectory%/tests
+	bootstrapFiles:
+		- %currentWorkingDirectory%/vendor/autoload.php
+	symfony:
+		containerXmlPath: ../var/cache/test/App_KernelTestDebugContainer.xml
+		consoleApplicationLoader: ../bin/phpstan/console-loader.php
+	doctrine:
+		objectManagerLoader: ../bin/phpstan/doctrine-orm-bootstrap.php
+	inferPrivatePropertyTypeFromConstructor: true

@@ -1,0 +1,427 @@
+﻿[
+    {
+        "epic":  1,
+        "summary":  "[BE] Cài đặt Laravel Sanctum và cấu hình API Gateway",
+        "desc":  "🎯 GIÁ TRỊ KINH DOANH:\nCung cấp nền tảng xác thực token-based cho toàn bộ ứng dụng mobile. Không có bước này, Flutter app không thể giao tiếp bảo mật với backend.\n\n✅ KẾT QUẢ MONG ĐỢI:\n- Package laravel/sanctum được cài đặt và cấu hình\n- Migration personal_access_tokens đã chạy thành công\n- Middleware auth:sanctum hoạt động trên nhóm route /api/v1/*\n- Route group /api/v1/ trả về JSON chuẩn với error handling thống nhất\n- File routes/api_v1.php được tạo và đăng ký trong RouteServiceProvider\n\n🔧 CHI TIẾT KỸ THUẬT:\n- composer require laravel/sanctum\n- php artisan vendor:publish --provider=Laravel\\Sanctum\\SanctumServiceProvider\n- Tạo base ApiController với response helper: success(), error(), paginated()"
+    },
+    {
+        "epic":  1,
+        "summary":  "[BE] API Đăng nhập Học viên — Email và Mật khẩu",
+        "desc":  "🎯 GIÁ TRỊ KINH DOANH:\nHọc viên có thể đăng nhập từ điện thoại để truy cập khóa học, xem lịch, vào lớp trực tuyến mọi lúc mọi nơi — tương tự Coursera/Udemy.\n\n✅ KẾT QUẢ MONG ĐỢI:\n- POST /api/v1/auth/login nhận email + password\n- Kiểm tra table_center_leads trước, fallback table_sinhvien (giống CenterAuthController::login)\n- Auto-upgrade lead sang student nếu đã converted\n- Trả về: Sanctum token, user info (tên, email, avatar, mã SV), role=student\n- Lỗi 401 nếu sai mật khẩu, 404 nếu không tìm thấy tài khoản\n\n🎨 JSON RESPONSE MẪU:\n{\"success\": true, \"data\": {\"token\": \"xxx\", \"user\": {\"name\": \"Nguyễn Văn A\", \"email\": \"a@vku.udn.vn\", \"role\": \"student\", \"avatar\": null}, \"expires_at\": \"2026-05-25T00:00:00Z\"}}"
+    },
+    {
+        "epic":  1,
+        "summary":  "[BE] API Đăng nhập Giảng viên — Email và Mật khẩu",
+        "desc":  "🎯 GIÁ TRỊ KINH DOANH:\nGiảng viên đăng nhập từ điện thoại để xem lịch dạy, vào lớp WebRTC, điểm danh, chấm bài — không cần mở laptop.\n\n✅ KẾT QUẢ MONG ĐỢI:\n- Cùng endpoint POST /api/v1/auth/login nhưng auto-detect role\n- Kiểm tra table_giangvien theo email\n- Trả về: token, thông tin GV (họ tên, chức danh, email), role=teacher\n- Phân quyền rõ ràng: GV không truy cập API HV và ngược lại\n\n🎨 JSON RESPONSE MẪU:\n{\"success\": true, \"data\": {\"token\": \"xxx\", \"user\": {\"name\": \"TS. Trần Văn B\", \"email\": \"b@vku.udn.vn\", \"role\": \"teacher\", \"title\": \"Tiến sĩ\"}, \"expires_at\": \"...\"}}"
+    },
+    {
+        "epic":  1,
+        "summary":  "[BE] API Đăng xuất, Làm mới Token và Thông tin User",
+        "desc":  "🎯 GIÁ TRỊ KINH DOANH:\nBảo mật phiên đăng nhập, cho phép user xem thông tin cá nhân, đảm bảo token hết hạn được làm mới tự động.\n\n✅ KẾT QUẢ MONG ĐỢI:\n- POST /api/v1/auth/logout — revoke token hiện tại\n- POST /api/v1/auth/refresh — cấp token mới, revoke token cũ\n- GET /api/v1/auth/me — trả thông tin user đang đăng nhập (tên, email, role, avatar, thống kê)\n- Token có thời hạn 30 ngày, tự động refresh khi còn 7 ngày"
+    },
+    {
+        "epic":  1,
+        "summary":  "[BE] Migration và API Lưu FCM Device Token",
+        "desc":  "🎯 GIÁ TRỊ KINH DOANH:\nNền tảng để gửi push notification đến đúng thiết bị của học viên/giảng viên khi có buổi học mới, bài tập, thông báo.\n\n✅ KẾT QUẢ MONG ĐỢI:\n- Migration tạo bảng table_center_device_tokens (id, user_type, user_id, device_token, platform, created_at)\n- POST /api/v1/auth/device-token — lưu/cập nhật FCM token khi login\n- DELETE /api/v1/auth/device-token — xóa khi logout\n- Hỗ trợ nhiều thiết bị cho 1 user"
+    },
+    {
+        "epic":  1,
+        "summary":  "[BE] API Đăng nhập bằng Google và Apple (Social Login)",
+        "desc":  "🎯 GIÁ TRỊ KINH DOANH:\nGiảm ma sát đăng nhập, tăng tỷ lệ chuyển đổi người dùng mới — chuẩn Coursera/Udemy đều hỗ trợ Social Login.\n\n✅ KẾT QUẢ MONG ĐỢI:\n- POST /api/v1/auth/social — nhận provider (google/apple) + id_token\n- Verify token với Google/Apple server\n- Tự động tạo tài khoản lead nếu chưa có, hoặc link với tài khoản hiện tại\n- Trả về Sanctum token giống login thường"
+    },
+    {
+        "epic":  6,
+        "summary":  "[FL] Khởi tạo dự án Flutter và cấu hình Dependencies",
+        "desc":  "🎯 GIÁ TRỊ KINH DOANH:\nNền tảng kỹ thuật vững chắc cho toàn bộ quá trình phát triển app. Cấu trúc rõ ràng giúp 3 dev làm việc song song hiệu quả.\n\n✅ KẾT QUẢ MONG ĐỢI:\n- flutter create với cấu hình Android (minSdk 24) + iOS (15.0)\n- Dependencies: flutter_riverpod, dio, go_router, flutter_secure_storage, cached_network_image, shimmer, livekit_client, chewie, firebase_messaging, url_launcher, fl_chart\n- Folder structure feature-based: core/, features/auth/, features/hv/, features/gv/, features/shared/, shared/widgets/\n- .env config cho API base URL\n- CI/CD config cơ bản (GitHub Actions)"
+    },
+    {
+        "epic":  6,
+        "summary":  "[FL] Thiết kế Design System — Theme, Màu sắc, Typography",
+        "desc":  "🎯 GIÁ TRỊ KINH DOANH:\nGiao diện đồng bộ, chuyên nghiệp như Coursera/Udemy. Design system giúp dev tạo UI nhanh và nhất quán.\n\n✅ KẾT QUẢ MONG ĐỢI:\n- AppColors: Primary Indigo #6366F1, Secondary EDURA Green #22C55E, Surface #F8FAFC, Dark surface #0F172A, Error #EF4444, Warning #F59E0B\n- AppTypography: Inter (body), Plus Jakarta Sans (headings) từ Google Fonts\n- AppTheme: Light + Dark ThemeData hoàn chỉnh\n- Các widget tokens: borderRadius 16px, shadows, spacing 4/8/12/16/24\n- Component library: EduraButton, EduraCard, EduraChip, EduraBadge\n\n🎨 UI/UX:\nTham khảo màu sắc Coursera (xanh dương chủ đạo) kết hợp Udemy (tím) — tạo bản sắc riêng EDURA với Indigo làm chủ đạo."
+    },
+    {
+        "epic":  6,
+        "summary":  "[FL] Cấu hình Dio HTTP Client và Auth Interceptor",
+        "desc":  "🎯 GIÁ TRỊ KINH DOANH:\nMọi request API đều được tự động gắn token, xử lý lỗi thống nhất, và refresh token khi hết hạn — user không bị đăng xuất bất ngờ.\n\n✅ KẾT QUẢ MONG ĐỢI:\n- ApiClient class wrapping Dio với base URL từ .env\n- AuthInterceptor: tự động gắn Bearer token vào mọi request\n- TokenRefreshInterceptor: khi nhận 401, tự gọi /auth/refresh rồi retry request\n- ErrorInterceptor: parse lỗi API thành AppException thân thiện\n- Logging interceptor cho debug mode\n- Token lưu trong flutter_secure_storage (mã hóa)"
+    },
+    {
+        "epic":  6,
+        "summary":  "[FL] Cấu hình GoRouter — Điều hướng theo Vai trò",
+        "desc":  "🎯 GIÁ TRỊ KINH DOANH:\nĐiều hướng thông minh: login tự detect vai trò, HV thấy giao diện HV, GV thấy giao diện GV. Deep link từ notification hoạt động chính xác.\n\n✅ KẾT QUẢ MONG ĐỢI:\n- GoRouter với route guards: chưa login ra LoginScreen, role=student ra HV shell, role=teacher ra GV shell\n- Nested navigation cho bottom tabs (mỗi tab giữ stack riêng)\n- Deep link routes: /session/:id, /course/:id, /homework/:id\n- Transition animations mượt mà giữa các màn hình\n- Redirect logic khi token hết hạn"
+    },
+    {
+        "epic":  6,
+        "summary":  "[FL] Màn hình Đăng nhập — Login Screen",
+        "desc":  "🎯 GIÁ TRỊ KINH DOANH:\nẤn tượng đầu tiên của user với app. Giao diện login đẹp, chuyên nghiệp tạo niềm tin và tăng tỷ lệ đăng nhập.\n\n✅ KẾT QUẢ MONG ĐỢI:\n- Gradient background (Indigo tối) + Logo EDURA animated\n- Form email + password với validation realtime\n- Nút Đăng nhập với loading state\n- Nút đăng nhập Google + Apple (Social Login)\n- Link Quên mật khẩu\n- Auto-detect role sau login, navigate đến shell phù hợp\n- Hỗ trợ đăng nhập sinh trắc học (Face ID / Fingerprint) cho lần sau\n- Remember me checkbox\n\n🎨 UI/UX:\nTham khảo màn hình login Coursera: nền gradient tối, logo trắng ở trên, form ở giữa, social buttons ở dưới. Thêm animation fade-in cho các element."
+    },
+    {
+        "epic":  6,
+        "summary":  "[FL] Bottom Navigation Shells — Học viên và Giảng viên",
+        "desc":  "🎯 GIÁ TRỊ KINH DOANH:\nKhung navigation chính của app, quyết định trải nghiệm điều hướng hàng ngày của user.\n\n✅ KẾT QUẢ MONG ĐỢI:\n- HV Shell: 5 tabs — Trang chủ, Học tập, Lịch, Thông báo, Tôi\n- GV Shell: 5 tabs — Trang chủ, Lớp học, TKB, Thông báo, Tôi\n- Animated bottom nav bar với icon + label\n- Badge đỏ trên tab Thông báo (số chưa đọc)\n- Floating Action Button \u0027Vào học\u0027 khi có buổi live đang diễn ra\n- Mỗi tab giữ navigation stack riêng (không reset khi chuyển tab)\n\n🎨 UI/UX:\nKiểu Coursera: bottom bar trắng/đen (theo theme), icon Material 3 filled khi active, outlined khi inactive. Badge pulsing animation."
+    },
+    {
+        "epic":  6,
+        "summary":  "[FL] Màn hình Onboarding — Giới thiệu App cho User mới",
+        "desc":  "🎯 GIÁ TRỊ KINH DOANH:\nUser mới hiểu ngay app làm gì, chọn lĩnh vực quan tâm — giúp cá nhân hóa nội dung từ đầu (như Coursera hỏi mục tiêu học tập).\n\n✅ KẾT QUẢ MONG ĐỢI:\n- 3-4 slides giới thiệu: Học mọi lúc, Lớp trực tuyến, Chứng chỉ, Khóa miễn phí\n- Mỗi slide có illustration + title + subtitle\n- Nút Bỏ qua + Nút Tiếp\n- Slide cuối: chọn lĩnh vực quan tâm (CNTT, Ngoại ngữ, Kinh doanh...)\n- Chỉ hiện lần đầu tiên mở app\n- Smooth page transition animation\n\n🎨 UI/UX:\nTham khảo Duolingo onboarding: illustration lớn, text ngắn gọn, màu sắc tươi sáng, progress dots ở dưới."
+    },
+    {
+        "epic":  2,
+        "summary":  "[BE] API Dashboard Học viên — Tổng quan và Tiếp tục học",
+        "desc":  "🎯 GIÁ TRỊ KINH DOANH:\nMàn hình đầu tiên HV thấy khi mở app. Dashboard thông minh giúp HV biết ngay cần làm gì tiếp theo — giống trang chủ Coursera.\n\n✅ KẾT QUẢ MONG ĐỢI:\n- GET /api/v1/hv/dashboard trả JSON gồm:\n  + continueLesson: bài học gần nhất chưa hoàn thành (tên, thumbnail, progress %)\n  + upcomingSessions: 3 buổi học sắp tới (tên lớp, giờ, platform, countdown)\n  + stats: {totalCourses, completedLessons, pendingQuizzes, certificates}\n  + streakDays: số ngày học liên tiếp\n  + pendingHomework: bài tập sắp hết hạn\n- Gọi HocVienDashboardHandler::getDashboardData()\n\n🎨 JSON RESPONSE MẪU:\n{\"continueLesson\": {\"id\": 45, \"title\": \"Bài 3: Cấu trúc dữ liệu\", \"progress\": 65, \"thumbnail\": \"...\"}, \"upcomingSessions\": [...], \"stats\": {\"totalCourses\": 3, \"completedLessons\": 28}, \"streakDays\": 5}"
+    },
+    {
+        "epic":  2,
+        "summary":  "[BE] API Danh sách Khóa học đang theo học",
+        "desc":  "🎯 GIÁ TRỊ KINH DOANH:\nHV xem nhanh tất cả khóa đang học, tiến độ từng khóa — giống tab My Learning của Udemy.\n\n✅ KẾT QUẢ MONG ĐỢI:\n- GET /api/v1/hv/courses trả danh sách khóa học đã đăng ký\n- Mỗi khóa: id, tên, thumbnail, tên chương trình, progress %, số bài đã học/tổng, danh sách lớp\n- Hỗ trợ query params: sort (newest/progress/name), search\n- Gọi HocVienKhoaHocHandler::getDanhSachKhoaHoc()"
+    },
+    {
+        "epic":  2,
+        "summary":  "[BE] API Chi tiết Khóa học — Thông tin, Đánh giá, Chương trình",
+        "desc":  "🎯 GIÁ TRỊ KINH DOANH:\nHV xem đầy đủ thông tin khóa: nội dung, giảng viên, đánh giá, tiến độ — giống trang course detail Udemy.\n\n✅ KẾT QUẢ MONG ĐỢI:\n- GET /api/v1/hv/courses/{id} trả chi tiết khóa gồm:\n  + course: tên, mô tả, thumbnail, học phí, trạng thái\n  + programs: danh sách chương trình liên quan\n  + classes: lớp đang ghi danh (progress, GV, sessions)\n  + reviews: đánh giá (avg rating, rating counts, comments)\n  + isWishlisted: đã yêu thích chưa\n- Gọi HocVienKhoaHocHandler::getChiTietKhoaHoc()"
+    },
+    {
+        "epic":  2,
+        "summary":  "[BE] API Danh sách Lớp học và Nội dung Curriculum",
+        "desc":  "🎯 GIÁ TRỊ KINH DOANH:\nHV truy cập curriculum theo cấu trúc chapter/lesson — giống accordion nội dung khóa học Udemy.\n\n✅ KẾT QUẢ MONG ĐỢI:\n- GET /api/v1/hv/classes — danh sách lớp đang học\n- GET /api/v1/hv/classes/{id}/learn — curriculum đầy đủ:\n  + chapters: [{title, lessons: [{id, title, type (video/pdf/quiz), duration, completed}]}]\n  + progressIds: danh sách lesson đã hoàn thành\n  + taiLieu: tài liệu đính kèm\n- Gọi HocVienKhoaHocHandler::getVaoHocData()"
+    },
+    {
+        "epic":  2,
+        "summary":  "[BE] API Cập nhật Tiến độ Học tập",
+        "desc":  "🎯 GIÁ TRỊ KINH DOANH:\nĐồng bộ tiến độ giữa app và web. HV thấy progress bar tăng — tạo động lực học (giống Coursera progress tracking).\n\n✅ KẾT QUẢ MONG ĐỢI:\n- POST /api/v1/hv/progress nhận: content_type, content_id, completed (boolean)\n- Lưu/cập nhật table_center_progress\n- Trả về: progress mới của lớp (%), tổng bài đã hoàn thành\n- Trigger cập nhật streak nếu chưa học hôm nay"
+    },
+    {
+        "epic":  2,
+        "summary":  "[BE] API Lịch học Tháng và Tuần — Học viên",
+        "desc":  "🎯 GIÁ TRỊ KINH DOANH:\nHV xem lịch học trên calendar, biết khi nào có buổi để chuẩn bị — giống Coursera schedule view.\n\n✅ KẾT QUẢ MONG ĐỢI:\n- GET /api/v1/hv/schedule?month=2026-04 — sessions trong tháng\n- GET /api/v1/hv/schedule/week — sessions tuần hiện tại\n- Mỗi session: id, tên lớp, ngày, giờ bắt đầu/kết thúc, platform (webrtc/zoom/meet), meeting_url, trạng thái (upcoming/live/ended)\n- Có field isLive: true nếu buổi đang diễn ra"
+    },
+    {
+        "epic":  2,
+        "summary":  "[BE] API Thông báo Học viên — Danh sách và Đánh dấu đọc",
+        "desc":  "🎯 GIÁ TRỊ KINH DOANH:\nHV nhận thông báo về buổi học, bài tập, quiz kịp thời — không bỏ lỡ deadline.\n\n✅ KẾT QUẢ MONG ĐỢI:\n- GET /api/v1/hv/notifications — phân trang, sorted theo ngày, trả unread_count\n- POST /api/v1/hv/notifications/{id}/read — đánh dấu đã đọc\n- Mỗi notification: id, title, body, type (session/homework/quiz/system), related_id, read_at, created_at\n- Type giúp app navigate đúng màn hình khi tap"
+    },
+    {
+        "epic":  2,
+        "summary":  "[BE] API Hồ sơ cá nhân, Điểm danh và Chứng chỉ — HV",
+        "desc":  "🎯 GIÁ TRỊ KINH DOANH:\nHV xem và cập nhật thông tin, kiểm tra điểm danh, tải chứng chỉ — tất cả trên điện thoại.\n\n✅ KẾT QUẢ MONG ĐỢI:\n- GET /api/v1/hv/profile — thông tin cá nhân (tên, email, SĐT, avatar)\n- PUT /api/v1/hv/profile — cập nhật (hỗ trợ upload avatar)\n- GET /api/v1/hv/attendance — điểm danh theo lớp\n- GET /api/v1/hv/certificates — danh sách chứng chỉ (tên khóa, ngày cấp, download URL)"
+    },
+    {
+        "epic":  2,
+        "summary":  "[BE] API Bài tập và Quiz — Học viên",
+        "desc":  "🎯 GIÁ TRỊ KINH DOANH:\nHV làm quiz và nộp bài tập trực tiếp trên điện thoại — giống Coursera graded assignments.\n\n✅ KẾT QUẢ MONG ĐỢI:\n- GET /api/v1/hv/homework — danh sách bài tập (tên, lớp, deadline, trạng thái nộp/chưa, điểm)\n- POST /api/v1/hv/homework/{id}/submit — nộp bài (multipart file upload)\n- GET /api/v1/hv/quizzes — danh sách quiz\n- GET /api/v1/hv/quizzes/{id} — chi tiết quiz + câu hỏi\n- POST /api/v1/hv/quizzes/{id}/submit — nộp bài quiz"
+    },
+    {
+        "epic":  2,
+        "summary":  "[BE] API Danh sách Recordings và Stream URL — HV",
+        "desc":  "🎯 GIÁ TRỊ KINH DOANH:\nHV xem lại buổi học đã ghi — không bỏ lỡ nội dung nếu vắng mặt. Giống Coursera lecture recordings.\n\n✅ KẾT QUẢ MONG ĐỢI:\n- GET /api/v1/hv/recordings/{lhpId} — recordings của lớp (tên buổi, ngày, thời lượng, dung lượng)\n- GET /api/v1/hv/recordings/stream/{id} — trả stream URL hoặc signed URL\n- Hỗ trợ cả R2, Google Drive, local storage\n- Bảo mật: chỉ HV đã ghi danh mới xem được"
+    },
+    {
+        "epic":  7,
+        "summary":  "[FL] Màn hình Dashboard Học viên — Trang chủ",
+        "desc":  "🎯 GIÁ TRỊ KINH DOANH:\nMàn hình quan trọng nhất — HV mở app và biết ngay cần làm gì. Quyết định tỷ lệ quay lại app hàng ngày.\n\n✅ KẾT QUẢ MONG ĐỢI:\n- Hero Card \u0027Tiếp tục học\u0027: thumbnail bài + progress bar + nút Tiếp tục (giống Coursera)\n- Section \u0027Buổi học sắp tới\u0027: horizontal scroll cards với countdown timer, platform badge (WebRTC xanh/Zoom xanh dương), nút Vào học nổi bật\n- Section \u0027Chuỗi học tập\u0027: icon lửa + số ngày streak + animation (giống Duolingo)\n- Quick Stats: 4 metric cards (Khóa học, Bài đã học, Quiz chờ, Chứng chỉ)\n- Section \u0027Khóa miễn phí\u0027: horizontal carousel\n- Pull-to-refresh + Skeleton loading\n\n🎨 UI/UX:\nLayout tham khảo Coursera home: hero card lớn trên cùng, sections với tiêu đề + See all link, spacing nhất quán 16px."
+    },
+    {
+        "epic":  7,
+        "summary":  "[FL] Màn hình Danh sách Khóa học của tôi — My Learning",
+        "desc":  "🎯 GIÁ TRỊ KINH DOANH:\nHV truy cập nhanh tất cả khóa đang học — giống tab My Learning của Udemy.\n\n✅ KẾT QUẢ MONG ĐỢI:\n- 2 tabs: \u0027Đang học\u0027 và \u0027Khám phá\u0027 (catalog)\n- Course card: thumbnail 16:9, tên khóa, tên chương trình, GV, linear progress bar (màu gradient xanh)\n- Filter chips: Tất cả, Mới nhất, Sắp hoàn thành\n- Sort: Mới nhất, Tiến độ, Tên A-Z\n- Search bar với autocomplete\n- Empty state khi chưa có khóa nào\n- Skeleton shimmer loading\n\n🎨 UI/UX:\nKiểu Udemy My Learning: list dọc, mỗi card có thumbnail bên trái, info bên phải, progress bar dưới cùng."
+    },
+    {
+        "epic":  7,
+        "summary":  "[FL] Màn hình Chi tiết Khóa học — Udemy-style",
+        "desc":  "🎯 GIÁ TRỊ KINH DOANH:\nHV xem đầy đủ thông tin khóa: nội dung, GV, đánh giá. Quyết định có nên học/mua khóa — giống course detail page Udemy.\n\n✅ KẾT QUẢ MONG ĐỢI:\n- Hero section: thumbnail lớn + tên khóa + rating stars + số HV + nút CTA\n- Tab Nội dung: accordion curriculum (chapters mở ra lessons). Mỗi lesson: icon loại (video/PDF/quiz), tiêu đề, thời lượng, checkbox hoàn thành\n- Tab Lớp học: cards lớp (GV, lịch, số HV, progress)\n- Tab Đánh giá: avg rating, distribution bars, danh sách reviews\n- Tab Tài liệu: files download\n- Sticky bottom bar: nút \u0027Vào học\u0027 hoặc \u0027Mua khóa\u0027 (nếu chưa đăng ký)\n\n🎨 UI/UX:\nGiống hệt Udemy course page: hero image blur, gradient overlay, white content area bên dưới, tabs scroll ngang."
+    },
+    {
+        "epic":  4,
+        "summary":  "[BE] API Video Streaming — Token bảo mật và Proxy Stream",
+        "desc":  "🎯 GIÁ TRỊ KINH DOANH:\nVideo bài giảng được bảo vệ, chỉ HV đã đăng ký mới xem được. Hỗ trợ seek/skip mượt mà trên mobile.\n\n✅ KẾT QUẢ MONG ĐỢI:\n- GET /api/v1/video/token/{id} — tạo stream token (5 phút TTL). Xác thực qua Sanctum thay vì session\n- GET /api/v1/video/stream/{id}?token=xxx — proxy stream từ R2 hoặc Google Drive, hỗ trợ HTTP Range cho seek\n- Tái sử dụng VideoStreamController hiện có, thêm Sanctum auth\n- Trả file_size để app quyết định blob vs chunked streaming"
+    },
+    {
+        "epic":  3,
+        "summary":  "[BE] API Dashboard Giảng viên — Thống kê tổng quan",
+        "desc":  "🎯 GIÁ TRỊ KINH DOANH:\nGV mở app thấy ngay tổng quan: bao nhiêu lớp, buổi tuần này, bài chờ chấm — giúp ưu tiên công việc.\n\n✅ KẾT QUẢ MONG ĐỢI:\n- GET /api/v1/gv/dashboard trả: totalClasses, weekSessions, pendingGrading, totalStudents, myClasses (top 5 lớp)\n- Gọi GvCenterHandler::getDashboardViewData()\n- Thêm upcomingSessions: 3 buổi dạy sắp tới với nút vào lớp"
+    },
+    {
+        "epic":  3,
+        "summary":  "[BE] API Danh sách Lớp và Chi tiết Lớp — Giảng viên",
+        "desc":  "🎯 GIÁ TRỊ KINH DOANH:\nGV quản lý lớp dạy trên mobile: xem danh sách HV, sessions, thông tin lớp.\n\n✅ KẾT QUẢ MONG ĐỢI:\n- GET /api/v1/gv/classes — danh sách lớp đang dạy (tên, chương trình, số HV, trạng thái)\n- GET /api/v1/gv/classes/{id} — chi tiết: thông tin lớp + danh sách HV (tên, mã SV, email) + sessions timeline\n- GET /api/v1/gv/classes/{id}/sessions — sessions của lớp\n- Gọi GvCenterHandler::getClassesViewData() và LopHocPhanHandler::getDetail()"
+    },
+    {
+        "epic":  3,
+        "summary":  "[BE] API Thời khóa biểu Giảng viên",
+        "desc":  "🎯 GIÁ TRỊ KINH DOANH:\nGV xem lịch dạy trên điện thoại, biết khi nào cần vào lớp — không bỏ sót buổi.\n\n✅ KẾT QUẢ MONG ĐỢI:\n- GET /api/v1/gv/schedule — lịch dạy theo tháng/tuần\n- Gọi GvCenterHandler::getTimetableViewData()\n- Mỗi session: tên lớp, ngày, giờ, phòng, platform, meeting_url, trạng thái"
+    },
+    {
+        "epic":  3,
+        "summary":  "[BE] API Điểm danh — GV lấy dữ liệu và Lưu",
+        "desc":  "🎯 GIÁ TRỊ KINH DOANH:\nGV điểm danh trực tiếp trên điện thoại ngay trong lớp — nhanh hơn mở laptop.\n\n✅ KẾT QUẢ MONG ĐỢI:\n- GET /api/v1/gv/attendance/data?lhp_id=X\u0026ngay=Y — danh sách HV + trạng thái điểm danh hiện tại\n- POST /api/v1/gv/attendance/save — lưu điểm danh (masv, lhp_id, ngay, trang_thai)\n- POST /api/v1/gv/attendance/note — lưu ghi chú\n- POST /api/v1/gv/attendance/content — lưu nội dung giảng dạy\n- Gọi GvCenterHandler::getAttendanceData(), saveAttendance(), saveAttendanceNote()"
+    },
+    {
+        "epic":  3,
+        "summary":  "[BE] API Bài tập và Chấm điểm — Giảng viên",
+        "desc":  "🎯 GIÁ TRỊ KINH DOANH:\nGV xem bài nộp và chấm điểm trên mobile — tiện lợi, chấm nhanh hơn.\n\n✅ KẾT QUẢ MONG ĐỢI:\n- GET /api/v1/gv/homework — bài tập theo lớp GV dạy\n- GET /api/v1/gv/homework/{id}/submissions — danh sách bài nộp (tên HV, ngày nộp, file, điểm)\n- POST /api/v1/gv/homework/{submitId}/grade — chấm điểm + nhận xét\n- GET /api/v1/gv/homework/submissions/{submitId}/download — tải file bài nộp"
+    },
+    {
+        "epic":  3,
+        "summary":  "[BE] API Báo nghỉ, Lịch sử dạy và Hồ sơ — GV",
+        "desc":  "🎯 GIÁ TRỊ KINH DOANH:\nGV quản lý nghỉ phép và xem lịch sử dạy — hoàn chỉnh trải nghiệm mobile.\n\n✅ KẾT QUẢ MONG ĐỢI:\n- GET /api/v1/gv/leaves — danh sách đơn nghỉ. POST tạo mới. POST /{id}/cancel hủy đơn\n- GET /api/v1/gv/history — lịch sử sessions đã dạy\n- GET /api/v1/gv/profile + PUT cập nhật thông tin cá nhân\n- GET /api/v1/gv/notifications + POST mark read"
+    },
+    {
+        "epic":  7,
+        "summary":  "[FL] Màn hình Lesson Player — Video, PDF, Nội dung tương tác",
+        "desc":  "🎯 GIÁ TRỊ KINH DOANH:\nMàn hình học chính — nơi HV dành nhiều thời gian nhất. Trải nghiệm phải mượt mà như Udemy player.\n\n✅ KẾT QUẢ MONG ĐỢI:\n- Video player (Chewie): play/pause, seek bar, speed control (0.5x-2x), fullscreen, quality selector\n- PDF viewer cho tài liệu\n- Progress tracking: nút \u0027Hoàn thành bài học\u0027 + auto-mark khi xem hết 90% video\n- Playlist sidebar: danh sách lessons trong chapter, highlight bài hiện tại\n- Nút Previous/Next lesson\n- Hỗ trợ protected video stream (token + proxy từ backend)\n- Subtitles/captions nếu có\n\n🎨 UI/UX:\nGiống Udemy player: video full-width trên cùng, tabs bên dưới (Tổng quan, Ghi chú, Tài liệu, Q\u0026A). Landscape mode auto-fullscreen."
+    },
+    {
+        "epic":  7,
+        "summary":  "[FL] Picture-in-Picture — Xem video trong cửa sổ nhỏ",
+        "desc":  "🎯 GIÁ TRỊ KINH DOANH:\nHV vừa xem video vừa lướt app — tăng thời gian sử dụng. Tính năng premium như Udemy Pro.\n\n✅ KẾT QUẢ MONG ĐỢI:\n- Khi thoát khỏi Lesson Player, video thu nhỏ thành PiP window (góc dưới phải)\n- Có thể kéo thả PiP window\n- Controls: play/pause, close, expand (quay lại player)\n- Hoạt động trên cả Android (native PiP) và iOS (overlay)\n- Background audio playback khi tắt màn hình"
+    },
+    {
+        "epic":  7,
+        "summary":  "[FL] Ghi chú trong Bài học — Timestamped Notes",
+        "desc":  "🎯 GIÁ TRỊ KINH DOANH:\nHV ghi chú gắn liền timestamp video — tap vào note nhảy đến đúng thời điểm đó. Tính năng đặc trưng của Udemy.\n\n✅ KẾT QUẢ MONG ĐỢI:\n- Tab Ghi chú trong Lesson Player\n- Nút \u0027Thêm ghi chú\u0027 tự động capture timestamp hiện tại\n- Hiển thị: timestamp (02:34) + nội dung note + ngày tạo\n- Tap timestamp nhảy đến thời điểm đó trong video\n- Lưu local + sync lên server\n- Xem tất cả ghi chú theo khóa học trong Profile"
+    },
+    {
+        "epic":  7,
+        "summary":  "[FL] Tải bài học Xem Offline — Download Manager",
+        "desc":  "🎯 GIÁ TRỊ KINH DOANH:\nHV học offline khi không có mạng (trên xe bus, máy bay) — tính năng được yêu cầu nhiều nhất trên Udemy.\n\n✅ KẾT QUẢ MONG ĐỢI:\n- Nút download trên mỗi lesson/section/toàn bộ course\n- Download manager: progress bar, pause/resume, cancel\n- Cài đặt: chỉ tải qua WiFi, chất lượng video (thấp/trung/cao)\n- Nội dung tải về được mã hóa, chỉ xem qua app\n- Hết hạn sau 30 ngày, kết nối mạng để gia hạn\n- Quản lý dung lượng: xem dung lượng đã dùng, xóa từng khóa"
+    },
+    {
+        "epic":  8,
+        "summary":  "[FL] Màn hình Dashboard Giảng viên",
+        "desc":  "🎯 GIÁ TRỊ KINH DOANH:\nGV mở app thấy ngay mọi thứ cần biết: thống kê, lớp dạy, buổi sắp tới.\n\n✅ KẾT QUẢ MONG ĐỢI:\n- 4 Stats cards: Số lớp, Buổi tuần này, Bài chờ chấm (badge đỏ), Tổng HV\n- Section \u0027Lớp đang dạy\u0027: cards lớp với tên, chương trình, số HV\n- Section \u0027Buổi dạy sắp tới\u0027: cards với countdown, nút Vào lớp\n- Pull-to-refresh + Skeleton loading\n\n🎨 UI/UX:\nGiống dashboard admin nhưng mobile-friendly. Cards sử dụng màu indigo accent. Stats cards có icon và animation counter."
+    },
+    {
+        "epic":  8,
+        "summary":  "[FL] Màn hình Danh sách Lớp và Chi tiết Lớp — GV",
+        "desc":  "🎯 GIÁ TRỊ KINH DOANH:\nGV quản lý lớp trên điện thoại: xem HV, sessions, vào lớp.\n\n✅ KẾT QUẢ MONG ĐỢI:\n- List lớp: card với tên, chương trình, số HV, trạng thái (active badge)\n- Chi tiết lớp với tabs:\n  + Tab HV: danh sách tên, mã SV (tap để xem chi tiết)\n  + Tab Buổi học: timeline sessions (ngày, giờ, trạng thái, nút vào lớp)\n  + Tab Thống kê: tỷ lệ điểm danh, điểm TB\n- Nút Cập nhật Zoom link cho buổi tới\n- Nút Điểm danh nhanh"
+    },
+    {
+        "epic":  8,
+        "summary":  "[FL] Màn hình Điểm danh Giảng viên — Mobile",
+        "desc":  "🎯 GIÁ TRỊ KINH DOANH:\nGV điểm danh trực tiếp trong lớp bằng điện thoại — nhanh, tiện, không cần laptop.\n\n✅ KẾT QUẢ MONG ĐỢI:\n- Bước 1: Chọn lớp (dropdown)\n- Bước 2: Chọn ngày (date picker, default hôm nay)\n- Bước 3: Danh sách HV với toggle: Có mặt (xanh), Vắng (đỏ), Trễ (vàng), Phép (xám)\n- Auto-save khi thay đổi (không cần nút Lưu)\n- Field ghi chú per HV (tap để mở)\n- Field nội dung giảng dạy hôm nay\n\n🎨 UI/UX:\nToggle buttons kiểu chip/segmented control. Swipe left trên HV để mở ghi chú nhanh. Success toast khi lưu."
+    },
+    {
+        "epic":  7,
+        "summary":  "[FL] Màn hình Lịch học Học viên — Calendar và Timeline",
+        "desc":  "🎯 GIÁ TRỊ KINH DOANH:\nHV xem lịch học trực quan, biết ngay hôm nay/tuần này có buổi nào — giống Coursera schedule.\n\n✅ KẾT QUẢ MONG ĐỢI:\n- Calendar view: lưới tháng với dots màu cho ngày có lịch\n- Tap ngày: hiện list sessions của ngày đó\n- Session card: tên lớp, giờ, platform badge (WebRTC xanh, Zoom xanh dương, Meet xanh lá), trạng thái\n- Live indicator: red pulsing dot + LIVE text khi buổi đang diễn ra\n- Nút Vào học: chuyển đến Device Check hoặc mở Zoom URL\n\n🎨 UI/UX:\nCalendar kiểu Coursera: compact, dots thay vì text trên mỗi ô ngày. List view bên dưới kiểu timeline vertical."
+    },
+    {
+        "epic":  8,
+        "summary":  "[FL] Màn hình TKB và Lịch sử dạy — Giảng viên",
+        "desc":  "🎯 GIÁ TRỊ KINH DOANH:\nGV xem lịch dạy + lịch sử các buổi đã dạy — quản lý thời gian hiệu quả.\n\n✅ KẾT QUẢ MONG ĐỢI:\n- Calendar + list view giống HV nhưng data từ GV API\n- Nút Vào lớp (GV join với quyền teacher)\n- Nút Cập nhật Zoom link cho buổi tới\n- Tab Lịch sử: danh sách sessions đã dạy, filter theo lớp, thống kê tổng giờ\n\n🎨 UI/UX:\nGiống lịch HV nhưng accent color indigo. Badge \u0027Giảng viên\u0027 trên session card."
+    },
+    {
+        "epic":  7,
+        "summary":  "[FL] Màn hình Thông báo — Grouped và Deep Link",
+        "desc":  "🎯 GIÁ TRỊ KINH DOANH:\nHV/GV không bỏ lỡ thông tin quan trọng. Tap thông báo đi thẳng đến nội dung liên quan.\n\n✅ KẾT QUẢ MONG ĐỢI:\n- Grouped theo ngày: Hôm nay, Hôm qua, Tuần trước, Cũ hơn\n- Icon theo loại: lịch (buổi học), bút (bài tập), quiz, chuông (hệ thống)\n- Unread: nền highlight + dot xanh\n- Tap: navigate đến buổi học/bài tập/quiz tương ứng (deep link)\n- Swipe left: đánh dấu đã đọc\n- Pull-to-refresh\n\n🎨 UI/UX:\nGiống notification center iOS: grouped sections, subtle background cho unread, avatar icon tròn bên trái."
+    },
+    {
+        "epic":  7,
+        "summary":  "[FL] Nhắc nhở Học tập — Learning Reminders",
+        "desc":  "🎯 GIÁ TRỊ KINH DOANH:\nGiúp HV duy trì thói quen học tập hàng ngày — giống Duolingo/Coursera daily reminders.\n\n✅ KẾT QUẢ MONG ĐỢI:\n- Settings: bật/tắt nhắc nhở, chọn giờ nhắc, chọn ngày trong tuần\n- Local notification: \u0027Đừng quên học hôm nay! Chuỗi X ngày đang chờ bạn\u0027\n- Smart reminder: nếu có buổi live trong 30 phút, gửi nhắc sớm\n- Motivation message ngẫu nhiên mỗi ngày"
+    },
+    {
+        "epic":  4,
+        "summary":  "[BE] API Tạo LiveKit Token cho Phòng học",
+        "desc":  "🎯 GIÁ TRỊ KINH DOANH:\nNền tảng để HV/GV vào lớp WebRTC từ điện thoại — core feature phân biệt với Coursera/Udemy.\n\n✅ KẾT QUẢ MONG ĐỢI:\n- POST /api/v1/classroom/{sessionId}/token\n- Xác thực Sanctum, kiểm tra quyền: HV đã ghi danh hoặc GV của lớp\n- GV: isTeacher=true, canPublish=true (có quyền recording, slide)\n- HV: isTeacher=false, canPublish=true (có mic/camera)\n- Gọi LiveKitService::generateToken()\n- Trả: token, wsUrl, roomName, isTeacher, sessionInfo"
+    },
+    {
+        "epic":  4,
+        "summary":  "[BE] API Upload Recording từ Phòng học",
+        "desc":  "🎯 GIÁ TRỊ KINH DOANH:\nGV ghi hình buổi dạy, HV xem lại sau — tăng giá trị khóa học.\n\n✅ KẾT QUẢ MONG ĐỢI:\n- POST /api/v1/classroom/{sessionId}/recording — multipart upload\n- Lưu vào CloudStorage (R2/Drive/local) theo config lớp\n- Insert table_center_classroom_recordings\n- Trả progress upload nếu có thể\n- Giới hạn file size: 500MB"
+    },
+    {
+        "epic":  4,
+        "summary":  "[BE] API Catalog Khóa học Công khai và Miễn phí",
+        "desc":  "🎯 GIÁ TRỊ KINH DOANH:\nThu hút user mới bằng khóa miễn phí. Catalog công khai giúp quảng bá — giống Coursera/Udemy browse page.\n\n✅ KẾT QUẢ MONG ĐỢI:\n- GET /api/v1/catalog/courses — tất cả khóa công khai (search, sort, filter by category/status)\n- GET /api/v1/catalog/free — khóa miễn phí (hoc_phi=0 hoặc access_type=free)\n- GET /api/v1/catalog/courses/{id} — chi tiết công khai (preview)\n- POST /api/v1/catalog/courses/{id}/enroll — đăng ký khóa miễn phí\n- Không cần auth cho GET (public), cần auth cho enroll"
+    },
+    {
+        "epic":  9,
+        "summary":  "[FL] Màn hình Kiểm tra Thiết bị — Device Check",
+        "desc":  "🎯 GIÁ TRỊ KINH DOANH:\nĐảm bảo mic/camera hoạt động trước khi vào lớp — tránh lỗi kỹ thuật trong buổi học.\n\n✅ KẾT QUẢ MONG ĐỢI:\n- Kiểm tra mic: nút test ghi âm, playback, hiện mức âm thanh realtime\n- Kiểm tra camera: preview camera trước, nút chuyển camera trước/sau\n- Hiển thị trạng thái: checkmark xanh (OK) / x đỏ (Lỗi) cho từng thiết bị\n- Nút \u0027Vào lớp học\u0027 khi ít nhất 1 thiết bị OK\n- Tips: \u0027Đảm bảo đã cấp quyền Camera và Microphone\u0027\n\n🎨 UI/UX:\nLayout: 2 cards lớn (Mic + Camera) xếp dọc, mỗi card có preview area + nút test + status badge. Nền tối (dark theme)."
+    },
+    {
+        "epic":  9,
+        "summary":  "[FL] Tích hợp LiveKit SDK — Phòng học WebRTC",
+        "desc":  "🎯 GIÁ TRỊ KINH DOANH:\nCore feature: HV/GV học trực tuyến 1-1 hoặc nhóm nhỏ ngay trong app — không cần app thứ 3.\n\n✅ KẾT QUẢ MONG ĐỢI:\n- Kết nối LiveKit room bằng token từ API\n- Video layout: main video lớn + thumbnails PiP cho participants khác\n- Controls bar: Mic on/off, Camera on/off, Rời phòng\n- Hiển thị số người tham gia, tên mỗi người\n- Speaking indicator: border xanh khi ai đó đang nói\n- Auto-reconnect khi mất kết nối\n- Landscape support cho tablet\n\n🎨 UI/UX:\nGiống layout Zoom: main speaker lớn ở giữa, gallery view bên cạnh hoặc dưới. Nền tối #0F172A. Controls bar trong suốt ở dưới."
+    },
+    {
+        "epic":  9,
+        "summary":  "[FL] Chat trong Phòng học — DataChannel Realtime",
+        "desc":  "🎯 GIÁ TRỊ KINH DOANH:\nGiao tiếp bằng text trong lớp khi không tiện bật mic — giống Zoom chat.\n\n✅ KẾT QUẢ MONG ĐỢI:\n- Chat panel slide-in từ phải (toggle bằng nút)\n- Gửi/nhận tin nhắn realtime qua LiveKit DataChannel\n- Hiển thị: tên người gửi (màu khác nhau), nội dung, thời gian\n- Tin nhắn của mình highlight nền khác\n- Auto-scroll xuống tin mới\n- Hỗ trợ emoji\n\n🎨 UI/UX:\nGiống chat panel Zoom/Google Meet: slide-in panel, header + messages + input, bubble style."
+    },
+    {
+        "epic":  9,
+        "summary":  "[FL] Công cụ Giảng dạy GV trong Phòng học",
+        "desc":  "🎯 GIÁ TRỊ KINH DOANH:\nGV có đầy đủ công cụ dạy: ghi hình, trình chiếu, chia sẻ màn hình — giống phòng họp Zoom.\n\n✅ KẾT QUẢ MONG ĐỢI:\n- Nút Recording: bật/tắt ghi hình (MediaRecorder), upload khi kết thúc\n- Nút Screen Share: chia sẻ màn hình (tablet)\n- Nút Slide: trình chiếu PDF trong phòng học\n- Nút Giơ tay: HV yêu cầu phát biểu, GV thấy notification\n- Badge REC pulsing khi đang ghi\n- Chỉ hiện khi isTeacher=true"
+    },
+    {
+        "epic":  9,
+        "summary":  "[FL] Zoom/Meet URL Launcher cho Lớp đông",
+        "desc":  "🎯 GIÁ TRỊ KINH DOANH:\nLớp đông không dùng WebRTC mà dùng Zoom/Meet — app phải mở đúng link cho HV.\n\n✅ KẾT QUẢ MONG ĐỢI:\n- Khi session có meeting_url (Zoom/Meet): hiện dialog xác nhận\n- Nút \u0027Mở Zoom\u0027 -\u003e url_launcher mở app Zoom native\n- Nút \u0027Sao chép link\u0027 nếu không mở được\n- Detect platform: ưu tiên mở app Zoom, fallback mở browser\n- Hiển thị thông tin buổi học trước khi mở\n\n🎨 UI/UX:\nDialog bottom sheet: info buổi học + 2 nút lớn (Mở Zoom màu xanh Zoom #2D8CFF, Copy link màu xám)."
+    },
+    {
+        "epic":  9,
+        "summary":  "[FL] Màn hình Xem lại Recordings",
+        "desc":  "🎯 GIÁ TRỊ KINH DOANH:\nHV xem lại buổi học đã ghi — bù đắp khi vắng mặt hoặc ôn tập. Giống Coursera lecture recordings.\n\n✅ KẾT QUẢ MONG ĐỢI:\n- List recordings theo lớp: thumbnail, tên buổi, ngày, thời lượng\n- Video player: Chewie với seek, speed (0.5-2x), fullscreen\n- Hỗ trợ stream từ nhiều nguồn: R2, Google Drive, external URL\n- Chỉ HV đã ghi danh mới xem được (token-based)\n\n🎨 UI/UX:\nList kiểu YouTube: thumbnail 16:9 + title + date + duration badge. Tap mở player fullscreen."
+    },
+    {
+        "epic":  5,
+        "summary":  "[BE] API Giỏ hàng và Tạo Đơn hàng",
+        "desc":  "🎯 GIÁ TRỊ KINH DOANH:\nHV mua khóa học trực tiếp trong app — tạo doanh thu, giống luồng mua hàng Udemy.\n\n✅ KẾT QUẢ MONG ĐỢI:\n- POST /api/v1/cart/add — thêm khóa vào giỏ\n- GET /api/v1/cart — xem giỏ hàng (courses, subtotal, discount, total)\n- DELETE /api/v1/cart/{itemId} — xóa khỏi giỏ\n- POST /api/v1/cart/apply-coupon — áp mã giảm giá, validate, trả giá mới\n- POST /api/v1/orders — tạo đơn hàng từ giỏ, trả order_id + payment_url\n\n🎨 JSON RESPONSE MẪU:\n{\"order_id\": 123, \"total\": 500000, \"payment_url\": \"https://vnpay.vn/...\", \"expires_at\": \"2026-05-01T00:00:00Z\"}"
+    },
+    {
+        "epic":  5,
+        "summary":  "[BE] Tích hợp Cổng Thanh toán — VNPay và Momo",
+        "desc":  "🎯 GIÁ TRỊ KINH DOANH:\nXử lý thanh toán online an toàn — chuẩn thương mại điện tử Việt Nam.\n\n✅ KẾT QUẢ MONG ĐỢI:\n- POST /api/v1/payment/create — tạo payment request (VNPay hoặc Momo), trả redirect URL\n- POST /api/v1/payment/callback — webhook nhận kết quả thanh toán\n- GET /api/v1/payment/verify/{orderId} — app kiểm tra trạng thái đơn\n- Khi thanh toán thành công: tự động kích hoạt quyền truy cập khóa học\n- GET /api/v1/orders — lịch sử đơn hàng"
+    },
+    {
+        "epic":  5,
+        "summary":  "[BE] API Mã giảm giá và Quản lý Coupon",
+        "desc":  "🎯 GIÁ TRỊ KINH DOANH:\nChương trình khuyến mãi thu hút HV mới — giống Udemy flash sale.\n\n✅ KẾT QUẢ MONG ĐỢI:\n- POST /api/v1/coupon/validate — kiểm tra mã (còn hạn, còn lượt, áp dụng cho khóa nào)\n- Trả: discount_type (percent/fixed), discount_value, min_order, expires_at\n- Tự động trừ khi tạo đơn hàng\n- Tracking: số lần sử dụng per coupon"
+    },
+    {
+        "epic":  10,
+        "summary":  "[FL] Màn hình Giỏ hàng và Checkout",
+        "desc":  "🎯 GIÁ TRỊ KINH DOANH:\nLuồng mua hàng mượt mà trên mobile — tăng conversion rate.\n\n✅ KẾT QUẢ MONG ĐỢI:\n- Giỏ hàng: list khóa (thumbnail, tên, giá gốc, giá giảm), nút xóa, subtotal\n- Field nhập mã giảm giá + nút Áp dụng (hiện discount line)\n- Tổng cộng + nút Thanh toán\n- Checkout: chọn phương thức (VNPay, Momo) -\u003e redirect WebView -\u003e callback success/fail\n- Màn hình Success: animation confetti + thông tin đơn + nút Bắt đầu học\n\n🎨 UI/UX:\nGiống Udemy cart: list cards + coupon field + sticky bottom total bar. Checkout flow 2 bước (giỏ hàng -\u003e thanh toán)."
+    },
+    {
+        "epic":  10,
+        "summary":  "[FL] Màn hình Lịch sử Giao dịch và Đơn hàng",
+        "desc":  "🎯 GIÁ TRỊ KINH DOANH:\nHV xem lại các đơn hàng đã mua, hóa đơn — minh bạch và chuyên nghiệp.\n\n✅ KẾT QUẢ MONG ĐỢI:\n- List đơn hàng: mã đơn, ngày, tổng tiền, trạng thái (Thành công/Đang xử lý/Thất bại)\n- Chi tiết đơn: danh sách khóa đã mua, phương thức thanh toán, mã giảm giá đã dùng\n- Nút tải hóa đơn PDF\n- Filter theo trạng thái, search theo mã đơn"
+    },
+    {
+        "epic":  11,
+        "summary":  "[FL] Cài đặt Firebase Messaging và Xử lý Push",
+        "desc":  "🎯 GIÁ TRỊ KINH DOANH:\nHV/GV nhận thông báo tức thì khi có buổi học, bài tập, tin nhắn — engagement cao hơn.\n\n✅ KẾT QUẢ MONG ĐỢI:\n- firebase_messaging + firebase_core cấu hình Android + iOS\n- Foreground: hiện local notification (flutter_local_notifications)\n- Background: handle payload, navigate khi tap\n- Terminated: onMessageOpenedApp launch deep link\n- Request permission dialog (iOS)\n- Badge count trên app icon"
+    },
+    {
+        "epic":  11,
+        "summary":  "[FL] Deep Link từ Notification đến Màn hình",
+        "desc":  "🎯 GIÁ TRỊ KINH DOANH:\nTap notification đi thẳng đến nội dung — không cần tìm kiếm lại.\n\n✅ KẾT QUẢ MONG ĐỢI:\n- Parse payload: type (session/homework/quiz/notification/order) + id\n- Navigate đến đúng màn hình: session -\u003e lịch học/device check, homework -\u003e chi tiết bài tập\n- Hoạt động cả khi app đang mở, ở background, hoặc đã đóng\n- Universal links cho iOS, App Links cho Android"
+    },
+    {
+        "epic":  11,
+        "summary":  "[BE] Gửi Push Notification khi Tạo Thông báo",
+        "desc":  "🎯 GIÁ TRỊ KINH DOANH:\nĐảm bảo HV/GV nhận thông báo trên điện thoại khi có event quan trọng.\n\n✅ KẾT QUẢ MONG ĐỢI:\n- Khi tạo notification: query device_tokens của user liên quan\n- Gửi FCM message qua Firebase Admin SDK\n- Payload: {type, id, title, body} để app deep link\n- Các trigger: buổi học bắt đầu trong 15 phút, bài tập mới, quiz mới, GV gửi nhận xét\n- Queue job (Laravel Queue) để không block request"
+    },
+    {
+        "epic":  7,
+        "summary":  "[FL] Màn hình Quiz — Làm bài và Kết quả",
+        "desc":  "🎯 GIÁ TRỊ KINH DOANH:\nHV làm quiz trên điện thoại — kiểm tra kiến thức tương tác, giống Coursera graded quizzes.\n\n✅ KẾT QUẢ MONG ĐỢI:\n- Danh sách quiz: cards với tên, lớp, hạn nộp, trạng thái, điểm\n- Làm quiz: câu hỏi từng trang, radio (single) / checkbox (multi), progress bar, countdown timer\n- Nút Previous/Next/Submit\n- Màn kết quả: điểm, đúng/sai per câu, giải thích (nếu có)\n- Review: xem lại đáp án\n\n🎨 UI/UX:\nGiống Coursera quiz: 1 câu/trang, progress bar trên cùng, nút navigate dưới. Kết quả: confetti animation nếu pass."
+    },
+    {
+        "epic":  7,
+        "summary":  "[FL] Màn hình Bài tập HV — Nộp bài và Xem điểm",
+        "desc":  "🎯 GIÁ TRỊ KINH DOANH:\nHV nộp bài tập trực tiếp trên mobile — không cần mở laptop.\n\n✅ KẾT QUẢ MONG ĐỢI:\n- List bài tập: tên, lớp, deadline (countdown nếu sắp hết), trạng thái (Chưa nộp/Đã nộp/Đã chấm), điểm\n- Chi tiết: đề bài + files đính kèm + form nộp bài\n- Upload file: chọn từ gallery/camera/files, multi-file support\n- Sau khi nộp: xem điểm + nhận xét GV\n- Cảnh báo khi sắp hết hạn (deadline \u003c 24h: highlight đỏ)"
+    },
+    {
+        "epic":  8,
+        "summary":  "[FL] Màn hình Chấm bài tập — Giảng viên",
+        "desc":  "🎯 GIÁ TRỊ KINH DOANH:\nGV chấm bài trên điện thoại — tiện lợi, nhanh hơn.\n\n✅ KẾT QUẢ MONG ĐỢI:\n- List bài tập theo lớp GV dạy (badge \u0027X bài chờ chấm\u0027)\n- List bài nộp: tên HV, ngày nộp, trạng thái chấm\n- Chi tiết: xem file đính kèm, nút tải file\n- Form chấm: slider điểm (0-10), text area nhận xét\n- Nút Lưu + toast thành công\n\n🎨 UI/UX:\nDiểm: slider gradient (đỏ-\u003evàng-\u003exanh). Nhận xét: text area expandable. Card bài nộp có border màu theo trạng thái."
+    },
+    {
+        "epic":  8,
+        "summary":  "[FL] Màn hình Báo nghỉ và Hồ sơ — Giảng viên",
+        "desc":  "🎯 GIÁ TRỊ KINH DOANH:\nGV quản lý nghỉ phép và thông tin cá nhân trên mobile.\n\n✅ KẾT QUẢ MONG ĐỢI:\n- Báo nghỉ: list đơn (badge trạng thái), nút Tạo đơn mới\n- Form: chọn lớp, ngày nghỉ (date picker), lý do, số tiết\n- Trạng thái: Chờ duyệt (vàng), Đã duyệt (xanh), Từ chối (đỏ), Đã hủy (xám)\n- Nút Hủy đơn (chỉ khi Chờ duyệt)\n- Hồ sơ: avatar, họ tên, email, SĐT, chức danh. Edit + save\n- Thống kê: tổng lớp, tổng HV, tổng buổi đã dạy, tổng giờ"
+    },
+    {
+        "epic":  8,
+        "summary":  "[FL] Màn hình Thông báo Giảng viên",
+        "desc":  "🎯 GIÁ TRỊ KINH DOANH:\nGV nhận thông báo: buổi dạy sắp tới, bài tập mới nộp, đơn nghỉ được duyệt.\n\n✅ KẾT QUẢ MONG ĐỢI:\n- Giao diện giống thông báo HV nhưng data từ GV API (NotificationHandler::getForTeacher)\n- Grouped theo ngày, unread badge\n- Deep link: buổi dạy -\u003e TKB, bài nộp -\u003e chấm bài\n- Icon phân biệt loại thông báo"
+    },
+    {
+        "epic":  4,
+        "summary":  "[BE] API Đánh giá và Nhận xét Khóa học",
+        "desc":  "🎯 GIÁ TRỊ KINH DOANH:\nĐánh giá sao giúp HV chọn khóa tốt và tạo niềm tin — giống Udemy course reviews.\n\n✅ KẾT QUẢ MONG ĐỢI:\n- GET /api/v1/courses/{id}/reviews — danh sách reviews phân trang (stars, comment, user, date)\n- POST /api/v1/courses/{id}/reviews — tạo đánh giá (1-5 sao + comment)\n- Chỉ HV đã hoàn thành ít nhất 50% khóa mới được đánh giá\n- Trả rating summary: avg, count, distribution (5:40%, 4:30%...)"
+    },
+    {
+        "epic":  4,
+        "summary":  "[BE] API Danh sách Yêu thích và Bookmark",
+        "desc":  "🎯 GIÁ TRỊ KINH DOANH:\nHV lưu khóa quan tâm để mua/học sau — giống Udemy Wishlist.\n\n✅ KẾT QUẢ MONG ĐỢI:\n- POST /api/v1/wishlist/{courseId} — toggle thêm/xóa yêu thích\n- GET /api/v1/wishlist — danh sách khóa yêu thích\n- Trả isWishlisted trong course detail API"
+    },
+    {
+        "epic":  12,
+        "summary":  "[FL] Màn hình Catalog Khóa miễn phí — Tiểu học, Trung học",
+        "desc":  "🎯 GIÁ TRỊ KINH DOANH:\nThu hút lượng lớn user (học sinh, phụ huynh) bằng nội dung miễn phí — mở rộng tệp khách hàng.\n\n✅ KẾT QUẢ MONG ĐỢI:\n- Tab Khám phá trong Học tập: hiện khóa miễn phí\n- Category chips: Tất cả, Tiểu học, THCS, THPT, Kỹ năng\n- Course preview cards: thumbnail, tên, số bài, rating, badge \u0027Miễn phí\u0027\n- Nút \u0027Đăng ký miễn phí\u0027 -\u003e enroll -\u003e vào học ngay\n- Search + sort (phổ biến, mới nhất, rating)\n\n🎨 UI/UX:\nGiống Coursera browse page: hero banner + category chips + grid 2 cột. Gradient badge \u0027MIỄN PHÍ\u0027 xanh lá."
+    },
+    {
+        "epic":  12,
+        "summary":  "[FL] Tìm kiếm Nâng cao và Gợi ý — Search",
+        "desc":  "🎯 GIÁ TRỊ KINH DOANH:\nHV tìm nhanh khóa cần học — tăng tỷ lệ chuyển đổi, giống Udemy search.\n\n✅ KẾT QUẢ MONG ĐỢI:\n- Search bar ở đầu tab Khám phá với gợi ý autocomplete\n- Bộ lọc: cấp độ, chủ đề, loại (miễn phí/trả phí), rating, sắp xếp\n- Kết quả: grid/list toggle, hiện rating + số HV + giá\n- Lịch sử tìm kiếm (local)\n- Khóa đề xuất dựa trên lĩnh vực đã chọn ở onboarding"
+    },
+    {
+        "epic":  12,
+        "summary":  "[FL] Đánh giá và Nhận xét Khóa học",
+        "desc":  "🎯 GIÁ TRỊ KINH DOANH:\nXây dựng cộng đồng đánh giá — tạo niềm tin cho HV mới, giống Udemy reviews.\n\n✅ KẾT QUẢ MONG ĐỢI:\n- Trong Course Detail tab Đánh giá:\n  + Summary: avg rating lớn, distribution bars (5-1 sao), tổng reviews\n  + List reviews: avatar, tên, stars, comment, date, helpful count\n- Nút \u0027Viết đánh giá\u0027: bottom sheet với 5 stars (tap chọn) + text area + nút Gửi\n- Chỉ hiện nút khi HV đã học \u003e= 50% khóa\n\n🎨 UI/UX:\nRating summary giống Udemy: số lớn bên trái, bars bên phải. Reviews kiểu list với avatar tròn."
+    },
+    {
+        "epic":  12,
+        "summary":  "[FL] Danh sách Yêu thích — Wishlist và Bookmark",
+        "desc":  "🎯 GIÁ TRỊ KINH DOANH:\nHV lưu khóa để mua/học sau — tăng retention và conversion.\n\n✅ KẾT QUẢ MONG ĐỢI:\n- Nút trái tim trên course card + course detail header\n- Toggle animation (heart fill/unfill)\n- Màn hình Yêu thích (trong Profile): grid khóa đã lưu\n- Nút \u0027Thêm vào giỏ\u0027 hoặc \u0027Đăng ký\u0027 trực tiếp từ wishlist\n- Badge count wishlist trên Profile menu"
+    },
+    {
+        "epic":  12,
+        "summary":  "[FL] Huy hiệu và Thành tích — Gamification",
+        "desc":  "🎯 GIÁ TRỊ KINH DOANH:\nTạo động lực học qua game hóa: badges, achievements — tăng engagement (tham khảo Duolingo).\n\n✅ KẾT QUẢ MONG ĐỢI:\n- Huy hiệu: Người mới (hoàn thành 1 bài), Chăm chỉ (streak 7 ngày), Xuất sắc (quiz 100%), Tiên phong (khóa đầu tiên)\n- Popup celebration khi đạt huy hiệu (confetti + sound)\n- Trang Thành tích trong Profile: grid badges (màu = đã đạt, xám = chưa)\n- Progress bar cho mỗi badge chưa đạt\n\n🎨 UI/UX:\nBadges: icon tròn gradient, tên + mô tả ngắn. Grid 3 cột. Locked badges có overlay xám + lock icon."
+    },
+    {
+        "epic":  12,
+        "summary":  "[FL] Bảng xếp hạng Học viên trong Lớp",
+        "desc":  "🎯 GIÁ TRỊ KINH DOANH:\nTạo cạnh tranh lành mạnh giữa HV — tăng tỷ lệ hoàn thành khóa.\n\n✅ KẾT QUẢ MONG ĐỢI:\n- Leaderboard theo lớp: rank, avatar, tên, tổng điểm\n- Điểm = 60% avg quiz + 40% bài hoàn thành\n- Top 3: podium view (vàng, bạc, đồng) với avatar lớn\n- Rank 4+: list view\n- Highlight vị trí của bạn (scroll-to)\n- Filter theo lớp\n\n🎨 UI/UX:\nGiống leaderboard game: top 3 podium (avatar tròn + crown icon + tên), list bên dưới. Animation khi load lần đầu."
+    },
+    {
+        "epic":  12,
+        "summary":  "[FL] Hỏi đáp trong Bài học — Q\u0026A",
+        "desc":  "🎯 GIÁ TRỊ KINH DOANH:\nHV đặt câu hỏi ngay trong bài học, GV/HV khác trả lời — giống Udemy Q\u0026A section.\n\n✅ KẾT QUẢ MONG ĐỢI:\n- Tab Q\u0026A trong Lesson Player\n- List câu hỏi: avatar, tên, câu hỏi, số trả lời, ngày\n- Nút Đặt câu hỏi: text area + gắn timestamp video\n- Thread trả lời: nested replies\n- Upvote câu hỏi hay\n- GV trả lời có badge \u0027Giảng viên\u0027\n\n🎨 UI/UX:\nGiống Udemy Q\u0026A: list cards, tap mở thread. \u0027Giảng viên\u0027 badge màu tím trên câu trả lời của GV."
+    },
+    {
+        "epic":  7,
+        "summary":  "[FL] Hồ sơ Học viên và Chứng chỉ",
+        "desc":  "🎯 GIÁ TRỊ KINH DOANH:\nHV quản lý thông tin, xem chứng chỉ — tạo giá trị sau khi hoàn thành khóa.\n\n✅ KẾT QUẢ MONG ĐỢI:\n- Avatar (upload/camera), tên, email, SĐT, edit form\n- Menu: Điểm danh, Chứng chỉ, Bài tập, Giao dịch, Recordings, Yêu thích, Thành tích, Ghi chú\n- Chứng chỉ: cards với tên khóa, ngày cấp, nút Tải PDF, nút Chia sẻ\n- Settings: Dark mode toggle, Ngôn ngữ, Thông báo, Về ứng dụng\n- Nút Đăng xuất"
+    },
+    {
+        "epic":  13,
+        "summary":  "[FL] Dark Mode toàn bộ Ứng dụng",
+        "desc":  "🎯 GIÁ TRỊ KINH DOANH:\nTrải nghiệm thoải mái khi học ban đêm — chuẩn mực app hiện đại.\n\n✅ KẾT QUẢ MONG ĐỢI:\n- Tất cả màn hình hiển thị đúng trong dark mode\n- Toggle: Theo hệ thống / Sáng / Tối (trong Settings)\n- Colors: Dark surface #0F172A, card #1E293B, text #F8FAFC\n- Kiểm tra contrast ratio đạt WCAG AA\n- Smooth transition animation khi chuyển theme"
+    },
+    {
+        "epic":  13,
+        "summary":  "[FL] Micro-animations và Hero Transitions",
+        "desc":  "🎯 GIÁ TRỊ KINH DOANH:\nGiao diện sống động, cảm giác premium — tạo ấn tượng chuyên nghiệp.\n\n✅ KẾT QUẢ MONG ĐỢI:\n- Hero transition: thumbnail course -\u003e course detail (shared element)\n- Shimmer skeleton loading cho mọi list/card\n- Pull-to-refresh animation tùy chỉnh\n- Button press ripple + scale effect\n- Progress bar animated gradient\n- Live indicator: red dot pulsing\n- Success states: checkmark animation\n- Page transitions: fade + slide"
+    },
+    {
+        "epic":  13,
+        "summary":  "[FL] Đa ngôn ngữ — Tiếng Việt và English",
+        "desc":  "🎯 GIÁ TRỊ KINH DOANH:\nMở rộng cho HV quốc tế hoặc HV muốn học bằng tiếng Anh.\n\n✅ KẾT QUẢ MONG ĐỢI:\n- flutter_localizations + intl package\n- 2 ngôn ngữ: Tiếng Việt (mặc định), English\n- Chuyển ngôn ngữ trong Settings, persist across sessions\n- Tất cả UI text đều qua localization (không hardcode)\n- RTL ready (nếu cần thêm ngôn ngữ sau)"
+    },
+    {
+        "epic":  13,
+        "summary":  "[FL] Thống kê Học tập Cá nhân — Learning Analytics",
+        "desc":  "🎯 GIÁ TRỊ KINH DOANH:\nHV thấy tiến trình học bằng chart — tạo động lực, giống Coursera Learning Dashboard.\n\n✅ KẾT QUẢ MONG ĐỢI:\n- Trang Analytics trong Profile:\n  + Weekly activity chart (fl_chart bar chart): số bài/ngày trong tuần\n  + Monthly progress: line chart tiến độ qua các tháng\n  + Stats cards: tổng giờ học, bài hoàn thành, quiz passed, streak\n  + Heatmap: ngày nào đã học trong năm (giống GitHub contributions)\n\n🎨 UI/UX:\nGiống GitHub profile contributions + Duolingo weekly report. Charts màu gradient, cards rounded."
+    },
+    {
+        "epic":  13,
+        "summary":  "[FL] Trang Giảng viên Công khai — Instructor Profile",
+        "desc":  "🎯 GIÁ TRỊ KINH DOANH:\nHV xem thông tin GV trước khi đăng ký — tạo niềm tin, giống Udemy instructor page.\n\n✅ KẾT QUẢ MONG ĐỢI:\n- Trang GV: avatar lớn, tên, chức danh, bio, rating avg, số HV, số khóa\n- Danh sách khóa của GV\n- Reviews tổng hợp từ tất cả khóa\n- Nút \u0027Gửi tin nhắn\u0027 (tương lai)\n- Truy cập từ course detail khi tap tên GV"
+    },
+    {
+        "epic":  13,
+        "summary":  "[FL] Chia sẻ Chứng chỉ lên Mạng xã hội",
+        "desc":  "🎯 GIÁ TRỊ KINH DOANH:\nHV khoe thành tích — marketing miễn phí, giống Coursera certificate sharing.\n\n✅ KẾT QUẢ MONG ĐỢI:\n- Nút Chia sẻ trên chứng chỉ\n- Tạo image certificate (rendered from template)\n- Share via: Facebook, LinkedIn, Zalo, Save to Gallery\n- Deep link: người xem tap link mở app hoặc web\n- Custom share text với tên khóa + link"
+    },
+    {
+        "epic":  13,
+        "summary":  "[FL] Tối ưu Hiệu năng và Bộ nhớ",
+        "desc":  "🎯 GIÁ TRỊ KINH DOANH:\nApp chạy mượt trên cả thiết bị cũ — không mất user vì lag.\n\n✅ KẾT QUẢ MONG ĐỢI:\n- Image caching (cached_network_image) với cache policy\n- Lazy loading lists (infinite scroll pagination)\n- Memory management: dispose controllers, cancel requests\n- Reduce app size: tree shaking, deferred components\n- Startup time \u003c 2 giây\n- Battery optimization: background tasks hợp lý"
+    },
+    {
+        "epic":  13,
+        "summary":  "[FL] Kiểm thử Toàn diện — Unit, Widget, Integration",
+        "desc":  "🎯 GIÁ TRỊ KINH DOANH:\nĐảm bảo chất lượng, giảm bug production — chuyên nghiệp.\n\n✅ KẾT QUẢ MONG ĐỢI:\n- Unit tests: repositories, providers, utils (coverage \u003e= 70%)\n- Widget tests: Login, Dashboard, Course Detail, Lesson Player\n- Integration tests: luồng login -\u003e dashboard -\u003e course -\u003e lesson\n- Test trên Android emulator + iOS simulator + 2 thiết bị thật\n- CI pipeline chạy tests tự động"
+    },
+    {
+        "epic":  13,
+        "summary":  "[FL] Chuẩn bị Phát hành App Store và Google Play",
+        "desc":  "🎯 GIÁ TRỊ KINH DOANH:\nApp lên store để user thật tải về — production release.\n\n✅ KẾT QUẢ MONG ĐỢI:\n- App icon, splash screen\n- Store listing: screenshots 6 màn hình, description, keywords\n- Android: signing key, Play Console setup, internal testing track\n- iOS: certificates, App Store Connect, TestFlight\n- Privacy policy + Terms of service URLs\n- Version 1.0.0 release notes\n- Crash reporting: Firebase Crashlytics setup"
+    }
+]

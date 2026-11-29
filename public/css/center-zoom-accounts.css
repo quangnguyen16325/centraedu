@@ -1,0 +1,722 @@
+.center-zoom-account-page {
+    box-sizing: border-box;
+    color: #0f172a;
+    font-family: Inter, system-ui, -apple-system, sans-serif;
+    padding: 20px;
+    width: 100%;
+}
+
+#zoom-account-list-container {
+    min-width: 0;
+    transition: opacity .18s ease;
+}
+
+#zoom-account-list-container.is-loading {
+    opacity: .5;
+    pointer-events: none;
+}
+
+.zoom-account-list-panel {
+    margin-bottom: 12px;
+}
+
+.zoom-account-list-head {
+    align-items: center;
+    display: flex;
+    gap: 16px;
+    justify-content: space-between;
+}
+
+.zoom-account-table .zoom-account-col-index {
+    min-width: 52px;
+    width: 52px;
+}
+
+.zoom-account-table th.zoom-account-col-index,
+.zoom-account-table td:first-child {
+    overflow-wrap: normal !important;
+    text-align: center;
+    white-space: nowrap !important;
+    word-break: normal !important;
+}
+
+.zoom-account-table .zoom-account-col-room {
+    min-width: 190px;
+}
+
+.zoom-account-table .zoom-account-col-meetings,
+.zoom-account-table .zoom-account-meeting-count {
+    text-align: center;
+    width: 82px;
+}
+
+.zoom-account-table .zoom-account-col-actions {
+    min-width: 360px;
+}
+
+.zoom-account-code {
+    background: #f8fafc;
+    border: 1px solid #dbe4f0;
+    border-radius: 8px;
+    color: #475569;
+    display: inline-block;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 11.5px;
+    max-width: 160px;
+    overflow: hidden;
+    padding: 6px 8px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.zoom-recording-mode,
+.zoom-account-status,
+.zoom-account-license {
+    align-items: center;
+    border-radius: 999px;
+    display: inline-flex;
+    font-size: 11.5px;
+    font-weight: 700;
+    gap: 6px;
+    line-height: 1.2;
+    padding: 6px 9px;
+    white-space: nowrap;
+}
+
+.zoom-account-license {
+    margin-top: 7px;
+    padding: 4px 8px;
+}
+
+.zoom-account-license.is-licensed {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    color: #1d4ed8;
+}
+
+.zoom-account-license.is-basic {
+    background: #fff7ed;
+    border: 1px solid #fed7aa;
+    color: #c2410c;
+}
+
+.zoom-account-license.is-unassigned,
+.zoom-account-license.is-unknown {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    color: #64748b;
+}
+
+.zoom-recording-mode {
+    background: #f8fafc;
+    border: 1px solid #dbe4f0;
+    color: #475569;
+}
+
+.zoom-account-status i {
+    font-size: 7px;
+}
+
+.zoom-account-status.is-active {
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    color: #047857;
+}
+
+.zoom-account-status.is-inactive {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    color: #64748b;
+}
+
+.zoom-account-actions {
+    display: grid;
+    gap: 6px;
+    grid-template-columns: repeat(4, minmax(76px, 1fr));
+    min-width: 344px;
+}
+
+.zoom-account-actions form {
+    display: block;
+    margin: 0;
+    min-width: 0;
+}
+
+.zoom-account-action {
+    align-items: center;
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    box-sizing: border-box;
+    cursor: pointer;
+    display: inline-flex;
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 700;
+    gap: 5px;
+    height: 36px;
+    justify-content: center;
+    margin: 0;
+    min-width: 0;
+    padding: 0 9px;
+    transition: background-color .15s ease, border-color .15s ease, transform .15s ease;
+    white-space: nowrap;
+    width: 100%;
+}
+
+.zoom-account-action:hover {
+    transform: translateY(-1px);
+}
+
+.zoom-account-action.is-enable {
+    background: #f0fdf4;
+    border-color: #bbf7d0;
+    color: #15803d;
+}
+
+.zoom-account-action.is-disable {
+    background: #fffbeb;
+    border-color: #fde68a;
+    color: #b45309;
+}
+
+.zoom-account-action.is-test {
+    background: #f0f9ff;
+    border-color: #bae6fd;
+    color: #0369a1;
+}
+
+.zoom-account-action.is-edit {
+    background: #fffbeb;
+    border-color: #fde68a;
+    color: #b45309;
+}
+
+.zoom-account-action.is-delete {
+    background: #fef2f2;
+    border-color: #fecaca;
+    color: #dc2626;
+}
+
+.zoom-account-guide {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    margin: 0 0 20px;
+    overflow: hidden;
+}
+
+.zoom-account-guide-header {
+    align-items: center;
+    background: #fff;
+    border: 0;
+    color: #0f172a;
+    cursor: pointer;
+    display: flex;
+    font-family: inherit;
+    justify-content: space-between;
+    padding: 14px 18px;
+    text-align: left;
+    width: 100%;
+}
+
+.zoom-account-guide-header > span {
+    align-items: center;
+    display: inline-flex;
+    font-size: 13px;
+    gap: 9px;
+}
+
+.zoom-account-guide-header > span i {
+    color: var(--primary-color, #1E3A8A);
+}
+
+.zoom-account-guide-chevron {
+    color: #94a3b8;
+    transition: transform .2s ease;
+}
+
+.zoom-account-guide-header[aria-expanded="true"] .zoom-account-guide-chevron {
+    transform: rotate(180deg);
+}
+
+.zoom-account-guide-body {
+    border-top: 1px solid #f1f5f9;
+    color: #475569;
+    font-size: 12.5px;
+    line-height: 1.7;
+    padding: 14px 20px 16px;
+}
+
+.zoom-account-guide-body ol {
+    counter-reset: zoom-guide-step;
+    display: grid;
+    gap: 12px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.zoom-account-guide-body li {
+    align-items: flex-start;
+    color: #475569;
+    counter-increment: zoom-guide-step;
+    display: grid;
+    gap: 2px 10px;
+    grid-template-columns: 28px minmax(0, 1fr);
+    line-height: 1.55;
+}
+
+.zoom-account-guide-body li::before {
+    align-items: center;
+    background: rgba(var(--primary-rgb, 30, 58, 138), .08);
+    border-radius: 50%;
+    color: var(--primary-color, #1E3A8A);
+    content: counter(zoom-guide-step);
+    display: inline-flex;
+    font-size: 11px;
+    font-weight: 800;
+    grid-row: 1 / span 2;
+    height: 28px;
+    justify-content: center;
+    margin-top: 1px;
+    width: 28px;
+}
+
+.zoom-account-guide-body li strong {
+    color: #0f172a;
+    font-size: 12.5px;
+}
+
+.zoom-account-guide-body li em {
+    color: #334155;
+    font-style: normal;
+    font-weight: 700;
+}
+
+.zoom-account-guide-body code {
+    background: #f1f5f9;
+    border-radius: 5px;
+    color: #334155;
+    padding: 2px 5px;
+}
+
+.zoom-account-modal-overlay {
+    align-items: center;
+    background: rgba(15, 23, 42, .55);
+    display: none;
+    inset: 0;
+    justify-content: center;
+    opacity: 0;
+    padding: 20px;
+    position: fixed;
+    transition: opacity .18s ease;
+    z-index: 10050;
+}
+
+.zoom-account-modal-overlay.is-visible {
+    opacity: 1;
+}
+
+.zoom-account-modal {
+    background: #fff;
+    border: 1px solid #dbe4f0;
+    border-radius: 18px;
+    box-shadow: 0 28px 80px rgba(15, 23, 42, .25);
+    max-height: calc(100vh - 40px);
+    max-width: 700px;
+    overflow: hidden;
+    transform: translateY(10px) scale(.99);
+    transition: transform .18s ease;
+    width: 100%;
+}
+
+.zoom-account-modal-overlay.is-visible .zoom-account-modal {
+    transform: translateY(0) scale(1);
+}
+
+.zoom-account-modal-header {
+    align-items: flex-start;
+    border-bottom: 1px solid #eef2f7;
+    display: flex;
+    gap: 14px;
+    justify-content: space-between;
+    padding: 18px 20px;
+}
+
+.zoom-account-modal-heading {
+    align-items: flex-start;
+    display: flex;
+    gap: 12px;
+    min-width: 0;
+}
+
+.zoom-account-modal-icon {
+    align-items: center;
+    background: rgba(var(--primary-rgb, 30, 58, 138), .08);
+    border-radius: 10px;
+    color: var(--primary-color, #1E3A8A);
+    display: inline-flex;
+    flex: 0 0 36px;
+    height: 36px;
+    justify-content: center;
+    width: 36px;
+}
+
+.zoom-account-modal-icon.is-danger {
+    background: #fef2f2;
+    color: #dc2626;
+}
+
+.zoom-account-modal-heading h4 {
+    color: #0f172a;
+    font-size: 17px;
+    font-weight: 800;
+    margin: 0;
+}
+
+.zoom-account-modal-heading p {
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.5;
+    margin: 3px 0 0;
+}
+
+.zoom-account-modal-close {
+    align-items: center;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+    color: #64748b;
+    cursor: pointer;
+    display: inline-flex;
+    flex: 0 0 34px;
+    height: 34px;
+    justify-content: center;
+    width: 34px;
+}
+
+.zoom-account-modal-body {
+    max-height: calc(100vh - 190px);
+    overflow-y: auto;
+    padding: 18px 20px;
+}
+
+.zoom-account-form-grid {
+    display: grid;
+    gap: 14px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.zoom-account-field {
+    min-width: 0;
+}
+
+.zoom-account-field-full {
+    grid-column: 1 / -1;
+}
+
+.zoom-account-field > label {
+    color: #475569;
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.2;
+    margin-bottom: 6px;
+}
+
+.zoom-account-field > label span {
+    color: #ef4444;
+}
+
+.zoom-account-field input {
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    box-sizing: border-box;
+    color: #0f172a;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    height: 42px;
+    outline: none;
+    padding: 0 13px;
+    transition: border-color .2s ease, box-shadow .2s ease;
+    width: 100%;
+}
+
+.zoom-account-field input:focus {
+    border-color: #94a3b8;
+    box-shadow: 0 0 0 3px rgba(148, 163, 184, .15);
+}
+
+.zoom-account-field small {
+    color: #64748b;
+    display: block;
+    font-size: 11.5px;
+    line-height: 1.5;
+    margin-top: 6px;
+}
+
+.zoom-account-secret-field {
+    position: relative;
+}
+
+.zoom-account-secret-field input {
+    padding-right: 44px;
+}
+
+.zoom-account-secret-field button {
+    align-items: center;
+    background: transparent;
+    border: 0;
+    color: #94a3b8;
+    cursor: pointer;
+    display: inline-flex;
+    height: 40px;
+    justify-content: center;
+    position: absolute;
+    right: 1px;
+    top: 1px;
+    width: 42px;
+}
+
+.zoom-account-check {
+    align-items: center;
+    color: #475569;
+    cursor: pointer;
+    display: inline-flex;
+    font-size: 12.5px;
+    font-weight: 600;
+    gap: 8px;
+    margin: 16px 0 0;
+}
+
+.zoom-account-check input {
+    accent-color: var(--primary-color, #1E3A8A);
+    height: 16px;
+    margin: 0;
+    width: 16px;
+}
+
+.zoom-account-validation {
+    align-items: flex-start;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: 12px;
+    color: #b91c1c;
+    display: flex;
+    font-size: 12px;
+    gap: 9px;
+    margin-bottom: 14px;
+    padding: 11px 12px;
+}
+
+.zoom-account-validation ul {
+    margin: 4px 0 0;
+    padding-left: 18px;
+}
+
+.zoom-account-modal-actions {
+    align-items: center;
+    background: #f8fafc;
+    border-top: 1px solid #e2e8f0;
+    display: flex;
+    gap: 9px;
+    justify-content: flex-end;
+    padding: 13px 20px;
+}
+
+.zoom-account-button {
+    align-items: center;
+    border-radius: 9px;
+    box-sizing: border-box;
+    cursor: pointer;
+    display: inline-flex;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    gap: 7px;
+    height: 38px;
+    justify-content: center;
+    padding: 0 16px;
+}
+
+.zoom-account-button.is-secondary {
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    color: #475569;
+}
+
+.zoom-account-button.is-primary {
+    background: var(--primary-color, #1E3A8A);
+    border: 1px solid var(--primary-color, #1E3A8A);
+    color: #fff;
+}
+
+.zoom-account-button.is-danger {
+    background: #dc2626;
+    border: 1px solid #dc2626;
+    color: #fff;
+}
+
+.zoom-account-button:disabled {
+    cursor: not-allowed;
+    opacity: .65;
+}
+
+.zoom-account-delete-modal {
+    max-width: 480px;
+}
+
+.zoom-account-delete-content {
+    color: #475569;
+    font-size: 13px;
+    line-height: 1.65;
+    padding: 20px;
+}
+
+.zoom-account-toast {
+    align-items: flex-start;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-left-width: 4px;
+    border-radius: 12px;
+    bottom: 22px;
+    box-shadow: 0 18px 45px rgba(15, 23, 42, .18);
+    color: #475569;
+    display: none;
+    flex-direction: column;
+    font-size: 12px;
+    gap: 2px;
+    max-width: 340px;
+    padding: 12px 14px;
+    position: fixed;
+    right: 22px;
+    z-index: 10100;
+}
+
+.zoom-account-toast strong {
+    color: #0f172a;
+    font-size: 13px;
+}
+
+.zoom-account-toast.is-success {
+    border-left-color: #10b981;
+}
+
+.zoom-account-toast.is-error {
+    border-left-color: #ef4444;
+}
+
+@media (max-width: 1024px) {
+    .zoom-account-list-head {
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 900px) {
+    .center-zoom-account-page .center-stat-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .center-zoom-account-page {
+        padding: 14px 12px;
+    }
+
+    .center-zoom-account-page .center-stat-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+
+    .zoom-account-list-panel {
+        padding: 14px;
+    }
+
+    .zoom-account-list-head {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .zoom-account-guide-body {
+        padding: 14px;
+    }
+
+    .zoom-account-guide-body ol {
+        gap: 14px;
+    }
+
+    .zoom-account-modal-overlay {
+        align-items: flex-end;
+        padding: 0;
+    }
+
+    .zoom-account-modal {
+        border-bottom-left-radius: 0;
+        border-bottom-right-radius: 0;
+        max-height: calc(100vh - 12px);
+        max-width: none;
+    }
+
+    .zoom-account-modal-header {
+        padding: 15px 14px;
+    }
+
+    .zoom-account-modal-body {
+        max-height: calc(100vh - 165px);
+        padding: 15px 14px;
+    }
+
+    .zoom-account-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .zoom-account-field-full {
+        grid-column: auto;
+    }
+
+    .zoom-account-modal-actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        padding: 12px 14px;
+    }
+
+    .zoom-account-button {
+        padding: 0 10px;
+        width: 100%;
+    }
+
+    .zoom-account-toast {
+        bottom: 12px;
+        left: 12px;
+        max-width: none;
+        right: 12px;
+    }
+}
+
+@media (max-width: 420px) {
+    .center-zoom-account-page {
+        padding-left: 8px;
+        padding-right: 8px;
+    }
+
+    .zoom-account-list-panel {
+        padding: 12px;
+    }
+
+    .zoom-account-modal-heading p {
+        display: none;
+    }
+
+    .zoom-account-modal-icon {
+        flex-basis: 32px;
+        height: 32px;
+        width: 32px;
+    }
+
+    .zoom-account-modal-heading h4 {
+        font-size: 15px;
+    }
+}

@@ -1,0 +1,81 @@
+.center-form-button {
+    box-sizing: border-box;
+    min-height: 40px;
+    padding: 0 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+    text-decoration: none !important;
+    cursor: pointer;
+    line-height: 1.2;
+    transition: background .2s, border-color .2s, box-shadow .2s, transform .2s;
+}
+
+.center-form-button--secondary {
+    background: #ffffff !important;
+    color: #475569 !important;
+    border: 1.5px solid #cbd5e1 !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .03);
+}
+
+.center-form-button--secondary:hover,
+.center-form-button--secondary:focus,
+.center-form-button--secondary:active {
+    background: #f8fafc !important;
+    color: #1e293b !important;
+    border-color: #94a3b8 !important;
+    text-decoration: none !important;
+}
+
+.center-form-button--primary {
+    background: linear-gradient(135deg, var(--primary-dark, #172554), var(--primary-color, #1E3A8A)) !important;
+    color: #ffffff !important;
+    border: 0 !important;
+    box-shadow: 0 3px 10px rgba(30, 58, 138, .2);
+}
+
+.center-form-button--primary:hover,
+.center-form-button--primary:focus,
+.center-form-button--primary:active {
+    background: linear-gradient(135deg, var(--primary-color, #1E3A8A), var(--primary-dark, #172554)) !important;
+    color: #ffffff !important;
+    box-shadow: 0 6px 16px rgba(30, 58, 138, .3);
+    transform: translateY(-1px);
+    text-decoration: none !important;
+}
+
+.center-form-button--danger {
+    background: #fff5f5 !important;
+    color: #dc2626 !important;
+    border: 1px solid #fecaca !important;
+    box-shadow: none;
+}
+
+.center-form-button--danger:hover,
+.center-form-button--danger:focus,
+.center-form-button--danger:active {
+    background: #fee2e2 !important;
+    color: #b91c1c !important;
+    border-color: #fca5a5 !important;
+    text-decoration: none !important;
+}
+
+.center-form-button:focus-visible {
+    outline: 3px solid rgba(148, 163, 184, .45);
+    outline-offset: 2px;
+}
+
+.center-form-button:disabled,
+.center-form-button:disabled:hover,
+.center-form-button.disabled {
+    opacity: 0.55 !important;
+    cursor: not-allowed !important;
+    box-shadow: none !important;
+    transform: none !important;
+}

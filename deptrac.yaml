@@ -1,0 +1,111 @@
+deptrac:
+  paths:
+    - ./app
+
+  layers:
+    - name: Controller
+      collectors:
+        - type: classNameRegex
+          value: '#^App\\(Http\\Controllers|Controller)\\(?!Handler\\).*#'
+    - name: Handler
+      collectors:
+        - type: classNameRegex
+          value: '#^App\\(Http\\Handlers|Handler|Controller\\Handler)\\.*#'
+    - name: Service
+      collectors:
+        - type: classNameRegex
+          value: '#^App\\Services?\\.*#'
+    - name: Repository
+      collectors:
+        - type: classNameRegex
+          value: '#^App\\Repository\\.*#'
+    - name: DTO
+      collectors:
+        - type: classNameRegex
+          value: '#^App\\DTO\\.*#'
+
+  ruleset:
+    Controller:
+      - Handler
+      - DTO
+    Handler:
+      - Service
+      - Repository
+      - DTO
+    Service:
+      - Service
+      - Repository
+      - DTO
+    Repository:
+      - Repository
+      - DTO
+    DTO: ~
+
+  # Legacy architectural debt tracked for P3 refactoring (EDU-528).
+  # New violations outside this list will fail Deptrac.
+  skip_violations:
+    App\Controller\CTSV\CommonController:
+      - App\Repository\DM_DotDanhGia\DM_DotDanhGia_Repository
+      - App\Repository\DM_LopHoc\DM_LopHoc_Repository
+      - App\Repository\DM_MauTieuChi\DM_MauTieuChi_Repository
+      - App\Repository\DanhGiaChiTiet\DanhGiaChiTiet_Repository
+      - App\Repository\SV\SV_Repository
+      - App\Service\DTAPIService
+      - App\Service\DanhGiaService
+      - App\Service\ExcelService
+      - App\Service\TieuChiService
+    App\Controller\CTSV\DM_DiemRenLuyen_Controller:
+      - App\Repository\DM_DotDanhGia\DM_DotDanhGia_Repository
+      - App\Repository\DM_LopHoc\DM_LopHoc_Repository
+      - App\Repository\DM_MauTieuChi\DM_MauTieuChi_Repository
+      - App\Repository\DanhGiaChiTiet\DanhGiaChiTiet_Repository
+      - App\Repository\SV\SV_Repository
+      - App\Service\DTAPIService
+      - App\Service\DanhGiaService
+      - App\Service\TieuChiService
+    App\Controller\CTSV\DM_GiangVien_Controller:
+      - App\Repository\GV\GV_Repository
+    App\Controller\CTSV\DM_HocKy_Controller:
+      - App\Repository\DM_DotDanhGia\DM_DotDanhGia_Repository
+      - App\Repository\DM_MauTieuChi\DM_MauTieuChi_Repository
+      - App\Service\DTAPIService
+    App\Controller\CTSV\DM_LopHoc_Controller:
+      - App\Repository\DM_LopHoc\DM_LopHoc_Repository
+      - App\Service\DTAPIService
+    App\Controller\CTSV\DM_MauTieuChi_Controller:
+      - App\Repository\DM_MauTieuChi\DM_MauTieuChi_Repository
+      - App\Service\TieuChiService
+    App\Controller\CTSV\DM_SinhVien_Controller:
+      - App\Repository\SV\SV_Repository
+      - App\Service\DTAPIService
+    App\Controller\GVCN\GVController:
+      - App\Repository\DM_DotDanhGia\DM_DotDanhGia_Repository
+      - App\Repository\DM_LopHoc\DM_LopHoc_Repository
+      - App\Repository\DM_MauTieuChi\DM_MauTieuChi_Repository
+      - App\Repository\DanhGiaChiTiet\DanhGiaChiTiet_Repository
+      - App\Repository\SV\SV_Repository
+      - App\Service\DTAPIService
+      - App\Service\DanhGiaService
+      - App\Service\TieuChiService
+    App\Controller\SV\CBLQuanLyController:
+      - App\Repository\DM_DotDanhGia\DM_DotDanhGia_Repository
+      - App\Repository\DM_MauTieuChi\DM_MauTieuChi_Repository
+      - App\Repository\DanhGiaChiTiet\DanhGiaChiTiet_Repository
+      - App\Repository\SV\SV_Repository
+      - App\Service\DTAPIService
+      - App\Service\DanhGiaService
+      - App\Service\ExcelService
+      - App\Service\TieuChiService
+    App\Controller\SV\DanhGiaController:
+      - App\Repository\DM_DotDanhGia\DM_DotDanhGia_Repository
+      - App\Repository\DM_MauTieuChi\DM_MauTieuChi_Repository
+      - App\Repository\DanhGiaChiTiet\DanhGiaChiTiet_Repository
+      - App\Service\DTAPIService
+      - App\Service\DanhGiaService
+      - App\Service\TieuChiService
+    App\Repository\DM_DotDanhGia\DM_DotDanhGia_Repository:
+      - App\Service\DTAPIService
+    App\Repository\DM_LopHoc\DM_LopHoc_Repository:
+      - App\Service\DTAPIService
+    App\Repository\GV\GV_Repository:
+      - App\Service\DTAPIService

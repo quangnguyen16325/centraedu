@@ -1,0 +1,317 @@
+.right_col > .col-md-12,
+.mh-page,
+.ex-wrap,
+.cat-page,
+.dt-page,
+.qb.col-md-12 {
+    float: none !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box;
+}
+
+.mh-page,
+.ex-wrap,
+.cat-page,
+.dt-page,
+.qb {
+    overflow-x: clip;
+}
+
+.mh-hero,
+.mh-filter-card,
+.mh-card,
+.mh-edit-panel,
+.pg-modal,
+.ex-card,
+.ex-list-item,
+.cat-hero-header,
+.cat-panel,
+.cat-item-card,
+.dt-header,
+.dt-card,
+.dt-stat,
+.wz-panel {
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+@media (max-width: 1024px) {
+    .mh-filter-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .mh-filter-actions {
+        grid-column: 1 / -1;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+    }
+
+    .ex-grid {
+        grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+    }
+
+    .ex-list-item {
+        grid-template-columns: 48px minmax(0, 1fr);
+    }
+
+    .ex-list-metrics,
+    .ex-list-actions-col {
+        grid-column: 1 / -1;
+        width: 100%;
+    }
+
+    .cat-item-card.is-child {
+        margin-left: 12px;
+        margin-right: 0;
+    }
+}
+
+@media (max-width: 991px) {
+    .right_col > .col-md-10,
+    .right_col > .col-md-offset-1,
+    .exam-show-shell {
+        float: none !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        margin-left: 0 !important;
+        min-width: 0 !important;
+    }
+}
+
+@media (max-width: 768px) {
+    .mh-page,
+    .ex-wrap,
+    .cat-page,
+    .dt-page,
+    .qb {
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+    .mh-hero,
+    .dt-header,
+    .cat-hero-header {
+        padding: 18px;
+        border-radius: 14px;
+    }
+
+    .mh-hero-content,
+    .dt-header > div,
+    .cat-hero-header > div {
+        align-items: stretch !important;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .mh-hero-action,
+    .cat-hero-btn,
+    .dt-header button {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .mh-filter-grid,
+    .mh-filter-advanced {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .mh-filter-actions,
+    .mh-filter-button {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .mh-card-inner {
+        grid-template-columns: 48px minmax(0, 1fr) auto;
+    }
+
+    .mh-card-stats,
+    .mh-card-stats.is-uncategorized {
+        grid-column: 1 / -1;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        border-left: 0;
+        border-top: 1px solid #f1f5f9;
+    }
+
+    .mh-card-title,
+    .mh-card-meta,
+    .mh-usage,
+    .ex-card-title,
+    .dt-title,
+    .cat-item-name {
+        overflow-wrap: anywhere;
+    }
+
+    .mh-edit-overlay,
+    .pg-overlay,
+    #contentModal,
+    .wz-overlay,
+    .cat-modal-overlay,
+    .qb-modal-overlay {
+        padding: 12px;
+        align-items: flex-start;
+    }
+
+    .mh-edit-panel,
+    .pg-modal,
+    .wz-panel,
+    .cat-modal-dialog,
+    .qb-modal {
+        width: 100%;
+        max-width: 100%;
+        max-height: calc(100dvh - 24px);
+    }
+
+    .mh-row,
+    .mh-edit-body .mh-row[style],
+    .wz-row,
+    .wz-row3,
+    .qb-row,
+    .qb-row-3,
+    .qb-score-grid {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+
+    .type-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ex-tabs-bar {
+        align-items: stretch;
+    }
+
+    .ex-tabs-group {
+        width: 100%;
+    }
+
+    .ex-tab-pill {
+        flex: 1 1 auto;
+        justify-content: center;
+    }
+
+    .ex-grid,
+    .dt-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .ex-card-metrics,
+    .ex-list-metrics,
+    .dt-info-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ex-card-footer,
+    .dt-footer,
+    .ex-list-actions-col {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .ex-wrap .center-filter-fields > *,
+    .ex-wrap .center-filter-search-box {
+        flex: 1 1 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+    }
+
+    .ex-wrap .center-filter-actions {
+        width: 100%;
+    }
+
+    .dt-stats {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .wz-steps {
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 14px;
+    }
+
+    .wz-step-line {
+        width: 24px;
+        margin: 0 4px;
+    }
+
+    .wz-body {
+        padding: 16px;
+        max-height: calc(100dvh - 220px);
+    }
+
+    .cat-toolbar .cat-field,
+    .cat-toolbar .cat-field:first-child {
+        flex: 1 1 100%;
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .cat-item-card,
+    .cat-item-card.is-child {
+        grid-template-columns: minmax(0, 1fr);
+        margin-left: 0;
+        margin-right: 0;
+    }
+}
+
+@media (max-width: 576px) {
+    .ex-list-item {
+        grid-template-columns: minmax(0, 1fr) !important;
+        padding: 14px !important;
+    }
+
+    .ex-list-icon-box {
+        display: none !important;
+    }
+
+    .ex-list-actions-col {
+        flex-direction: row !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        flex-wrap: wrap !important;
+        gap: 8px !important;
+    }
+
+    .ex-list-meta-item {
+        white-space: normal !important;
+        word-break: break-word !important;
+    }
+
+    .ex-card-tag {
+        max-width: 100%;
+        white-space: normal !important;
+        word-break: break-word !important;
+    }
+}
+
+@media (max-width: 375px) {
+    .mh-card-stats,
+    .mh-card-stats.is-uncategorized,
+    .dt-stats,
+    .dt-info-grid,
+    .type-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .ex-card-metrics,
+    .ex-list-metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .mh-filter-button,
+    .center-filter-btn-submit,
+    .center-filter-btn-reset,
+    .cat-toolbar-actions .cat-btn {
+        flex-basis: 100%;
+    }
+
+    .mh-card-actions button,
+    .mh-card-actions a,
+    .act-btn {
+        width: 36px;
+        height: 36px;
+    }
+}

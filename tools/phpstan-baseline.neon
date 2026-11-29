@@ -1,0 +1,11 @@
+parameters:
+	ignoreErrors:
+		-
+			message: "#^Class Agence104\\\\LiveKit\\\\EgressServiceClient constructor invoked with 4 parameters, 0\\-3 required\\.$#"
+			count: 1
+			path: ../app/Factories/LiveKitSdkFactory.php
+
+		-
+			message: "#^Class Agence104\\\\LiveKit\\\\RoomServiceClient constructor invoked with 4 parameters, 0\\-3 required\\.$#"
+			count: 1
+			path: ../app/Factories/LiveKitSdkFactory.php

@@ -1,0 +1,664 @@
+/* =============================================================================
+   Modern UI Overlay for BS3 Gentelella Admin Template
+   Adds modern aesthetics without breaking BS3 classes
+   ============================================================================= */
+
+/* ---------- CSS Variables ---------- */
+:root {
+  --primary: #4f46e5;
+  --primary-hover: #4338ca;
+  --primary-light: #eef2ff;
+  --success: #059669;
+  --success-hover: #047857;
+  --info: #0891b2;
+  --info-hover: #0e7490;
+  --warning: #d97706;
+  --danger: #dc2626;
+  --danger-hover: #b91c1c;
+  --text-primary: #1e293b;
+  --text-secondary: #64748b;
+  --text-muted: #94a3b8;
+  --bg-body: #f1f5f9;
+  --bg-white: #ffffff;
+  --bg-card: #ffffff;
+  --border-color: #e2e8f0;
+  --border-radius: 10px;
+  --border-radius-sm: 6px;
+  --border-radius-lg: 14px;
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+  --transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ---------- Global ---------- */
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+}
+
+.right_col {
+  background: var(--bg-body) !important;
+}
+
+a {
+  transition: var(--transition);
+}
+
+/* ---------- Typography ---------- */
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6 {
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.x_title h2 {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* ---------- Cards / Panels (x_panel) ---------- */
+.x_panel {
+  background: var(--bg-card) !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: var(--border-radius) !important;
+  box-shadow: var(--shadow-sm) !important;
+  padding: 20px !important;
+  margin-bottom: 16px;
+  transition: var(--transition);
+}
+
+.x_panel:hover {
+  box-shadow: var(--shadow) !important;
+}
+
+.x_title {
+  border-bottom: 2px solid var(--border-color) !important;
+  padding-bottom: 8px;
+  margin-bottom: 14px;
+}
+
+.x_content {
+  padding: 0 !important;
+}
+
+.panel {
+  border-radius: var(--border-radius) !important;
+  border: 1px solid var(--border-color) !important;
+  box-shadow: var(--shadow-sm) !important;
+}
+
+.panel-heading {
+  border-radius: var(--border-radius) var(--border-radius) 0 0 !important;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  border-radius: var(--border-radius-sm) !important;
+  font-weight: 500 !important;
+  font-size: 13px !important;
+  padding: 7px 16px !important;
+  transition: var(--transition) !important;
+  border: none !important;
+  letter-spacing: 0;
+  text-shadow: none !important;
+  box-shadow: var(--shadow-sm) !important;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md) !important;
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn-primary {
+  background: var(--primary) !important;
+  color: #fff !important;
+}
+.btn-primary:hover, .btn-primary:focus {
+  background: var(--primary-hover) !important;
+  color: #fff !important;
+}
+
+.btn-success {
+  background: var(--success) !important;
+  color: #fff !important;
+}
+.btn-success:hover, .btn-success:focus {
+  background: var(--success-hover) !important;
+  color: #fff !important;
+}
+
+.btn-info {
+  background: var(--info) !important;
+  color: #fff !important;
+}
+.btn-info:hover, .btn-info:focus {
+  background: var(--info-hover) !important;
+  color: #fff !important;
+}
+
+.btn-danger {
+  background: var(--danger) !important;
+  color: #fff !important;
+}
+.btn-danger:hover, .btn-danger:focus {
+  background: var(--danger-hover) !important;
+  color: #fff !important;
+}
+
+.btn-warning {
+  background: var(--warning) !important;
+  color: #fff !important;
+}
+
+.btn-default, .btn-light {
+  background: var(--bg-white) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border-color) !important;
+}
+.btn-default:hover, .btn-light:hover {
+  background: #f8fafc !important;
+  border-color: #cbd5e1 !important;
+}
+
+.btn-dark {
+  background: #334155 !important;
+  color: #fff !important;
+}
+
+.btn-sm {
+  padding: 4px 10px !important;
+  font-size: 12px !important;
+}
+
+.btn-lg {
+  padding: 10px 24px !important;
+  font-size: 15px !important;
+  border-radius: var(--border-radius) !important;
+}
+
+.btn-group .btn {
+  border-radius: 0 !important;
+}
+
+.btn-group .btn:first-child {
+  border-radius: var(--border-radius-sm) 0 0 var(--border-radius-sm) !important;
+}
+
+.btn-group .btn:last-child {
+  border-radius: 0 var(--border-radius-sm) var(--border-radius-sm) 0 !important;
+}
+
+/* ---------- Tables ---------- */
+.table {
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+}
+
+.table > thead > tr > th {
+  background: #f8fafc !important;
+  color: var(--text-secondary) !important;
+  font-weight: 600 !important;
+  font-size: 12px !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+  border-bottom: 2px solid var(--border-color) !important;
+  padding: 10px 12px !important;
+  white-space: nowrap;
+}
+
+.table > tbody > tr > td {
+  padding: 10px 12px !important;
+  vertical-align: middle !important;
+  border-top: 1px solid #f1f5f9 !important;
+  font-size: 13px;
+  color: var(--text-primary);
+}
+
+.table > tbody > tr:hover > td {
+  background: #f8fafc !important;
+}
+
+.table-striped > tbody > tr:nth-of-type(odd) {
+  background-color: #fafbfc !important;
+}
+
+.table-striped > tbody > tr:nth-of-type(even) {
+  background-color: var(--bg-white) !important;
+}
+
+.table-bordered {
+  border: 1px solid var(--border-color) !important;
+  border-radius: var(--border-radius-sm);
+  overflow: hidden;
+}
+
+.table-bordered > thead > tr > th,
+.table-bordered > tbody > tr > td {
+  border: 1px solid #eef2f7 !important;
+}
+
+table.jambo_table thead {
+  background: linear-gradient(135deg, #334155, #475569) !important;
+  color: #fff !important;
+}
+
+table.jambo_table thead th {
+  color: #fff !important;
+}
+
+/* ---------- Forms ---------- */
+.form-control {
+  border-radius: var(--border-radius-sm) !important;
+  border: 1.5px solid var(--border-color) !important;
+  padding: 8px 12px !important;
+  font-size: 13px !important;
+  transition: var(--transition) !important;
+  color: var(--text-primary) !important;
+  background: var(--bg-white) !important;
+  height: auto !important;
+}
+
+.form-control:focus {
+  border-color: var(--primary) !important;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12) !important;
+  outline: none !important;
+}
+
+select.form-control {
+  -webkit-appearance: menulist;
+  -moz-appearance: menulist;
+  appearance: menulist;
+  padding-right: 8px !important;
+  line-height: 1.4 !important;
+}
+
+label, .control-label {
+  font-weight: 500 !important;
+  font-size: 13px !important;
+  color: var(--text-secondary) !important;
+  margin-bottom: 4px !important;
+}
+
+textarea.form-control {
+  min-height: 80px;
+}
+
+.input-group-addon {
+  border-radius: var(--border-radius-sm) !important;
+  border: 1.5px solid var(--border-color) !important;
+  background: #f8fafc !important;
+}
+
+/* ---------- Sidebar ---------- */
+.left_col {
+  transition: var(--transition) !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+}
+
+.left_col .scroll-view {
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  height: 100vh;
+  position: relative;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+/* Ensure sidebar scrollbar is visible and usable */
+.left_col::-webkit-scrollbar,
+.left_col .scroll-view::-webkit-scrollbar {
+  display: none;
+}
+
+.nav.side-menu > li > a {
+  font-size: 13px !important;
+  font-weight: 450 !important;
+  padding: 10px 24px 10px 18px !important;
+  transition: var(--transition) !important;
+  border-radius: 0 !important;
+}
+
+.nav.side-menu > li > a:hover {
+  opacity: 0.95;
+}
+
+.nav.side-menu > li.active > a {
+  font-weight: 600 !important;
+}
+
+.nav.child_menu > li > a {
+  font-size: 12.5px !important;
+  padding: 7px 10px 7px 35px !important;
+}
+
+.profile_info h2 {
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  margin-top: 4px !important;
+}
+
+.profile_info span {
+  font-size: 12px !important;
+  opacity: 0.75;
+}
+
+.menu_section h3 {
+  font-size: 11px !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.1em !important;
+  font-weight: 700 !important;
+}
+
+.img-circle.profile_img {
+  border: 3px solid rgba(255,255,255,0.25) !important;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+/* ---------- Top Nav ---------- */
+.top_nav .nav_menu {
+  background: var(--bg-white) !important;
+  box-shadow: var(--shadow-sm) !important;
+  border-bottom: 1px solid var(--border-color) !important;
+}
+
+.nav.navbar-nav > li > a {
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  color: var(--text-primary) !important;
+}
+
+.user-profile img {
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  object-fit: cover;
+  margin-right: 6px;
+}
+
+/* ---------- Alerts ---------- */
+.alert {
+  border-radius: var(--border-radius-sm) !important;
+  border: none !important;
+  font-size: 13px !important;
+  padding: 12px 16px !important;
+  font-weight: 450;
+}
+
+.alert-success {
+  background: #ecfdf5 !important;
+  color: #065f46 !important;
+  border-left: 4px solid var(--success) !important;
+}
+
+.alert-danger {
+  background: #fef2f2 !important;
+  color: #991b1b !important;
+  border-left: 4px solid var(--danger) !important;
+}
+
+.alert-warning {
+  background: #fffbeb !important;
+  color: #92400e !important;
+  border-left: 4px solid var(--warning) !important;
+}
+
+.alert-info {
+  background: #ecfeff !important;
+  color: #164e63 !important;
+  border-left: 4px solid var(--info) !important;
+}
+
+/* ---------- Badges / Labels ---------- */
+.label, .badge {
+  border-radius: 20px !important;
+  font-weight: 500 !important;
+  font-size: 11px !important;
+  padding: 3px 10px !important;
+}
+
+.label-primary, .badge-primary { background: var(--primary) !important; }
+.label-success, .badge-success { background: var(--success) !important; }
+.label-info, .badge-info { background: var(--info) !important; }
+.label-warning, .badge-warning { background: var(--warning) !important; color: #fff !important; }
+.label-danger, .badge-danger { background: var(--danger) !important; }
+
+/* ---------- Modals ---------- */
+.modal-content {
+  border-radius: var(--border-radius-lg) !important;
+  border: none !important;
+  box-shadow: var(--shadow-lg) !important;
+  overflow: hidden;
+}
+
+.modal-header {
+  background: linear-gradient(135deg, var(--primary), #6366f1);
+  color: #fff;
+  padding: 16px 20px !important;
+  border-bottom: none !important;
+}
+
+.modal-header .modal-title {
+  font-weight: 600 !important;
+  font-size: 16px !important;
+  color: inherit;
+}
+
+.modal-header .close {
+  color: inherit;
+  opacity: 0.8;
+  text-shadow: none !important;
+}
+
+.modal-body {
+  padding: 20px !important;
+}
+
+.modal-footer {
+  border-top: 1px solid var(--border-color) !important;
+  padding: 14px 20px !important;
+}
+
+/* ---------- Pagination ---------- */
+.pagination > li > a,
+.pagination > li > span {
+  border-radius: var(--border-radius-sm) !important;
+  margin: 0 2px !important;
+  border: 1px solid var(--border-color) !important;
+  color: var(--text-primary) !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  padding: 6px 12px !important;
+  transition: var(--transition) !important;
+}
+
+.pagination > li > a:hover {
+  background: var(--primary-light) !important;
+  border-color: var(--primary) !important;
+  color: var(--primary) !important;
+}
+
+.pagination > .active > a,
+.pagination > .active > a:hover,
+.pagination > .active > span {
+  background: var(--primary) !important;
+  border-color: var(--primary) !important;
+  color: #fff !important;
+}
+
+/* ---------- Breadcrumbs ---------- */
+.breadcrumb {
+  background: transparent !important;
+  padding: 0 !important;
+  font-size: 13px;
+}
+
+/* ---------- Progress Bars ---------- */
+.progress {
+  border-radius: 20px !important;
+  height: 8px !important;
+  background: #e2e8f0 !important;
+  box-shadow: none !important;
+  overflow: hidden;
+}
+
+.progress-bar {
+  border-radius: 20px !important;
+  background: linear-gradient(90deg, var(--primary), #818cf8) !important;
+}
+
+/* ---------- Tooltip / Popover ---------- */
+.tooltip-inner {
+  border-radius: var(--border-radius-sm) !important;
+  font-size: 12px !important;
+  padding: 6px 10px !important;
+}
+
+/* ---------- Dropdown ---------- */
+.dropdown-menu {
+  border-radius: var(--border-radius) !important;
+  border: 1px solid var(--border-color) !important;
+  box-shadow: var(--shadow-lg) !important;
+  padding: 6px 0 !important;
+  animation: dropdownFadeIn 0.15s ease-out;
+}
+
+@keyframes dropdownFadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.dropdown-menu > li > a {
+  padding: 8px 16px !important;
+  font-size: 13px !important;
+  transition: var(--transition) !important;
+}
+
+.dropdown-menu > li > a:hover {
+  background: var(--primary-light) !important;
+  color: var(--primary) !important;
+}
+
+/* ---------- Well ---------- */
+.well {
+  border-radius: var(--border-radius) !important;
+  border: 1px solid var(--border-color) !important;
+  background: #f8fafc !important;
+  box-shadow: none !important;
+}
+
+/* ---------- Footer ---------- */
+footer {
+  font-size: 12px !important;
+  color: var(--text-muted) !important;
+  padding: 12px 20px !important;
+}
+
+/* ---------- Custom Scrollbar ---------- */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* ---------- DataTables Modern ---------- */
+.dataTables_wrapper .dataTables_filter input {
+  border-radius: var(--border-radius-sm) !important;
+  border: 1.5px solid var(--border-color) !important;
+  padding: 6px 12px !important;
+  font-size: 13px !important;
+}
+
+.dataTables_wrapper .dataTables_filter input:focus {
+  border-color: var(--primary) !important;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12) !important;
+  outline: none;
+}
+
+.dataTables_wrapper .dataTables_length select {
+  border-radius: var(--border-radius-sm) !important;
+  border: 1.5px solid var(--border-color) !important;
+  padding: 4px 8px !important;
+}
+
+.dataTables_wrapper .dataTables_info {
+  font-size: 12px !important;
+  color: var(--text-muted) !important;
+}
+
+/* ---------- Tabs ---------- */
+.nav-tabs > li > a {
+  border-radius: var(--border-radius-sm) var(--border-radius-sm) 0 0 !important;
+  font-weight: 500 !important;
+  font-size: 13px !important;
+  transition: var(--transition) !important;
+}
+
+.nav-tabs > li.active > a {
+  border-bottom: 2px solid var(--primary) !important;
+  color: var(--primary) !important;
+  font-weight: 600 !important;
+}
+
+/* ---------- Checkbox & Radio ---------- */
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: var(--primary);
+}
+
+/* ---------- Smooth transitions for interactive elements ---------- */
+a, .btn, .form-control, .nav > li > a, .dropdown-menu > li > a {
+  transition: var(--transition) !important;
+}
+
+/* ---------- Print cleanup ---------- */
+@media print {
+  .x_panel {
+    box-shadow: none !important;
+    border: 1px solid #ddd !important;
+  }
+  .btn:hover {
+    transform: none !important;
+  }
+}
+
+/* ---------- Responsive polish ---------- */
+@media (max-width: 768px) {
+  .x_panel {
+    padding: 14px !important;
+    border-radius: var(--border-radius-sm) !important;
+  }
+
+  .table > thead > tr > th,
+  .table > tbody > tr > td {
+    padding: 8px 6px !important;
+    font-size: 12px !important;
+  }
+
+  .btn {
+    padding: 6px 12px !important;
+    font-size: 12px !important;
+  }
+}

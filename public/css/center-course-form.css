@@ -1,0 +1,105 @@
+.kh-form-actions .kh-action-button{box-sizing:border-box!important;width:auto;height:42px!important;min-height:42px!important;max-height:42px!important;margin:0!important;display:inline-flex!important;align-items:center;justify-content:center;align-self:center;gap:9px;padding:0 20px!important;border:1px solid transparent;border-radius:10px;font-family:Inter,system-ui,sans-serif;font-size:14px;font-weight:700;line-height:1;text-decoration:none!important;white-space:nowrap;cursor:pointer;transition:background-color .18s,border-color .18s,color .18s,box-shadow .18s}
+.kh-form-actions .kh-action-button--primary{background:var(--primary-color,#1E3A8A);border-color:var(--primary-color,#1E3A8A);color:#fff!important;box-shadow:0 4px 12px rgba(30, 58, 138,.16)}
+.kh-form-actions .kh-action-button--primary:hover{background:var(--primary-dark,#172554);border-color:var(--primary-dark,#172554);color:#fff!important}
+.kh-form-actions .kh-action-button--secondary{background:#f1f5f9;border-color:#cbd5e1;color:#475569!important}
+.kh-form-actions .kh-action-button--secondary:hover{background:#e2e8f0;border-color:#cbd5e1;color:#1e293b!important}
+.kh-form-actions .kh-action-button:focus-visible{outline:2px solid #94a3b8;outline-offset:2px}
+
+@media (max-width: 991.98px) {
+    .center-management-responsive .kh-form,
+    .center-management-responsive .kh-form form,
+    .center-management-responsive .kh-form .kh-thumbnail-section {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    .center-management-responsive .kh-form form > .row {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        width: 100%;
+        margin: 0 0 20px;
+    }
+
+    .center-management-responsive .kh-form form > .row::before,
+    .center-management-responsive .kh-form form > .row::after {
+        display: none;
+    }
+
+    .center-management-responsive .kh-form form > .row > [class*="col-"] {
+        float: none !important;
+        width: 100% !important;
+        min-width: 0;
+        max-width: none;
+        padding: 0 !important;
+    }
+
+    .center-management-responsive .kh-form .form-control,
+    .center-management-responsive .kh-form .center-form-select,
+    .center-management-responsive .kh-form .center-form-date,
+    .center-management-responsive .kh-form .kh-field-media {
+        width: 100% !important;
+        min-width: 0;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    .center-management-responsive .kh-form .kh-video-area {
+        height: auto;
+        min-height: 96px;
+    }
+}
+
+@media (max-width: 768px) {
+    .center-management-responsive .kh-form .selected-prog-card {
+        grid-template-columns: 24px minmax(0, 1fr) 30px 30px;
+        align-items: center;
+    }
+
+    .center-management-responsive .kh-form .selected-prog-card > .kh-program-drag-handle,
+    .center-management-responsive .kh-form .selected-prog-card > .kh-program-name,
+    .center-management-responsive .kh-form .selected-prog-card > .kh-program-order,
+    .center-management-responsive .kh-form .selected-prog-card > .kh-program-remove {
+        grid-row: 1;
+        margin-top: 0 !important;
+    }
+
+    .center-management-responsive .kh-form .selected-prog-card > .kh-program-drag-handle { grid-column: 1; }
+    .center-management-responsive .kh-form .selected-prog-card > .kh-program-name { grid-column: 2; }
+    .center-management-responsive .kh-form .selected-prog-card > .kh-program-order { grid-column: 3; }
+    .center-management-responsive .kh-form .selected-prog-card > .kh-program-remove { grid-column: 4; }
+    .center-management-responsive .kh-form .selected-prog-card > .kh-program-date {
+        grid-column: 1 / -1;
+        width: 100%;
+    }
+}
+
+@media (max-width: 600px) {
+    .center-management-responsive .kh-form .kh-program-picker-row {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .center-management-responsive .kh-form .kh-program-add,
+    .center-management-responsive .kh-form .kh-upload-area > button {
+        width: 100%;
+        margin-left: 0 !important;
+    }
+
+    .center-management-responsive .kh-form .kh-upload-area {
+        flex-wrap: wrap;
+        gap: 12px;
+        height: auto;
+    }
+
+    .center-management-responsive .kh-form .kh-form-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .center-management-responsive .kh-form .kh-form-actions > .kh-action-button {
+        width: 100% !important;
+    }
+}

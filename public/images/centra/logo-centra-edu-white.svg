@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 140" width="560" height="140">
+  <defs>
+    <linearGradient id="ceGradW" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#06B6D4"/>
+    </linearGradient>
+  </defs>
+  <rect x="14" y="18" width="104" height="104" rx="26" fill="url(#ceGradW)"/>
+  <path d="M84 46 A28 28 0 1 0 84 94" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round"/>
+  <circle cx="84" cy="70" r="6" fill="#E0F2FE"/>
+  <path d="M95 36 L98.5 44.5 L107 48 L98.5 51.5 L95 60 L91.5 51.5 L83 48 L91.5 44.5 Z" fill="#FDE047"/>
+  <text x="140" y="78" font-family="'Liberation Sans', 'DejaVu Sans', Arial, sans-serif" font-size="54" font-weight="800" letter-spacing="-1">
+    <tspan fill="#FFFFFF">Centra</tspan><tspan fill="#38BDF8"> Edu</tspan>
+  </text>
+  <text x="143" y="108" font-family="'Liberation Sans', 'DejaVu Sans', Arial, sans-serif" font-size="14.5" font-weight="700" letter-spacing="3.2" fill="#CBD5E1">SMART LEARNING ACADEMY</text>
+</svg>

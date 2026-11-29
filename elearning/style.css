@@ -1,0 +1,68 @@
+#nav-drawer {background-color: #2A3F54 !important; padding: 5px !important; width:230px !important}
+@media (min-width: 768px){
+	body.drawer-open-left {
+		margin-left: 230px !important;
+	}
+}
+#nav-drawer .list-group-item {background-color: #2A3F54 !important; padding: 9px !important}
+#nav-drawer .list-group-item span {color: #E7E7E7 !important}
+body {
+    color: #373a3c !important;
+    font-family: Inter, "Helvetica Neue",Roboto,Arial,sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 400 !important;
+    line-height: 1.471 !important;
+	background: #f7f7f7 !important;
+}
+a {color: #374f8a}
+table thead {
+    background: rgba(52,73,94,.94)  !important;
+    color: #ECF0F1  !important;
+}
+table>thead>tr>th {
+    vertical-align: bottom;
+    border-bottom: 2px solid #ddd !important;
+}
+
+table>thead>tr>th a {
+	color: #FFF !important;
+}
+
+/* custom scrollbar */
+div::-webkit-scrollbar {
+  width: 16px;
+}
+
+div::-webkit-scrollbar-track {
+  background-color: transparent;
+}
+
+div::-webkit-scrollbar-thumb {
+  background-color: rgba(38,185,154,.88);
+  border-radius: 20px;
+  border: 6px solid transparent;
+  background-clip: content-box;
+}
+
+div::-webkit-scrollbar-thumb:hover {
+  background-color: #a8bbbf;
+}
+
+nav.navbar {background: #EDEDED !important}
+
+h3 a {color: #000}
+
+.bg-inverse a {color: #000 !important}
+
+@media only screen and (max-width: 480px) {
+	.container {padding:0px !important}
+	.pb-3, .py-3 {padding:0px !important}
+	.m1 {
+	display:block !important;
+	}
+	.m2 {
+	display:none;
+	}
+}
+
+.navbar-nav a {font-size:15px !important}

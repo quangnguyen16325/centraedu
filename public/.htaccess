@@ -1,0 +1,42 @@
+# PHP Upload Limits (for classroom recording)
+<IfModule mod_php7.c>
+    php_value upload_max_filesize 500M
+    php_value post_max_size 512M
+    php_value max_execution_time 300
+    php_value max_input_time 300
+    php_value memory_limit 512M
+</IfModule>
+<IfModule mod_php.c>
+    php_value upload_max_filesize 500M
+    php_value post_max_size 512M
+    php_value max_execution_time 300
+    php_value max_input_time 300
+    php_value memory_limit 512M
+</IfModule>
+
+<IfModule mod_rewrite.c>
+    <IfModule mod_negotiation.c>
+        Options -MultiViews
+    </IfModule>
+
+    RewriteEngine On
+
+    # Block access to hidden files and directories (except .well-known for SSL)
+    RewriteRule (^|/)\.(?!well-known/) - [F,L]
+
+    # Block direct web access to internal JSON cache directories under storage/
+    RewriteRule ^storage/(config|diem|giogiang|hocphi|home|khoiluong)(/.*)?$ - [F,L,NC]
+
+    # Redirect Trailing Slashes If Not A Folder...
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^(.*)/$ /$1 [L,R=301]
+
+    # Handle Front Controller...
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^ index.php [L]
+
+    # Handle Authorization Header
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+</IfModule>

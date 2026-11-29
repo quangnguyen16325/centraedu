@@ -1,0 +1,104 @@
+.center-form-radio {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.center-form-radio__label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 8px;
+    line-height: 1.2;
+}
+
+.center-form-radio__group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.center-form-radio__item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 0 14px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    background: #fff;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    user-select: none;
+    transition: border-color .15s ease, background-color .15s ease, color .15s ease, box-shadow .15s ease;
+}
+
+.center-form-radio__item:hover {
+    border-color: #cbd5e1;
+    background: #f8fafc;
+}
+
+.center-form-radio__item.is-checked,
+.center-form-radio__item:has(.center-form-radio__input:checked) {
+    border-color: #1E3A8A;
+    background: #fce7e7;
+    color: #1E3A8A;
+    font-weight: 700;
+    box-shadow: 0 0 0 3px rgba(30, 58, 138, .08);
+}
+
+.center-form-radio__input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+    opacity: 0;
+}
+
+.center-form-radio__control {
+    width: 16px;
+    height: 16px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: #fff;
+    transition: border-color .15s ease, box-shadow .15s ease;
+}
+
+.center-form-radio__control::after {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: transparent;
+    transition: background-color .15s ease;
+}
+
+.center-form-radio__item.is-checked .center-form-radio__control,
+.center-form-radio__item:has(.center-form-radio__input:checked) .center-form-radio__control {
+    border-color: #1E3A8A;
+}
+
+.center-form-radio__item.is-checked .center-form-radio__control::after,
+.center-form-radio__item:has(.center-form-radio__input:checked) .center-form-radio__control::after {
+    background: #1E3A8A;
+}
+
+.center-form-radio__text {
+    line-height: 1.2;
+}
+
+.center-form-radio__input:focus-visible + .center-form-radio__control {
+    box-shadow: 0 0 0 3px rgba(30, 58, 138, .18);
+}

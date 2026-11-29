@@ -1,0 +1,55 @@
+.feedback-content-container,
+.feedback-content {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    white-space: normal;
+}
+
+.feedback-content > summary {
+    display: block;
+    padding: 0;
+    cursor: pointer;
+    color: inherit;
+    font: inherit;
+}
+
+.feedback-content__preview {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    white-space: normal;
+}
+
+.feedback-content__more,
+.feedback-content__less {
+    color: #2563eb;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.feedback-content__less,
+.feedback-content[open] .feedback-content__more,
+.feedback-content[open] .feedback-content__preview {
+    display: none;
+}
+
+.feedback-content[open] .feedback-content__less {
+    display: inline;
+}
+
+.feedback-content__full,
+.feedback-content__short {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.feedback-content__full {
+    max-height: 240px;
+    overflow-y: auto;
+    margin-top: 6px;
+}

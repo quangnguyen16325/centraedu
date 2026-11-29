@@ -1,0 +1,132 @@
+/* Centra Edu Modern Responsive Data Table */
+
+.center-data-table-panel {
+    min-width: 0;
+    padding: 20px;
+    border: 1px solid #E2E8F0;
+    border-radius: 16px;
+    background: #FFFFFF;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.center-data-table-panel-head {
+    margin-bottom: 14px;
+}
+
+.center-data-table-panel-title {
+    display: block;
+    color: #0F172A;
+    font-size: 15.5px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+.center-data-table-panel-meta {
+    display: block;
+    margin-top: 3px;
+    color: #64748B;
+    font-size: 13px;
+}
+
+.center-data-table-scroll-hint {
+    display: none;
+    align-items: center;
+    gap: 6px;
+    margin: 0 0 10px;
+    color: #64748B;
+    font-size: 12px;
+}
+
+.center-data-table-wrap {
+    max-width: 100%;
+    max-block-size: min(74vh, 860px);
+    overflow: auto;
+    border: 1px solid #E2E8F0;
+    border-radius: 14px;
+    background: #FFFFFF;
+    container-type: inline-size;
+    -webkit-overflow-scrolling: touch;
+}
+
+.center-data-table-wrap:focus-visible {
+    outline: 2px solid #2563EB;
+    outline-offset: 2px;
+}
+
+.center-data-table {
+    width: 100% !important;
+    min-width: var(--center-data-table-min-width, 1400px) !important;
+    table-layout: fixed;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin: 0;
+    font-size: 13.5px;
+    font-family: 'Be Vietnam Pro', 'Inter', system-ui, sans-serif;
+}
+
+.center-data-table thead {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 2;
+}
+
+.center-data-table th,
+.center-data-table td {
+    padding: 13px 16px;
+    text-align: left;
+    vertical-align: middle;
+    border-bottom: 1px solid #F1F5F9;
+    overflow-wrap: anywhere;
+}
+
+.center-data-table th {
+    background: #F8FAFC;
+    color: #475569;
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    border-bottom: 1px solid #E2E8F0;
+    white-space: nowrap;
+}
+
+.center-data-table tbody tr {
+    transition: background-color 0.12s ease;
+}
+
+.center-data-table tbody tr:hover td {
+    background: #F8FAFC;
+}
+
+.center-data-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.center-data-cell-main,
+.center-data-cell-sub {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.center-data-cell-main {
+    color: #0F172A;
+    font-weight: 600;
+}
+
+.center-data-cell-sub {
+    margin-top: 3px;
+    color: #64748B;
+    font-size: 12px;
+}
+
+.center-data-cell-sub--compact {
+    margin-top: 0;
+}
+
+.center-data-inline {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}

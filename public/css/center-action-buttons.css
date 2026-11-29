@@ -1,0 +1,98 @@
+/* Centra Edu Modern Action Buttons */
+
+.center-act-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 32px !important;
+    height: 32px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    text-decoration: none !important;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
+    font-size: 13px;
+    line-height: 1 !important;
+    box-sizing: border-box !important;
+    vertical-align: middle !important;
+    appearance: none;
+    -webkit-appearance: none;
+    flex-shrink: 0;
+}
+
+.center-act-btn:focus-visible {
+    outline: 2px solid #2563EB !important;
+    outline-offset: 2px !important;
+}
+
+.center-act-btn i {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    line-height: 1 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.center-act-btn:disabled,
+.center-act-btn.is-disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+.center-act-btn-view {
+    background: #F8FAFC;
+    border-color: #E2E8F0;
+    color: #475569 !important;
+}
+.center-act-btn-view:hover {
+    background: #F1F5F9;
+    border-color: #CBD5E1;
+    color: #0F172A !important;
+}
+
+.center-act-btn-edit {
+    background: #FFFBEB;
+    border-color: #FDE68A;
+    color: #D97706 !important;
+}
+.center-act-btn-edit:hover {
+    background: #FEF3C7;
+    border-color: #FCD34D;
+    color: #B45309 !important;
+}
+
+.center-act-btn-success {
+    background: #ECFDF5;
+    border-color: #A7F3D0;
+    color: #059669 !important;
+}
+.center-act-btn-success:hover {
+    background: #D1FAE5;
+    border-color: #6EE7B7;
+    color: #047857 !important;
+}
+
+.center-act-btn-danger {
+    background: #FEF2F2;
+    border-color: #FECACA;
+    color: #DC2626 !important;
+}
+.center-act-btn-danger:hover {
+    background: #FEE2E2;
+    border-color: #FCA5A5;
+    color: #B91C1C !important;
+}
+
+.center-act-btn-info {
+    background: #EFF6FF;
+    border-color: #BFDBFE;
+    color: #1D4ED8 !important;
+}
+.center-act-btn-info:hover {
+    background: #DBEAFE;
+    border-color: #93C5FD;
+    color: #1E3A8A !important;
+}

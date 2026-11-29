@@ -1,0 +1,1 @@
+Test content with {{$variable->id}} on one line.

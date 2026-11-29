@@ -1,0 +1,495 @@
+.lb-wrap {
+    padding-bottom: 30px;
+}
+
+.lb-admin-page {
+    float: none;
+    width: 100%;
+}
+
+.lb-wrap-student {
+    padding-bottom: 92px;
+}
+
+.lb-hero {
+    background: linear-gradient(135deg, var(--primary-dark, #172554) 0%, var(--primary-color, #1E3A8A) 100%);
+    border-radius: 8px;
+    padding: 24px 28px;
+    color: #fff;
+    margin-bottom: 18px;
+    border: 1px solid var(--primary-dark, #172554);
+    box-shadow: 0 8px 24px rgba(var(--primary-rgb, 30, 58, 138), .2);
+}
+
+.lb-hero h2 {
+    margin: 0 0 6px;
+    font-size: 24px;
+    font-weight: 800;
+    color: #fff !important;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.lb-hero h2 i,
+.lb-hero .fa {
+    color: #fff !important;
+}
+
+.lb-hero p {
+    margin: 0;
+    color: rgba(255, 255, 255, .9) !important;
+    font-size: 13px;
+}
+
+.lb-role-badge {
+    display: inline-flex;
+    align-items: center;
+    min-height: 22px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .16);
+    color: #fff !important;
+    font-size: 10px;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.lb-tabs {
+    display: flex;
+    gap: 6px;
+    margin-top: 18px;
+    flex-wrap: wrap;
+}
+
+.lb-tab {
+    flex: 1;
+    min-width: 126px;
+    text-align: center;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, .14);
+    color: #ecfeff !important;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.lb-tab i,
+.lb-tab .fa {
+    color: inherit !important;
+}
+
+.lb-tab:hover,
+.lb-tab.active {
+    background: #fff;
+    color: var(--primary-color, #1E3A8A) !important;
+    text-decoration: none;
+}
+
+.lb-filter-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 220px;
+    gap: 12px;
+    margin-bottom: 16px;
+    align-items: start;
+}
+
+.lb-select {
+    margin-bottom: 16px;
+}
+
+.lb-select select,
+.lb-period-select select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #dbe3ea;
+    border-radius: 8px;
+    background: #fff;
+    color: #1f2937;
+}
+
+.lb-note {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-bottom: 16px;
+    color: #475569;
+    font-size: 12px;
+}
+
+.lb-podium {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 18px;
+    align-items: end;
+}
+
+.lb-podium-item {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: 230px;
+}
+
+.lb-podium-card {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px 8px 0 0;
+    padding: 16px;
+}
+
+.lb-podium-card.first {
+    border-color: #f59e0b;
+    background: #fffbeb;
+}
+
+.lb-podium-card.second {
+    border-color: #94a3b8;
+    background: #f8fafc;
+}
+
+.lb-podium-card.third {
+    border-color: #c0843d;
+    background: #fff7ed;
+}
+
+.lb-podium-step {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0 0 8px 8px;
+    color: #fff;
+    font-weight: 900;
+    font-size: 22px;
+    letter-spacing: .02em;
+}
+
+.lb-podium-step.first {
+    height: 92px;
+    background: #f59e0b;
+}
+
+.lb-podium-step.second {
+    height: 58px;
+    background: #94a3b8;
+}
+
+.lb-podium-step.third {
+    height: 34px;
+    background: #c0843d;
+}
+
+.lb-medal {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    margin-bottom: 8px;
+    color: #fff;
+}
+
+.lb-medal.first {
+    background: #f59e0b;
+}
+
+.lb-medal.second {
+    background: #94a3b8;
+}
+
+.lb-medal.third {
+    background: #c0843d;
+}
+
+.lb-name {
+    font-weight: 800;
+    color: #111827;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.lb-code {
+    font-size: 11px;
+    color: #64748b;
+    margin-top: 2px;
+}
+
+.lb-score {
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--primary-color, #1E3A8A);
+    margin-top: 8px;
+}
+
+.lb-list {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.lb-list-head,
+.lb-row {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr) 120px 120px 120px 120px;
+    gap: 10px;
+    align-items: center;
+}
+
+.lb-admin-page .lb-list-head,
+.lb-admin-page .lb-row {
+    grid-template-columns: 64px minmax(240px, 1fr) minmax(170px, .65fr) minmax(160px, .55fr) minmax(130px, .45fr) 120px;
+}
+
+.lb-list-head {
+    padding: 11px 14px;
+    background: #f8fafc;
+    color: #64748b;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.lb-row {
+    padding: 13px 14px;
+    border-top: 1px solid #edf2f7;
+    background: #fff;
+}
+
+.lb-row.is-me {
+    box-shadow: inset 0 0 0 1px #34d399;
+}
+
+.lb-row-top-1 {
+    border-left: 4px solid #f59e0b;
+    background: #fffaf0;
+}
+
+.lb-row-top-2 {
+    border-left: 4px solid #94a3b8;
+    background: #f8fafc;
+}
+
+.lb-row-top-3 {
+    border-left: 4px solid #c0843d;
+    background: #fff8f1;
+}
+
+.lb-rank {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #e2e8f0;
+    color: #475569;
+    font-weight: 800;
+}
+
+.lb-rank.top-1 {
+    background: #f59e0b;
+    color: #fff;
+}
+
+.lb-rank.top-2 {
+    background: #94a3b8;
+    color: #fff;
+}
+
+.lb-rank.top-3 {
+    background: #c0843d;
+    color: #fff;
+}
+
+.lb-student {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.lb-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--primary-color, #1E3A8A);
+    color: #fff;
+    font-weight: 800;
+    flex: 0 0 auto;
+}
+
+.lb-student-main {
+    min-width: 0;
+}
+
+.lb-student-name {
+    font-size: 13px;
+    font-weight: 800;
+    color: #111827;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.lb-student-sub {
+    font-size: 11px;
+    color: #64748b;
+}
+
+.lb-me-tag {
+    font-size: 10px;
+    background: #dcfce7;
+    color: #15803d;
+    padding: 2px 7px;
+    border-radius: 999px;
+    margin-left: 6px;
+}
+
+.lb-points {
+    text-align: right;
+    font-weight: 900;
+    color: var(--primary-color, #1E3A8A);
+    font-size: 16px;
+}
+
+.lb-metric {
+    text-align: right;
+    color: #475569;
+    font-size: 12px;
+    line-height: 1.45;
+}
+
+.lb-metric strong {
+    display: block;
+    color: #111827;
+    font-size: 13px;
+}
+
+.lb-metric-value {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 4px;
+    white-space: nowrap;
+}
+
+.lb-metric-value strong {
+    display: inline;
+}
+
+.lb-metric-detail {
+    display: inline-block;
+    white-space: nowrap;
+}
+
+.lb-metric-detail-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 2px 8px;
+}
+
+.lb-empty {
+    background: #fff;
+    border: 1px dashed #cbd5e1;
+    border-radius: 8px;
+    padding: 54px 18px;
+    text-align: center;
+    color: #64748b;
+}
+
+.lb-sticky {
+    position: sticky;
+    bottom: 12px;
+    z-index: 20;
+    margin-top: 18px;
+    background: #0f172a;
+    color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 12px 28px rgba(15, 23, 42, .22);
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+}
+
+.lb-sticky-title {
+    font-size: 12px;
+    color: #cbd5e1;
+}
+
+.lb-sticky-value {
+    font-size: 18px;
+    font-weight: 900;
+}
+
+.lb-sticky-gap {
+    font-size: 12px;
+    color: #a7f3d0;
+    text-align: right;
+}
+
+@media (max-width: 900px) {
+    .lb-podium {
+        grid-template-columns: 1fr;
+    }
+
+    .lb-podium-item {
+        min-height: auto;
+    }
+
+    .lb-podium-step.first,
+    .lb-podium-step.second,
+    .lb-podium-step.third {
+        height: 42px;
+    }
+
+    .lb-filter-row {
+        grid-template-columns: 1fr;
+    }
+
+    .lb-list-head {
+        display: none;
+    }
+
+    .lb-row {
+        grid-template-columns: 46px minmax(0, 1fr) 82px;
+        gap: 8px;
+    }
+
+    .lb-admin-page .lb-row {
+        grid-template-columns: 46px minmax(0, 1fr) 82px;
+    }
+
+    .lb-row .lb-metric {
+        display: none;
+    }
+
+    .lb-points {
+        font-size: 14px;
+    }
+
+    .lb-sticky {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .lb-sticky-gap {
+        text-align: left;
+    }
+}

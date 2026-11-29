@@ -1,0 +1,110 @@
+.center-form-date {
+    box-sizing: border-box;
+    position: relative;
+    width: 100%;
+}
+
+.center-form-date input,
+.center-form-date .flatpickr-input,
+.center-form-date .form-control {
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    box-sizing: border-box;
+    color: #334155;
+    cursor: pointer;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    height: 42px;
+    line-height: 42px;
+    outline: none;
+    padding: 0 42px 0 14px;
+    transition: border-color .2s ease, box-shadow .2s ease, background-color .2s ease;
+    width: 100%;
+}
+
+.center-form-date input:hover,
+.center-form-date .flatpickr-input:hover,
+.center-form-date .form-control:hover {
+    border-color: #94a3b8;
+}
+
+.center-form-date input:focus,
+.center-form-date .flatpickr-input:focus,
+.center-form-date .form-control:focus {
+    background-color: #fff;
+    border-color: #94a3b8;
+    box-shadow: 0 0 0 3px rgba(148, 163, 184, .15);
+}
+
+.center-form-date > i {
+    color: #64748b;
+    cursor: pointer;
+    font-size: 13px;
+    line-height: 1;
+    pointer-events: auto;
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    transition: color .2s ease;
+    z-index: 4;
+}
+
+.center-form-date > i:hover {
+    color: #475569;
+}
+
+.center-form-date input:disabled {
+    background: #f8fafc;
+    color: #94a3b8;
+    cursor: not-allowed;
+}
+
+.center-form-date input:disabled + i {
+    color: #94a3b8;
+    cursor: not-allowed;
+}
+
+.air-datepicker {
+    --adp-accent-color: var(--primary-color, #1E3A8A) !important;
+    --adp-background-color: #ffffff !important;
+    --adp-border-color: #e2e8f0 !important;
+    --adp-border-radius: 16px !important;
+    --adp-cell-background-color-hover: #f1f5f9 !important;
+    --adp-cell-background-color-selected: var(--primary-color, #1E3A8A) !important;
+    --adp-cell-color-hover: #0f172a !important;
+    --adp-cell-color-selected: #fff !important;
+    --adp-color: #334155 !important;
+    --adp-font-family: inherit !important;
+    border: 1px solid #e2e8f0 !important;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, .08) !important;
+    font-size: 13px !important;
+    z-index: 999999 !important;
+}
+
+@media (min-width: 768px) {
+    .air-datepicker {
+        --adp-cell-height: 38px !important;
+        --adp-cell-width: 38px !important;
+        --adp-font-size: 14px !important;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .air-datepicker-global-container {
+        position: static !important;
+    }
+    
+    .air-datepicker {
+        left: 50% !important;
+        position: absolute !important;
+        right: auto !important;
+        transform: translateX(-50%) !important;
+    }
+}
+
+.air-datepicker--pointer {
+    display: none !important;
+}

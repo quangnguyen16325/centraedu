@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="ceSqLight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E3A8A"/>
+      <stop offset="100%" stop-color="#06B6D4"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="#FFFFFF"/>
+  <path d="M168 78 A62 62 0 1 0 168 178" fill="none" stroke="url(#ceSqLight)" stroke-width="24" stroke-linecap="round"/>
+  <circle cx="168" cy="128" r="13" fill="#06B6D4"/>
+  <path d="M192 52 L200 71 L219 79 L200 87 L192 106 L184 87 L165 79 L184 71 Z" fill="#F59E0B"/>
+</svg>

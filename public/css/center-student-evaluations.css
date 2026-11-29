@@ -1,0 +1,976 @@
+.student-evaluation-page {
+    --evaluation-border: #e2e8f0;
+    --evaluation-muted: #64748b;
+    --evaluation-text: #0f172a;
+    box-sizing: border-box;
+    font-family: Inter, system-ui, -apple-system, sans-serif;
+    padding-bottom: 28px;
+}
+
+.student-evaluation-page *,
+.student-evaluation-page *::before,
+.student-evaluation-page *::after {
+    box-sizing: border-box;
+}
+
+.student-evaluation-class-list {
+    display: grid;
+    gap: 12px;
+}
+
+.student-evaluation-class-card {
+    display: flex;
+    gap: 14px;
+    padding: 16px;
+    background: #fff;
+    border: 1px solid var(--evaluation-border);
+    border-radius: 14px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.03);
+}
+
+.student-evaluation-class-card__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 42px;
+    width: 42px;
+    height: 42px;
+    color: #059669;
+    background: #ecfdf5;
+    border-radius: 11px;
+    font-size: 17px;
+}
+
+.student-evaluation-class-card__content,
+.student-evaluation-class-card__title-wrap,
+.student-evaluation-session-copy,
+.student-evaluation-review__content {
+    min-width: 0;
+}
+
+.student-evaluation-class-card__content {
+    flex: 1;
+}
+
+.student-evaluation-class-card__heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.student-evaluation-class-card h3 {
+    display: -webkit-box;
+    overflow: hidden;
+    margin: 0 0 6px;
+    color: var(--evaluation-text);
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+
+.student-evaluation-code {
+    display: inline-flex;
+    max-width: 100%;
+    padding: 3px 8px;
+    overflow: hidden;
+    color: #475569;
+    background: #f1f5f9;
+    border-radius: 6px;
+    font-size: 10.5px;
+    font-weight: 700;
+    line-height: 1.3;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.student-evaluation-detail-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    gap: 7px;
+    min-height: 36px;
+    padding: 0 13px;
+    color: #334155;
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.student-evaluation-detail-btn:hover {
+    color: var(--primary-color, #1E3A8A);
+    border-color: var(--primary-color, #1E3A8A);
+    text-decoration: none;
+}
+
+.student-evaluation-detail-btn--icon {
+    width: 36px;
+    min-width: 36px;
+    padding: 0;
+    font-size: 14px;
+}
+
+.student-evaluation-class-card__meta,
+.student-evaluation-class-card__metrics,
+.student-evaluation-session-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.student-evaluation-class-card__meta {
+    gap: 8px 18px;
+    margin-top: 12px;
+    color: var(--evaluation-muted);
+    font-size: 12px;
+}
+
+.student-evaluation-class-card__meta span,
+.student-evaluation-session-meta span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+}
+
+.student-evaluation-class-card__meta i,
+.student-evaluation-session-meta i {
+    flex: 0 0 auto;
+    color: #10b981;
+}
+
+.student-evaluation-class-card__metrics {
+    gap: 8px;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid #f1f5f9;
+}
+
+.student-evaluation-class-card__metrics > span {
+    padding: 5px 9px;
+    color: #475569;
+    background: #f8fafc;
+    border-radius: 7px;
+    font-size: 11.5px;
+}
+
+.student-evaluation-score {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: #b45309 !important;
+    background: #fffbeb !important;
+}
+
+.student-evaluation-score i {
+    color: #f59e0b;
+}
+
+.student-evaluation-session-panel,
+.student-evaluation-unlinked {
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid var(--evaluation-border);
+    border-radius: 16px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.03);
+}
+
+.student-evaluation-session-panel__header,
+.student-evaluation-unlinked > header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 15px 18px;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.student-evaluation-session-panel__header h3,
+.student-evaluation-unlinked h3 {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin: 0;
+    color: var(--evaluation-text);
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.student-evaluation-session-panel__header h3 i {
+    color: #10b981;
+}
+
+.student-evaluation-session-panel__notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    margin: 12px 18px 0;
+    padding: 10px 12px;
+    color: #475569;
+    background: #f8fbff;
+    border: 1px solid #dbeafe;
+    border-radius: 10px;
+    font-size: 11.5px;
+    line-height: 1.5;
+}
+
+.student-evaluation-session-panel__notice > i {
+    flex: 0 0 auto;
+    margin-top: 2px;
+    color: #3b82f6;
+}
+
+.student-evaluation-session-panel__notice p {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 2px;
+    margin: 0;
+}
+
+.student-evaluation-session-panel__notice span {
+    min-width: 0;
+}
+
+.student-evaluation-session-panel__notice a {
+    color: #2563eb;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.student-evaluation-session-panel__notice a:hover {
+    text-decoration: underline;
+}
+
+.student-evaluation-load-status {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 1100;
+    width: max-content;
+    max-width: min(420px, calc(100vw - 32px));
+    margin: 0;
+    padding: 12px 16px;
+    color: #475569;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 6px 24px rgba(15, 23, 42, 0.1);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.student-evaluation-load-status:empty {
+    display: none;
+}
+
+.student-evaluation-load-status[data-state="error"] {
+    border-color: #fecaca;
+    color: #991b1b;
+}
+
+.student-evaluation-load-status[data-state="success"] {
+    border-color: #a7f3d0;
+    color: #065f46;
+}
+
+.student-evaluation-load-status[data-state="loading"] {
+    border-color: #bfdbfe;
+    color: #2563eb;
+}
+
+.student-evaluation-session-panel__header p,
+.student-evaluation-unlinked header p {
+    margin: 3px 0 0;
+    color: var(--evaluation-muted);
+    font-size: 12px;
+}
+
+.student-evaluation-session-list {
+    padding: 0 16px;
+}
+
+.student-evaluation-session-card {
+    padding: 16px 0;
+    border-bottom: 1px solid #e8edf3;
+}
+
+.student-evaluation-session-card:last-child {
+    border-bottom: 0;
+}
+
+.student-evaluation-session-card__header {
+    display: grid;
+    grid-template-columns: 86px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 14px;
+}
+
+.student-evaluation-session-date {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    min-height: 58px;
+    padding: 8px;
+    color: #047857;
+    background: #ecfdf5;
+    border-radius: 10px;
+    line-height: 1.25;
+}
+
+.student-evaluation-session-date span {
+    font-size: 10.5px;
+    font-weight: 700;
+}
+
+.student-evaluation-session-date strong {
+    margin-top: 2px;
+    font-size: 12px;
+}
+
+.student-evaluation-session-copy h4 {
+    margin: 0 0 6px;
+    color: var(--evaluation-text);
+    font-size: 13.5px;
+    font-weight: 800;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+.student-evaluation-session-meta {
+    gap: 6px 12px;
+    color: var(--evaluation-muted);
+    font-size: 11.5px;
+}
+
+.student-evaluation-session-summary {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 100px;
+}
+
+.student-evaluation-status,
+.student-evaluation-session-score {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 10.5px;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.student-evaluation-status.is-completed {
+    color: #475569;
+    background: #f1f5f9;
+}
+
+.student-evaluation-status.is-upcoming {
+    color: #047857;
+    background: #ecfdf5;
+}
+
+.student-evaluation-status.is-cancelled {
+    color: #b91c1c;
+    background: #fef2f2;
+}
+
+.student-evaluation-session-score {
+    color: #b45309;
+    background: #fffbeb;
+}
+
+.student-evaluation-session-score i {
+    color: #f59e0b;
+}
+
+.student-evaluation-session-summary small {
+    color: #94a3b8;
+    font-size: 10.5px;
+}
+
+.student-evaluation-session-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 13px 0 0 100px;
+    min-height: 46px;
+    padding: 10px 14px;
+    color: #94a3b8;
+    background: #f8fafc;
+    border: 1px dashed #dbe3ec;
+    border-radius: 10px;
+    font-size: 12px;
+}
+
+.student-evaluation-review-list {
+    display: grid;
+    gap: 9px;
+    margin: 13px 0 0 100px;
+}
+
+.student-evaluation-review-list--flat {
+    margin: 16px;
+}
+
+.student-evaluation-review__context {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 8px 0 2px;
+}
+
+.student-evaluation-review__chip,
+a.student-evaluation-review__chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    max-width: 100%;
+    padding: 3px 8px;
+    color: #334155;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.35;
+    text-decoration: none;
+}
+
+a.student-evaluation-review__chip:hover {
+    color: var(--primary-color, #1E3A8A);
+    border-color: var(--primary-color, #1E3A8A);
+    text-decoration: none;
+}
+
+.student-evaluation-review__chip span {
+    color: #64748b;
+    font-weight: 700;
+}
+
+.student-evaluation-review-hidden {
+    display: none;
+}
+
+.student-evaluation-review-list.is-expanded .student-evaluation-review-hidden {
+    display: block;
+}
+
+.student-evaluation-review-list.is-expanded {
+    max-height: 520px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+}
+
+.student-evaluation-review-list.is-expanded::-webkit-scrollbar {
+    display: none;
+}
+
+.student-evaluation-feedback-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 12px 0 0 100px;
+    padding: 10px 12px 0;
+    border-top: 1px solid #edf2f7;
+}
+
+.student-evaluation-feedback-pagination__info {
+    color: var(--evaluation-muted);
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.student-evaluation-feedback-pagination__nav {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.student-evaluation-feedback-pagination__control,
+.student-evaluation-feedback-pagination__page {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 28px;
+    height: 28px;
+    padding: 0 7px;
+    color: #475569;
+    background: #fff;
+    border: 1px solid #dbe3ec;
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1;
+    text-decoration: none;
+    transition: color .15s ease, border-color .15s ease, background-color .15s ease;
+}
+
+.student-evaluation-feedback-pagination__control {
+    font-size: 17px;
+}
+
+.student-evaluation-feedback-pagination__control:hover,
+.student-evaluation-feedback-pagination__page:hover {
+    color: var(--primary-color, #1E3A8A);
+    border-color: var(--primary-color, #1E3A8A);
+    text-decoration: none;
+}
+
+.student-evaluation-feedback-pagination__page.is-current {
+    color: #fff;
+    background: var(--primary-color, #1E3A8A);
+    border-color: var(--primary-color, #1E3A8A);
+}
+
+.student-evaluation-feedback-pagination__control.is-disabled {
+    color: #cbd5e1;
+    background: #f8fafc;
+    border-color: #edf2f7;
+}
+
+.student-evaluation-feedback-pagination__ellipsis {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 14px;
+    height: 28px;
+    color: #94a3b8;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.student-evaluation-review-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 34px;
+    margin: 10px 0 0 100px;
+    padding: 0 12px;
+    color: #475569;
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-family: Inter, system-ui, -apple-system, sans-serif;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.student-evaluation-review-toggle:hover {
+    color: var(--primary-color, #1E3A8A);
+    border-color: var(--primary-color, #1E3A8A);
+}
+
+.student-evaluation-review-toggle i {
+    font-size: 10px;
+}
+
+.student-evaluation-review {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    padding: 12px;
+    background: #f8fafc;
+    border: 1px solid #edf2f7;
+    border-radius: 11px;
+}
+
+.student-evaluation-review__avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 34px;
+    width: 34px;
+    height: 34px;
+    color: #047857;
+    background: #d1fae5;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.student-evaluation-review__content {
+    flex: 1;
+}
+
+.student-evaluation-review__heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.student-evaluation-review__identity {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 4px 7px;
+    min-width: 0;
+}
+
+.student-evaluation-review__identity strong {
+    color: var(--evaluation-text);
+    font-size: 12.5px;
+    overflow-wrap: anywhere;
+}
+
+.student-evaluation-review__identity span,
+.student-evaluation-review__heading time {
+    color: var(--evaluation-muted);
+    font-size: 10.5px;
+    overflow-wrap: anywhere;
+}
+
+.student-evaluation-review__heading time {
+    flex: 0 0 auto;
+}
+
+.student-evaluation-review__rating {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    margin-top: 5px;
+    color: #f59e0b;
+    font-size: 11px;
+}
+
+.student-evaluation-review__rating strong {
+    margin-left: 4px;
+    color: #92400e;
+    font-size: 10.5px;
+}
+
+.student-evaluation-review__comment {
+    margin: 8px 0 0;
+    color: #334155;
+    font-size: 12px;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+}
+
+.student-evaluation-review__comment.is-muted {
+    color: #94a3b8;
+    font-style: italic;
+}
+
+.student-evaluation-review__suggestion {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+    margin-top: 8px;
+    padding: 8px 10px;
+    color: #5b21b6;
+    background: #f5f3ff;
+    border: 1px solid #ede9fe;
+    border-radius: 8px;
+    font-size: 11.5px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.student-evaluation-review__suggestion i {
+    margin-top: 2px;
+}
+
+.student-evaluation-unlinked {
+    margin-top: 16px;
+    border-color: #fed7aa;
+}
+
+.student-evaluation-unlinked h3 i {
+    color: #f59e0b;
+}
+
+.student-evaluation-unlinked > .student-evaluation-review-list {
+    margin: 0;
+    padding: 14px 16px;
+}
+
+.student-evaluation-unlinked__limit {
+    margin: 0;
+    padding: 0 16px 14px;
+    color: #94a3b8;
+    font-size: 11px;
+}
+
+.student-evaluation-date-range-error {
+    margin: 0;
+    color: #dc2626;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.student-evaluation-date-range-error[hidden] {
+    display: none !important;
+}
+
+.student-evaluation-page .center-form-date-visible[aria-invalid="true"] {
+    border-color: #ef4444 !important;
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1) !important;
+}
+
+@media (min-width: 768px) {
+    #student-evaluation-session-filter.has-date-range-error .center-filter-content {
+        position: relative !important;
+        padding-bottom: 42px !important;
+    }
+
+    #student-evaluation-session-filter .student-evaluation-date-range-error {
+        position: absolute;
+        right: 20px;
+        bottom: 14px;
+        left: 20px;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .student-evaluation-page {
+        padding-right: 8px;
+        padding-left: 8px;
+    }
+
+    .student-evaluation-class-card {
+        gap: 10px;
+        padding: 13px;
+    }
+
+    .student-evaluation-class-card__icon {
+        flex-basis: 36px;
+        width: 36px;
+        height: 36px;
+        border-radius: 9px;
+        font-size: 14px;
+    }
+
+    .student-evaluation-class-card__heading {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .student-evaluation-class-card h3 {
+        font-size: 14px;
+    }
+
+    .student-evaluation-detail-btn {
+        width: 100%;
+        min-height: 34px;
+    }
+
+    .student-evaluation-class-card__meta {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .student-evaluation-class-card__metrics {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .student-evaluation-class-card__metrics > span {
+        width: 100%;
+    }
+
+    .student-evaluation-session-panel__header,
+    .student-evaluation-unlinked > header {
+        padding: 13px 14px;
+    }
+
+    .student-evaluation-session-panel__notice {
+        margin-right: 12px;
+        margin-left: 12px;
+    }
+
+    .student-evaluation-load-status {
+        right: 16px;
+        bottom: 16px;
+        max-width: calc(100vw - 32px);
+    }
+
+    .student-evaluation-session-list {
+        padding: 0 12px;
+    }
+
+    .student-evaluation-session-card__header {
+        grid-template-columns: 76px minmax(0, 1fr);
+        align-items: start;
+        gap: 10px;
+    }
+
+    .student-evaluation-session-date {
+        min-height: 54px;
+    }
+
+    .student-evaluation-session-copy h4 {
+        font-size: 12.5px;
+    }
+
+    .student-evaluation-session-meta {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .student-evaluation-session-summary {
+        grid-column: 2;
+        align-items: flex-start;
+        flex-flow: row wrap;
+        justify-content: flex-start;
+        min-width: 0;
+    }
+
+    .student-evaluation-session-empty,
+    .student-evaluation-review-list,
+    .student-evaluation-review-toggle,
+    .student-evaluation-feedback-pagination {
+        margin-left: 0;
+    }
+
+    .student-evaluation-feedback-pagination {
+        align-items: flex-start;
+        flex-direction: column;
+        padding-right: 0;
+        padding-left: 0;
+    }
+
+    .student-evaluation-feedback-pagination__nav {
+        align-self: flex-end;
+    }
+
+    .student-evaluation-session-empty {
+        justify-content: flex-start;
+    }
+
+    .student-evaluation-review__heading {
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .student-evaluation-review-list.is-expanded {
+        max-height: 420px;
+    }
+}
+
+@media (max-width: 420px) {
+    .student-evaluation-class-card {
+        display: block;
+    }
+
+    .student-evaluation-class-card__icon {
+        margin-bottom: 9px;
+    }
+
+    .student-evaluation-session-card__header {
+        grid-template-columns: 68px minmax(0, 1fr);
+    }
+
+    .student-evaluation-session-date {
+        padding: 6px 4px;
+    }
+
+    .student-evaluation-session-date strong {
+        font-size: 10.5px;
+    }
+
+    .student-evaluation-review {
+        gap: 8px;
+        padding: 10px;
+    }
+
+    .student-evaluation-review__avatar {
+        flex-basis: 30px;
+        width: 30px;
+        height: 30px;
+    }
+}
+
+/* Evaluation Navigation Tabs */
+.center-evaluation-tabs-nav {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.center-evaluation-tab-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border-radius: 12px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #64748b;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    text-decoration: none !important;
+    transition: all 0.2s ease;
+}
+
+.center-evaluation-tab-btn:hover {
+    background: #f1f5f9;
+    color: #1e293b;
+    border-color: #cbd5e1;
+    transform: translateY(-1px);
+}
+
+.center-evaluation-tab-btn.active {
+    background: linear-gradient(135deg, var(--primary-color, #1E3A8A) 0%, var(--primary-dark, #172554) 100%) !important;
+    color: #ffffff !important;
+    border-color: var(--primary-color, #1E3A8A) !important;
+    box-shadow: 0 4px 14px rgba(30, 58, 138, 0.25) !important;
+}
+
+.evaluation-reviewer-badge {
+    display: inline-flex;
+    align-items: center;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 6px;
+    line-height: 1.4;
+}
+
+.evaluation-reviewer-badge.is-teacher {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.evaluation-reviewer-badge.is-student {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+/* Lengthen filter dropdowns for class evaluation pages */
+@media (min-width: 768px) {
+    #studentEvaluationFilter .center-filter-fields > * {
+        flex: 0 1 215px !important;
+        min-width: 190px !important;
+        max-width: 245px !important;
+    }
+
+    #student-evaluation-session-filter .center-filter-fields > * {
+        flex: 0 1 185px !important;
+        min-width: 165px !important;
+        max-width: 220px !important;
+    }
+}

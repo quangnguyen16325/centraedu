@@ -1,0 +1,501 @@
+/* ==========================================================================
+   Centra Edu — Executive Admin Design System (2026)
+   High-contrast dark navy sidebar + cool slate canvas + crisp white surfaces.
+   ========================================================================== */
+
+:root {
+    --ce-font: 'Be Vietnam Pro', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --ce-bg: #F1F5F9;
+    --ce-surface: #FFFFFF;
+    --ce-surface-subtle: #F8FAFC;
+    --ce-border: #E2E8F0;
+    --ce-border-strong: #CBD5E1;
+    --ce-text: #0F172A;
+    --ce-text-secondary: #475569;
+    --ce-text-muted: #64748B;
+    --ce-sidebar-bg: #0F172A;
+    --ce-sidebar-border: #1E293B;
+    --ce-primary: var(--primary-color, #1E3A8A);
+    --ce-primary-dark: var(--primary-dark, #172554);
+    --ce-primary-light: var(--primary-light, #3B82F6);
+    --ce-primary-rgb: var(--primary-rgb, 30, 58, 138);
+    --ce-radius-sm: 8px;
+    --ce-radius-md: 12px;
+    --ce-radius-lg: 16px;
+    --ce-shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.05);
+    --ce-shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+    --ce-shadow-md: 0 10px 26px -6px rgba(15, 23, 42, 0.10), 0 2px 6px rgba(15, 23, 42, 0.04);
+}
+
+/* Global Typography & Cool Slate Canvas */
+body,
+.container-fluid.body,
+.container.body,
+.right_col {
+    background-color: var(--ce-bg) !important;
+    font-family: var(--ce-font) !important;
+    color: var(--ce-text) !important;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+.right_col {
+    padding: 82px 26px 36px !important;
+    transition: margin-left 260ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+@media (min-width: 992px) {
+    .col-md-3.left_col,
+    .nav_title {
+        transition: width 260ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+        will-change: width;
+    }
+
+    .top_nav,
+    footer {
+        transition: margin-left 260ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+        will-change: margin-left;
+    }
+
+    body.nav-sm .right_col {
+        margin-left: 70px !important;
+        padding: 82px 26px 36px !important;
+    }
+
+    body.is-sidebar-transitioning .left_col,
+    body.is-sidebar-transitioning .nav_title {
+        overflow: hidden !important;
+    }
+
+    body.is-sidebar-transitioning #sidebar-menu-v2 .center-menu-group-toggle,
+    body.is-sidebar-transitioning #sidebar-menu-v2 .nav.side-menu > li > a {
+        white-space: nowrap !important;
+        overflow: hidden !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .col-md-3.left_col,
+    .nav_title,
+    .top_nav,
+    .right_col,
+    footer {
+        transition: none !important;
+    }
+}
+
+/* Top Navbar — Crisp White Frosted Bar */
+.top_nav .nav_menu {
+    background: rgba(255, 255, 255, 0.94) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    border-bottom: 1px solid var(--ce-border) !important;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04) !important;
+    padding: 0 24px !important;
+    height: 62px !important;
+    min-height: 62px !important;
+}
+
+#menu_toggle {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 36px !important;
+    height: 36px !important;
+    border-radius: 9px !important;
+    border: 1px solid var(--ce-border) !important;
+    background: #FFFFFF !important;
+    color: var(--ce-text-secondary) !important;
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease !important;
+}
+
+#menu_toggle:hover {
+    background: #F1F5F9 !important;
+    border-color: var(--ce-border-strong) !important;
+    color: var(--ce-text) !important;
+}
+
+/* Deep Navy Branded Sidebar Shell */
+.left_col,
+.left_col.scroll-view {
+    background: linear-gradient(180deg, #0F172A 0%, #111C38 100%) !important;
+    border-right: 1px solid var(--ce-sidebar-border) !important;
+    box-shadow: 2px 0 12px rgba(15, 23, 42, 0.08) !important;
+}
+
+.navbar.nav_title {
+    background: #0F172A !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+    height: 62px !important;
+    display: flex !important;
+    align-items: center !important;
+}
+
+.navbar.nav_title .site_title {
+    color: #FFFFFF !important;
+    font-weight: 700 !important;
+    font-size: 15px !important;
+    letter-spacing: -0.015em !important;
+    height: 62px !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+    padding: 0 14px !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 9px !important;
+}
+
+.navbar.nav_title .site_title span {
+    color: #FFFFFF !important;
+}
+
+.ce-sidebar-brand-tag {
+    display: inline-flex;
+    align-items: center;
+    height: auto !important;
+    padding: 2px 7px;
+    border-radius: 6px;
+    background: rgba(56, 189, 248, 0.16);
+    border: 1px solid rgba(56, 189, 248, 0.28);
+    color: #7DD3FC;
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1.3 !important;
+    letter-spacing: 0.03em;
+    flex-shrink: 0;
+}
+
+/* Collapsed sidebar brand fixes */
+body.nav-sm .navbar.nav_title {
+    justify-content: center !important;
+    width: 70px !important;
+}
+
+body.nav-sm .navbar.nav_title .site_title {
+    padding: 0 !important;
+    justify-content: center !important;
+    width: 100% !important;
+    gap: 0 !important;
+}
+
+body.nav-sm .navbar.nav_title .site_title span,
+body.nav-sm .navbar.nav_title .ce-sidebar-brand-tag {
+    display: none !important;
+}
+
+body.nav-sm .navbar.nav_title .site_title img {
+    width: 34px !important;
+    height: 34px !important;
+    margin: 0 auto !important;
+}
+
+/* Legacy sidebar v1 text color on dark shell */
+#sidebar-menu-v1 .menu_section h3 {
+    color: rgba(148, 163, 184, 0.72) !important;
+}
+
+#sidebar-menu-v1 .nav.side-menu > li > a {
+    color: #CBD5E1 !important;
+}
+
+#sidebar-menu-v1 .nav.side-menu > li > a:hover {
+    background: rgba(255, 255, 255, 0.07) !important;
+    color: #FFFFFF !important;
+}
+
+#sidebar-menu-v1 .nav.side-menu > li.active > a,
+#sidebar-menu-v1 .nav.side-menu > li.current-page > a {
+    background: #2563EB !important;
+    color: #FFFFFF !important;
+}
+
+#sidebar-menu-v1 .nav.child_menu {
+    background: rgba(15, 23, 42, 0.45) !important;
+}
+
+#sidebar-menu-v1 .nav.child_menu > li > a {
+    color: #94A3B8 !important;
+}
+
+#sidebar-menu-v1 .nav.child_menu > li > a:hover,
+#sidebar-menu-v1 .nav.child_menu > li.current-page > a {
+    background: rgba(59, 130, 246, 0.16) !important;
+    color: #FFFFFF !important;
+}
+
+/* Notification & Account Pill in Topbar */
+.center-header-notification {
+    width: 36px !important;
+    height: 36px !important;
+    flex: 0 0 36px !important;
+    border-radius: 9px !important;
+    border: 1px solid var(--ce-border) !important;
+    background: #FFFFFF !important;
+    color: var(--ce-text-secondary) !important;
+}
+
+.center-header-notification:hover {
+    background: #F8FAFC !important;
+    border-color: var(--ce-border-strong) !important;
+    color: var(--ce-primary) !important;
+}
+
+.center-account-toggle {
+    height: 36px !important;
+    padding: 4px 10px 4px 5px !important;
+    border-radius: 10px !important;
+    border: 1px solid var(--ce-border) !important;
+    background: #FFFFFF !important;
+    color: var(--ce-text) !important;
+    font-family: var(--ce-font) !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    box-shadow: var(--ce-shadow-xs) !important;
+    transition: background 0.15s ease, border-color 0.15s ease !important;
+}
+
+.center-account-toggle:hover {
+    background: #F8FAFC !important;
+    border-color: var(--ce-border-strong) !important;
+}
+
+.center-account-avatar {
+    width: 26px !important;
+    height: 26px !important;
+    border-radius: 7px !important;
+    background: linear-gradient(135deg, #1E3A8A, #2563EB) !important;
+    color: #FFFFFF !important;
+    font-size: 11.5px !important;
+    font-weight: 700 !important;
+}
+
+.center-account-dropdown,
+.center-notify-panel {
+    border: 1px solid var(--ce-border) !important;
+    border-radius: 14px !important;
+    box-shadow: var(--ce-shadow-md) !important;
+    overflow: hidden !important;
+}
+
+/* Modern Cards & Legacy Gentelella x_panel Elevation */
+.x_panel,
+.panel-default {
+    background: var(--ce-surface) !important;
+    border: 1px solid var(--ce-border) !important;
+    border-radius: var(--ce-radius-lg) !important;
+    box-shadow: var(--ce-shadow-sm) !important;
+    padding: 20px 22px !important;
+    margin-bottom: 20px !important;
+}
+
+.x_title {
+    border-bottom: 1px solid #F1F5F9 !important;
+    padding-bottom: 12px !important;
+    margin-bottom: 16px !important;
+}
+
+.x_title h2 {
+    font-family: var(--ce-font) !important;
+    font-size: 16px !important;
+    font-weight: 700 !important;
+    color: var(--ce-text) !important;
+    letter-spacing: -0.01em !important;
+}
+
+/* Global Form Controls inside Admin */
+.right_col input.form-control,
+.right_col select.form-control,
+.right_col textarea.form-control {
+    border: 1px solid var(--ce-border-strong) !important;
+    border-radius: 9px !important;
+    background-color: #FFFFFF !important;
+    color: var(--ce-text) !important;
+    font-family: var(--ce-font) !important;
+    font-size: 13.5px !important;
+    box-shadow: none !important;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease !important;
+}
+
+.right_col input.form-control,
+.right_col select.form-control {
+    height: 38px !important;
+    padding: 6px 12px !important;
+}
+
+.right_col input.form-control:focus,
+.right_col select.form-control:focus,
+.right_col textarea.form-control:focus {
+    border-color: #2563EB !important;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12) !important;
+    outline: none !important;
+}
+
+/* Modern Buttons Override */
+.right_col .btn {
+    font-family: var(--ce-font) !important;
+    font-weight: 600 !important;
+    border-radius: 9px !important;
+    font-size: 13px !important;
+    transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, transform 0.12s ease !important;
+}
+
+.right_col .btn-primary,
+.pg-btn-primary,
+.vl-btn-add,
+.vl-btn-submit,
+.vl-confirm-btn.confirm,
+.wz-btn-primary {
+    background: var(--ce-primary) !important;
+    border-color: var(--ce-primary) !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 2px 6px rgba(30, 58, 138, 0.20) !important;
+}
+
+.right_col .btn-primary:hover,
+.pg-btn-primary:hover,
+.vl-btn-add:hover,
+.vl-btn-submit:hover,
+.wz-btn-primary:hover {
+    background: #1D4ED8 !important;
+    border-color: #1D4ED8 !important;
+    box-shadow: 0 4px 12px rgba(30, 58, 138, 0.28) !important;
+    transform: translateY(-1px);
+}
+
+.right_col .btn-default {
+    background: #FFFFFF !important;
+    border: 1px solid var(--ce-border-strong) !important;
+    color: var(--ce-text-secondary) !important;
+}
+
+.right_col .btn-default:hover {
+    background: #F8FAFC !important;
+    border-color: #94A3B8 !important;
+    color: var(--ce-text) !important;
+}
+
+/* Modern Tables (Bootstrap .table + DataTables) */
+.right_col .table {
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+    font-size: 13.5px !important;
+}
+
+.right_col .table > thead > tr > th {
+    background: #F8FAFC !important;
+    color: #475569 !important;
+    font-size: 11.5px !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.04em !important;
+    border-bottom: 1px solid var(--ce-border) !important;
+    border-top: 0 !important;
+    padding: 11px 14px !important;
+}
+
+.right_col .table > tbody > tr > td {
+    padding: 13px 14px !important;
+    border-top: 0 !important;
+    border-bottom: 1px solid #F1F5F9 !important;
+    color: #1E293B !important;
+    vertical-align: middle !important;
+}
+
+.right_col .table > tbody > tr:hover > td {
+    background-color: #F8FAFC !important;
+}
+
+/* Program Cards (.pg-card) Modernization */
+.pg-card {
+    background: #FFFFFF !important;
+    border: 1px solid var(--ce-border) !important;
+    border-radius: 16px !important;
+    box-shadow: var(--ce-shadow-sm) !important;
+    overflow: hidden !important;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease !important;
+}
+
+.pg-card:hover {
+    border-color: var(--ce-border-strong) !important;
+    box-shadow: var(--ce-shadow-md) !important;
+    transform: translateY(-2px) !important;
+}
+
+.pg-title {
+    font-family: var(--ce-font) !important;
+    font-weight: 700 !important;
+    color: var(--ce-text) !important;
+    letter-spacing: -0.01em !important;
+}
+
+.pg-title:hover {
+    color: var(--ce-primary) !important;
+}
+
+.pg-code-pill {
+    background: #EEF2FF !important;
+    color: #1E3A8A !important;
+    border: 1px solid #C7D2FE !important;
+    border-radius: 6px !important;
+    font-weight: 600 !important;
+}
+
+/* Bootstrap Modals */
+.modal-content {
+    border: 1px solid var(--ce-border) !important;
+    border-radius: 16px !important;
+    box-shadow: 0 24px 60px -12px rgba(15, 23, 42, 0.24) !important;
+    overflow: hidden;
+}
+
+.modal-header {
+    background: #FFFFFF !important;
+    border-bottom: 1px solid #F1F5F9 !important;
+    padding: 18px 22px !important;
+}
+
+.modal-title {
+    font-family: var(--ce-font) !important;
+    font-weight: 700 !important;
+    color: var(--ce-text) !important;
+    font-size: 16px !important;
+}
+
+.modal-body {
+    padding: 20px 22px !important;
+}
+
+.modal-footer {
+    background: #F8FAFC !important;
+    border-top: 1px solid #F1F5F9 !important;
+    padding: 14px 22px !important;
+}
+
+/* Clean Scrollbars */
+::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #CBD5E1;
+    border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #94A3B8;
+}
+
+@media (max-width: 767.98px) {
+    .right_col {
+        padding: 76px 14px 28px !important;
+    }
+
+    .top_nav .nav_menu {
+        padding: 0 14px !important;
+    }
+}

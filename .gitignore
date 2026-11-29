@@ -1,0 +1,97 @@
+# Dependencies
+/vendor/
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Laravel specific
+bootstrap/compiled.php
+bootstrap/cache/*
+storage/framework/cache/*
+storage/framework/sessions/*
+storage/framework/views/*
+storage/framework/testing/*
+!storage/framework/.gitkeep
+!storage/framework/cache/.gitkeep
+!storage/framework/sessions/.gitkeep
+!storage/framework/views/.gitkeep
+!storage/framework/testing/.gitkeep
+storage/logs/*
+!storage/logs/.gitignore
+storage/app/public/*
+
+# Environment & Config
+.env
+.env.backup
+.env.production
+storage/*.key
+
+# Homestead
+Homestead.yaml
+Homestead.json
+/.vagrant
+
+# IDE & Editor
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Testing
+.phpunit.result.cache
+/coverage/
+*.coverage
+
+# Build & Compiled
+/public/hot
+/public/storage
+/public/mix-manifest.json
+/public/js/app.js
+/public/css/app.css
+
+# Composer
+composer.phar
+composer.lock
+
+# NPM
+package-lock.json
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Backup files
+*.bak
+*.backup
+*.old
+*.orig
+
+# Upload files (nếu không cần version control)
+# /uploads/*
+# /public/uploads/*
+
+# Cache files
+*.cache
+.cache/
+
+/Caddyfile
+/config/cert/center.edu.me+1.pem
+/config/cert/center.edu.me+1-key.pem
+
+# Flutter app (separate repo: bluestardn/vku_dt_app)
+/mobile_app/
+
+# Jitsi infrastructure (keep templates, ignore runtime data)
+/jitsi-infra/.env
+/jitsi-infra/jitsi-data/
+/docs/
+
+.php-cs-fixer.cache
+tools/.deptrac.cache

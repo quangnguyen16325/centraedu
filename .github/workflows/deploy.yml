@@ -1,0 +1,83 @@
+name: CI/CD Workflow
+
+on:
+  push:
+    branches: [ prod, develop ]
+  pull_request:
+    branches: [ prod, develop ]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-${{ github.repository }}-${{ github.ref_name }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  check-code:
+    name: Code Quality & Unit Tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: zip, gd, pdo_sqlite, sqlite3, mbstring, xml, bcmath, curl, fileinfo
+          coverage: none
+
+      - name: Prepare Laravel Directories & Environment
+        run: |
+          mkdir -p storage/framework/cache/data storage/framework/sessions storage/framework/views storage/logs bootstrap/cache
+          cp -n .env.example .env || true
+
+      - name: Cache Composer Packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.composer/cache/files
+          key: composer-${{ runner.os }}-${{ hashFiles('**/composer.lock') }}
+          restore-keys: |
+            composer-${{ runner.os }}-
+
+      - name: Install Dependencies
+        run: composer install --prefer-dist --no-progress --no-interaction --no-scripts
+
+      - name: Generate App Key for Tests
+        run: php artisan key:generate --force
+
+      - name: PHP Syntax Lint
+        run: find app config routes tests -name '*.php' -print0 | xargs -0 -n1 -P4 php -l > /dev/null
+
+      - name: Route Cache Compatibility Check
+        run: php artisan route:cache && php artisan route:clear
+
+      - name: PHPStan
+        run: php -d memory_limit=-1 vendor/bin/phpstan analyse --configuration=tools/phpstan.neon --no-progress
+
+      - name: Deptrac
+        run: php -d memory_limit=-1 vendor/bin/deptrac analyse --config-file=tools/depfile.yaml --no-cache
+
+      - name: PHPUnit (Unit Suite)
+        env:
+          DB_CONNECTION: sqlite
+          DB_DATABASE: ':memory:'
+        run: php -d memory_limit=512M vendor/bin/phpunit tests/Unit
+
+  deploy:
+    name: Auto Deploy (XAMPP)
+    needs: check-code
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    runs-on: [self-hosted, xampp]
+    steps:
+      - name: Run Centralized Deploy Hub
+        shell: powershell
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          D:\deploy-hub\deploy.ps1 `
+            -Repo "${{ github.repository }}" `
+            -Branch "${{ github.ref_name }}" `
+            -Sha "${{ github.sha }}"

@@ -1,0 +1,286 @@
+{
+  "_DM_HocKyAPI-CD7dLxMb.js": {
+    "file": "assets/DM_HocKyAPI-CD7dLxMb.js",
+    "name": "DM_HocKyAPI",
+    "imports": [
+      "_base-Bri8AqZ5.js"
+    ]
+  },
+  "_DanhGiaAPI-BqRySVCC.js": {
+    "file": "assets/DanhGiaAPI-BqRySVCC.js",
+    "name": "DanhGiaAPI",
+    "imports": [
+      "_base-Bri8AqZ5.js"
+    ]
+  },
+  "_GVAPI-HpYKdQjc.js": {
+    "file": "assets/GVAPI-HpYKdQjc.js",
+    "name": "GVAPI",
+    "imports": [
+      "_base-Bri8AqZ5.js"
+    ]
+  },
+  "_Modal-CxYGWYpF.js": {
+    "file": "assets/Modal-CxYGWYpF.js",
+    "name": "Modal",
+    "imports": [
+      "resources/drl/app.js",
+      "_base-Bri8AqZ5.js",
+      "_index-gDT8XGN7.js"
+    ]
+  },
+  "_RightCircleOutlined-BFi4-jFc.js": {
+    "file": "assets/RightCircleOutlined-BFi4-jFc.js",
+    "name": "RightCircleOutlined",
+    "imports": [
+      "_base-Bri8AqZ5.js",
+      "resources/drl/app.js"
+    ]
+  },
+  "_base-Bri8AqZ5.js": {
+    "file": "assets/base-Bri8AqZ5.js",
+    "name": "base",
+    "imports": [
+      "resources/drl/app.js"
+    ],
+    "css": [
+      "assets/base-Sy1JcCDU.css"
+    ]
+  },
+  "_base-Sy1JcCDU.css": {
+    "file": "assets/base-Sy1JcCDU.css",
+    "src": "_base-Sy1JcCDU.css"
+  },
+  "_excel-B7KYCVa9.js": {
+    "file": "assets/excel-B7KYCVa9.js",
+    "name": "excel",
+    "imports": [
+      "resources/drl/app.js"
+    ]
+  },
+  "_index-B49kolOo.js": {
+    "file": "assets/index-B49kolOo.js",
+    "name": "index",
+    "imports": [
+      "_base-Bri8AqZ5.js",
+      "resources/drl/app.js"
+    ],
+    "css": [
+      "assets/index-CHiXTwPR.css"
+    ]
+  },
+  "_index-BTym-mBp.js": {
+    "file": "assets/index-BTym-mBp.js",
+    "name": "index",
+    "imports": [
+      "_base-Bri8AqZ5.js",
+      "resources/drl/app.js",
+      "_index-gDT8XGN7.js"
+    ],
+    "css": [
+      "assets/index-DBG79OST.css"
+    ]
+  },
+  "_index-BxJY42Zd.js": {
+    "file": "assets/index-BxJY42Zd.js",
+    "name": "index",
+    "imports": [
+      "resources/drl/app.js",
+      "_index-B49kolOo.js",
+      "_base-Bri8AqZ5.js",
+      "_index-gDT8XGN7.js"
+    ],
+    "css": [
+      "assets/index-aa-dsGiW.css"
+    ]
+  },
+  "_index-CHiXTwPR.css": {
+    "file": "assets/index-CHiXTwPR.css",
+    "src": "_index-CHiXTwPR.css"
+  },
+  "_index-Cbi4Y12c.js": {
+    "file": "assets/index-Cbi4Y12c.js",
+    "name": "index",
+    "imports": [
+      "_base-Bri8AqZ5.js",
+      "resources/drl/app.js",
+      "_index-gDT8XGN7.js"
+    ]
+  },
+  "_index-DBG79OST.css": {
+    "file": "assets/index-DBG79OST.css",
+    "src": "_index-DBG79OST.css"
+  },
+  "_index-aa-dsGiW.css": {
+    "file": "assets/index-aa-dsGiW.css",
+    "src": "_index-aa-dsGiW.css"
+  },
+  "_index-gDT8XGN7.js": {
+    "file": "assets/index-gDT8XGN7.js",
+    "name": "index",
+    "imports": [
+      "_base-Bri8AqZ5.js",
+      "resources/drl/app.js"
+    ]
+  },
+  "resources/drl/app.js": {
+    "file": "assets/app-CYOGtaG5.js",
+    "name": "app",
+    "src": "resources/drl/app.js",
+    "isEntry": true,
+    "dynamicImports": [
+      "resources/drl/pages/sv/danh-gia/index.js",
+      "resources/drl/pages/sv/cbl/danh-gia/index.js",
+      "resources/drl/pages/sv/cbl/danh-gia-sv/index.js",
+      "resources/drl/pages/gv/diem-ren-luyen/index.js",
+      "resources/drl/pages/gv/diem-ren-luyen-sv/index.js",
+      "resources/drl/pages/admin/DM_DiemRenLuyen/index.js",
+      "resources/drl/pages/admin/DM_MauTieuChi/index.js",
+      "resources/drl/pages/admin/DM_HocKy/index.js",
+      "resources/drl/pages/404.js"
+    ]
+  },
+  "resources/drl/app.less": {
+    "file": "assets/app-3Um2Dzh6.css",
+    "src": "resources/drl/app.less",
+    "isEntry": true,
+    "name": "app",
+    "names": [
+      "app.css"
+    ]
+  },
+  "resources/drl/pages/404.js": {
+    "file": "assets/404-D2gCBO0F.js",
+    "name": "404",
+    "src": "resources/drl/pages/404.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/drl/app.js"
+    ]
+  },
+  "resources/drl/pages/admin/DM_DiemRenLuyen/index.js": {
+    "file": "assets/DM_DiemRenLuyen-MJIacErf.js",
+    "name": "DM_DiemRenLuyen",
+    "src": "resources/drl/pages/admin/DM_DiemRenLuyen/index.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/drl/app.js",
+      "_base-Bri8AqZ5.js",
+      "_index-BTym-mBp.js",
+      "_DM_HocKyAPI-CD7dLxMb.js",
+      "_index-BxJY42Zd.js",
+      "_index-Cbi4Y12c.js",
+      "_index-gDT8XGN7.js",
+      "_index-B49kolOo.js"
+    ]
+  },
+  "resources/drl/pages/admin/DM_HocKy/index.js": {
+    "file": "assets/DM_HocKy-0JPSW3EY.js",
+    "name": "DM_HocKy",
+    "src": "resources/drl/pages/admin/DM_HocKy/index.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/drl/app.js",
+      "_base-Bri8AqZ5.js",
+      "_DM_HocKyAPI-CD7dLxMb.js",
+      "_index-BxJY42Zd.js",
+      "_Modal-CxYGWYpF.js",
+      "_index-B49kolOo.js",
+      "_index-gDT8XGN7.js"
+    ],
+    "css": [
+      "assets/DM_HocKy-tn0RQdqM.css"
+    ]
+  },
+  "resources/drl/pages/admin/DM_MauTieuChi/index.js": {
+    "file": "assets/DM_MauTieuChi-DtEuBbpJ.js",
+    "name": "DM_MauTieuChi",
+    "src": "resources/drl/pages/admin/DM_MauTieuChi/index.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/drl/app.js",
+      "_base-Bri8AqZ5.js",
+      "_Modal-CxYGWYpF.js",
+      "_index-B49kolOo.js",
+      "_index-gDT8XGN7.js",
+      "_index-BxJY42Zd.js"
+    ],
+    "css": [
+      "assets/DM_MauTieuChi-qRXoqV9q.css"
+    ]
+  },
+  "resources/drl/pages/gv/diem-ren-luyen-sv/index.js": {
+    "file": "assets/diem-ren-luyen-sv-Cj_C0sVz.js",
+    "name": "diem-ren-luyen-sv",
+    "src": "resources/drl/pages/gv/diem-ren-luyen-sv/index.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/drl/app.js",
+      "_base-Bri8AqZ5.js",
+      "_index-B49kolOo.js",
+      "_DanhGiaAPI-BqRySVCC.js",
+      "_GVAPI-HpYKdQjc.js",
+      "_index-Cbi4Y12c.js",
+      "_RightCircleOutlined-BFi4-jFc.js",
+      "_index-gDT8XGN7.js"
+    ]
+  },
+  "resources/drl/pages/gv/diem-ren-luyen/index.js": {
+    "file": "assets/diem-ren-luyen-CrFW6v9Q.js",
+    "name": "diem-ren-luyen",
+    "src": "resources/drl/pages/gv/diem-ren-luyen/index.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/drl/app.js",
+      "_base-Bri8AqZ5.js",
+      "_index-BTym-mBp.js",
+      "_DanhGiaAPI-BqRySVCC.js",
+      "_GVAPI-HpYKdQjc.js",
+      "_index-Cbi4Y12c.js",
+      "_excel-B7KYCVa9.js",
+      "_index-gDT8XGN7.js"
+    ]
+  },
+  "resources/drl/pages/sv/cbl/danh-gia-sv/index.js": {
+    "file": "assets/danh-gia-sv-DHjmYU15.js",
+    "name": "danh-gia-sv",
+    "src": "resources/drl/pages/sv/cbl/danh-gia-sv/index.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/drl/app.js",
+      "_base-Bri8AqZ5.js",
+      "_index-B49kolOo.js",
+      "_DanhGiaAPI-BqRySVCC.js",
+      "_index-Cbi4Y12c.js",
+      "_RightCircleOutlined-BFi4-jFc.js",
+      "_index-gDT8XGN7.js"
+    ]
+  },
+  "resources/drl/pages/sv/cbl/danh-gia/index.js": {
+    "file": "assets/danh-gia-D9eQsG6K.js",
+    "name": "danh-gia",
+    "src": "resources/drl/pages/sv/cbl/danh-gia/index.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/drl/app.js",
+      "_base-Bri8AqZ5.js",
+      "_index-BTym-mBp.js",
+      "_DanhGiaAPI-BqRySVCC.js",
+      "_index-Cbi4Y12c.js",
+      "_excel-B7KYCVa9.js",
+      "_index-gDT8XGN7.js"
+    ]
+  },
+  "resources/drl/pages/sv/danh-gia/index.js": {
+    "file": "assets/danh-gia-CRZppO2E.js",
+    "name": "danh-gia",
+    "src": "resources/drl/pages/sv/danh-gia/index.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/drl/app.js",
+      "_base-Bri8AqZ5.js",
+      "_index-B49kolOo.js",
+      "_DanhGiaAPI-BqRySVCC.js"
+    ]
+  }
+}

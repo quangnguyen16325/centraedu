@@ -1,0 +1,40 @@
+.jlpt-exam-lb { background:#fff; border:1px solid #e2e8f0; border-radius:14px; overflow:hidden; margin:24px 0 16px; }
+.cd-tab-panel .jlpt-exam-lb { margin:0; border:0; border-radius:0; }
+.jlpt-exam-lb__head { padding:14px 18px; border-bottom:1px solid #f1f5f9; }
+.jlpt-exam-lb__head h5 { margin:0 0 4px; font-size:14px; font-weight:700; color:#1e293b; }
+.jlpt-exam-lb__head h5 i { color:#d97706; margin-right:6px; }
+.jlpt-exam-lb__head p { margin:0; font-size:12px; color:#64748b; line-height:1.5; }
+.jlpt-exam-lb__state { padding:36px 18px; text-align:center; color:#94a3b8; font-size:13px; }
+.jlpt-exam-lb__state i { display:block; margin-bottom:8px; font-size:22px; }
+.jlpt-exam-lb__state.is-error { color:#b91c1c; }
+.jlpt-exam-lb__table-wrap { overflow-x:auto; }
+.jlpt-exam-lb__table { width:100%; border-collapse:collapse; font-size:13px; }
+.jlpt-exam-lb__table th { text-align:center; padding:10px 14px; color:#64748b; font-size:11px; text-transform:uppercase; letter-spacing:.04em; border-bottom:1px solid #e2e8f0; background:#f8fafc; }
+.jlpt-exam-lb__table td { padding:10px 14px; border-bottom:1px solid #f1f5f9; color:#334155; text-align:center; vertical-align:middle; }
+.jlpt-exam-lb__table tr.is-current { background:#fffbeb; }
+.jlpt-exam-lb__rank { font-weight:800; }
+.jlpt-exam-lb__rank.is-top-1 { color:#d97706; }
+.jlpt-exam-lb__rank.is-top-2 { color:#64748b; }
+.jlpt-exam-lb__rank.is-top-3 { color:#b45309; }
+.jlpt-exam-lb__name { font-weight:700; color:#0f172a; }
+.jlpt-exam-lb__name em { font-style:normal; margin-left:6px; font-size:11px; font-weight:700; color:#b45309; background:#fef3c7; border-radius:999px; padding:1px 7px; }
+.jlpt-exam-lb__code { font-size:11px; color:#94a3b8; }
+.jlpt-exam-lb__points { font-weight:800; }
+.jlpt-exam-lb .center-pagination-wrapper {
+    border:0;
+    border-top:1px solid #e2e8f0;
+    border-radius:0;
+    margin:0;
+    box-shadow:none;
+}
+.jlpt-exam-lb .center-pagination-arrow:hover,
+.jlpt-exam-lb .center-pagination-num:hover {
+    border-color: var(--to-primary, var(--primary-color, var(--primary, #3b82f6)));
+    color: var(--to-primary, var(--primary-color, var(--primary, #3b82f6)));
+    background-color: var(--to-primary-light, rgba(var(--primary-rgb, 59, 130, 246), 0.08));
+}
+.jlpt-exam-lb .center-pagination-num.active {
+    background: linear-gradient(135deg, var(--to-primary-hover, var(--primary-dark, #2563eb)), var(--to-primary, var(--primary-color, var(--primary, #3b82f6))));
+    border-color: var(--to-primary-hover, var(--primary-dark, #2563eb));
+    color: #fff !important;
+}

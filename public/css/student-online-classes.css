@@ -1,0 +1,668 @@
+/* Student Online Classrooms & Sessions Styles */
+
+.student-online-page {
+    width: 100%;
+    box-sizing: border-box;
+    padding-bottom: 40px;
+}
+
+/* 1. Date Shortcuts Bar */
+.student-online-date-shortcuts {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+}
+
+.student-online-shortcuts-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: #475569;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.student-online-shortcuts-label i {
+    color: #f59e0b;
+}
+
+.student-online-shortcuts-pills {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.student-online-shortcut-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 16px;
+    border-radius: 20px;
+    background: #ffffff;
+    color: #475569;
+    border: 1px solid #cbd5e1;
+    font-size: 12.5px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all .15s ease;
+    cursor: pointer;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.student-online-shortcut-btn:hover {
+    background: #f8fafc;
+    color: #0f172a;
+    border-color: #94a3b8;
+    text-decoration: none;
+}
+
+.student-online-shortcut-btn.active {
+    background: var(--primary-color, #071026) !important;
+    color: #ffffff !important;
+    border-color: var(--primary-color, #071026) !important;
+    box-shadow: 0 2px 6px rgba(var(--primary-rgb, 7, 16, 38), 0.3) !important;
+}
+
+.student-online-shortcut-btn.active i {
+    color: #ffffff !important;
+}
+
+/* 2. Filter Bar Overrides & Dropdown Menu Scroll */
+.student-online-filter-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+/* Dropdown menu max height & visible scrollbar for easy scrolling */
+.student-online-page .center-form-select__menu {
+    max-height: 220px !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    scrollbar-width: thin !important;
+    scrollbar-color: #94a3b8 #f1f5f9 !important;
+    -ms-overflow-style: auto !important;
+}
+
+.student-online-page .center-form-select__menu::-webkit-scrollbar {
+    display: block !important;
+    width: 6px !important;
+    height: 6px !important;
+    opacity: 1 !important;
+    background: #f1f5f9 !important;
+}
+
+.student-online-page .center-form-select__menu::-webkit-scrollbar-track {
+    background: #f8fafc !important;
+    border-radius: 4px !important;
+}
+
+.student-online-page .center-form-select__menu::-webkit-scrollbar-thumb {
+    background: #94a3b8 !important;
+    border-radius: 4px !important;
+}
+
+.student-online-page .center-form-select__menu::-webkit-scrollbar-thumb:hover {
+    background: #64748b !important;
+}
+
+/* 3. Session Section Header */
+.student-online-list-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 20px 0 16px;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.student-online-list-title-group h2 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #1e293b;
+    margin: 0 0 4px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.student-online-list-title-group p {
+    font-size: 13px;
+    color: #64748b;
+    margin: 0;
+}
+
+.student-online-stats-summary {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.student-online-stat-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    color: #334155;
+}
+
+.student-online-stat-pill--live {
+    background: #fee2e2 !important;
+    color: #dc2626 !important;
+    border: 1px solid #fecaca !important;
+}
+
+.student-online-stat-pill--today {
+    background: #eff6ff;
+    color: #2563eb;
+    border: 1px solid #bfdbfe;
+}
+
+.student-online-stat-pill--upcoming {
+    background: #f0fdf4;
+    color: #16a34a;
+    border: 1px solid #bbf7d0;
+}
+
+/* 4. Session Cards Grid & Layout */
+.student-online-cards-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.student-online-card {
+    background: #ffffff;
+    border-radius: 14px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+    overflow: hidden;
+    position: relative;
+    border-left: 4px solid #3b82f6;
+}
+
+.student-online-card:hover {
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.07);
+    border-color: #cbd5e1;
+}
+
+/* Card status accent border */
+.student-online-card--live {
+    border-left-color: #ef4444 !important;
+    background: #ffffff;
+}
+
+.student-online-card--open {
+    border-left-color: #10b981;
+    background: #ffffff;
+}
+
+.student-online-card--upcoming {
+    border-left-color: #64748b;
+    background: #ffffff;
+}
+
+.student-online-card--ended {
+    border-left-color: #cbd5e1;
+    background: #ffffff;
+    opacity: 0.92;
+}
+
+.student-online-card--reserved {
+    border-left-color: #f59e0b;
+    background: #ffffff;
+}
+
+/* Card Header */
+.student-online-card__header {
+    padding: 16px 20px 12px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.student-online-card__title-group {
+    flex: 1;
+    min-width: 0;
+}
+
+.student-online-card__badge-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+    flex-wrap: wrap;
+}
+
+.student-online-card__type-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    color: #475569;
+    background: #f1f5f9;
+    padding: 2px 8px;
+    border-radius: 4px;
+}
+
+.student-online-card__class-name {
+    margin: 0 0 6px;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.35;
+    color: #0f172a;
+}
+
+.student-online-card__class-name a {
+    color: inherit;
+    text-decoration: none;
+    transition: color .15s ease;
+}
+
+.student-online-card__class-name a:hover {
+    color: #2563eb;
+}
+
+.student-online-card__tags {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.student-online-card__code {
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 2px 8px;
+    background: #f1f5f9;
+    color: #475569;
+    border-radius: 6px;
+    font-family: monospace;
+}
+
+.student-online-card__subject {
+    font-size: 12px;
+    font-weight: 500;
+    color: #64748b;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.student-online-card__platform {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 12px;
+}
+
+/* Status Pill in Header: Live status in striking, clear RED */
+.student-online-card__status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.student-online-card__status-pill--live {
+    background: #fee2e2 !important;
+    color: #b91c1c !important;
+    border: 1px solid #fecaca !important;
+}
+
+.student-online-card__status-pill--open {
+    background: #d1fae5;
+    color: #047857;
+    border: 1px solid #a7f3d0;
+}
+
+.student-online-card__status-pill--upcoming {
+    background: #e0f2fe;
+    color: #0369a1;
+    border: 1px solid #bae6fd;
+}
+
+.student-online-card__status-pill--ended {
+    background: #f1f5f9;
+    color: #64748b;
+    border: 1px solid #e2e8f0;
+}
+
+.student-online-card__status-pill--cancelled {
+    background: #fef2f2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+}
+
+.student-online-card__status-pill--reserved {
+    background: #fef3c7;
+    color: #b45309;
+    border: 1px solid #fde68a;
+}
+
+.student-online-pulse-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: #ef4444;
+    display: inline-block;
+    animation: student-online-pulse 1.4s infinite;
+}
+
+@keyframes student-online-pulse {
+    0% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7);
+    }
+    70% {
+        transform: scale(1.15);
+        box-shadow: 0 0 0 6px rgba(239, 68, 68, 0);
+    }
+    100% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+    }
+}
+
+/* Card Body: Info Grid */
+.student-online-card__body {
+    padding: 14px 20px;
+}
+
+.student-online-card__meta-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.student-online-card__meta-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.student-online-card__meta-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    color: #2563eb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    flex-shrink: 0;
+}
+
+.student-online-card__meta-item:nth-child(2) .student-online-card__meta-icon {
+    color: #059669;
+}
+
+.student-online-card__meta-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.student-online-card__meta-label {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    margin-bottom: 2px;
+}
+
+.student-online-card__meta-value {
+    font-size: 14px;
+    color: #1e293b;
+    line-height: 1.4;
+}
+
+.student-online-card__teacher-name {
+    font-weight: 600;
+    color: #1e293b;
+}
+
+.student-online-card__time-value {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.student-online-card__time-value strong {
+    font-size: 15px;
+    color: #0f172a;
+    font-weight: 700;
+}
+
+.student-online-badge-today {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 7px;
+    border-radius: 4px;
+    background: #dbeafe;
+    color: #1d4ed8;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.student-online-badge-tomorrow {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 7px;
+    border-radius: 4px;
+    background: #fef3c7;
+    color: #b45309;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.student-online-card__notes {
+    margin-top: 10px;
+    padding: 8px 12px;
+    background: #f8fafc;
+    border-radius: 6px;
+    border-left: 3px solid #cbd5e1;
+    font-size: 12.5px;
+    color: #475569;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Card Footer: Action & Hints */
+.student-online-card__footer {
+    padding: 12px 20px;
+    background: #f8fafc;
+    border-top: 1px solid #f1f5f9;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.student-online-card__hint {
+    font-size: 12.5px;
+    flex: 1;
+    min-width: 200px;
+}
+
+.student-online-hint--ready {
+    color: #059669;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.student-online-hint--waiting {
+    color: #64748b;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.student-online-hint--ended {
+    color: #94a3b8;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.student-online-hint--cancelled {
+    color: #b91c1c;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.student-online-hint--reserved {
+    color: #b45309;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+/* Action Button: VÀO HỌC NGAY - Vibrant Red when Ready/Live */
+.student-online-card__action {
+    flex-shrink: 0;
+}
+
+.student-online-btn-join {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 24px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all .2s ease;
+    border: none;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+/* Active / Live Join Button: Striking Red Gradient */
+.student-online-btn-join--active,
+.student-online-btn-join--live {
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%) !important;
+    color: #ffffff !important;
+    box-shadow: 0 4px 14px rgba(239, 68, 68, 0.4) !important;
+    letter-spacing: 0.3px;
+}
+
+.student-online-btn-join--active:hover,
+.student-online-btn-join--live:hover {
+    background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%) !important;
+    box-shadow: 0 6px 18px rgba(220, 38, 38, 0.55) !important;
+    transform: translateY(-1px);
+    text-decoration: none !important;
+    color: #ffffff !important;
+}
+
+.student-online-btn-join--active:active,
+.student-online-btn-join--live:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 8px rgba(220, 38, 38, 0.4) !important;
+}
+
+.student-online-btn-join--live {
+    animation: student-online-join-red-pulse 2s infinite;
+}
+
+@keyframes student-online-join-red-pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.55);
+    }
+    70% {
+        box-shadow: 0 0 0 8px rgba(239, 68, 68, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+    }
+}
+
+/* Disabled State: Upcoming */
+.student-online-btn-join--disabled {
+    background: #e2e8f0;
+    color: #64748b;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+/* Ended State */
+.student-online-btn-join--ended {
+    background: #f1f5f9;
+    color: #94a3b8;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+/* Cancelled State */
+.student-online-btn-join--cancelled {
+    background: #fef2f2;
+    color: #b91c1c;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+/* Reserved State */
+.student-online-btn-join--reserved {
+    background: #fef3c7;
+    color: #b45309;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .student-online-card__header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .student-online-card__meta-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .student-online-card__footer {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .student-online-btn-join {
+        width: 100%;
+        text-align: center;
+        padding: 12px 20px;
+    }
+}

@@ -1,0 +1,211 @@
+.referral-tabs {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    margin-bottom: 20px;
+    padding: 5px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    background: #fff;
+}
+.referral-tab {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 18px;
+    border-radius: 8px;
+    color: #64748b;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+.referral-tab:hover, .referral-tab:focus-visible { color: var(--primary-color, #1E3A8A); background: #fff7f7; text-decoration: none; }
+.referral-tab.is-active { color: var(--primary-color, #1E3A8A); background: #fdf0f0; }
+.referral-report-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 0 0 16px; }
+.referral-report-heading h2 { margin: 0 0 8px; color: #0f172a; font-size: 18px; font-weight: 700; }
+.referral-report-heading p { margin: 0; color: #64748b; font-size: 13px; }
+.referral-report-heading strong { color: #334155; }
+.referral-report-heading .referral-report-count-note { margin-top: 5px; font-size: 12px; }
+.referral-report-chip { display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: 20px; background: #fff; border: 1px solid #e2e8f0; color: #475569; font-size: 12px; white-space: nowrap; }
+.referral-summary-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.referral-summary-groups > section { min-width: 0; }
+.referral-summary-title { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; color: #475569; font-size: 13px; font-weight: 600; }
+.referral-summary-title > i { color: #94a3b8; }
+.referral-report-rates .referral-rate-completed strong { color: #9333ea; }
+.referral-report-rates .referral-rate-passed strong { color: #15803d; }
+.referral-report-rates .referral-rate-failed strong { color: #b91c1c; }
+@media (max-width: 1399px) {
+    .referral-summary-groups { grid-template-columns: minmax(0, 1fr); gap: 0; }
+}
+.referral-report-rates { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 20px; }
+.referral-report-rates > div { display: grid; gap: 7px; padding: 18px 20px; border: 1px solid #e2e8f0; border-radius: 14px; background: linear-gradient(120deg, #fff, #fffafa); }
+.referral-report-rates span { color: #475569; font-size: 13px; font-weight: 600; }
+.referral-report-rates strong { color: var(--primary-color, #1E3A8A); font-size: 28px; font-weight: 800; letter-spacing: -1px; }
+.referral-report-rates small { color: #64748b; font-size: 12px; }
+.referral-report-source { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #1e293b; font-weight: 600; }
+.referral-page .referral-report-medium { padding-left: 14px !important; }
+.referral-report-empty { padding: 40px 20px; text-align: center; }
+.referral-report-empty > * { display: block; margin: 8px 0; color: #64748b; }
+.referral-report-empty > i { font-size: 28px; color: #94a3b8; }
+.referral-report-help { margin: 20px 0; padding: 16px 20px; border: 1px solid #e2e8f0; border-radius: 14px; background: #fff; color: #475569; font-size: 13px; line-height: 1.7; }
+.referral-report-help summary { color: #334155; cursor: pointer; font-weight: 600; }
+.referral-guide-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 18px; }
+.referral-guide-section { min-width: 0; padding: 20px; border: 1px solid #e2e8f0; border-radius: 12px; background: #fbfcfe; }
+.referral-guide-section h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 18px; color: #1e293b; font-size: 14px; font-weight: 700; }
+.referral-guide-section h3 > i { color: var(--primary-color, #1E3A8A); }
+.referral-guide-section p { margin: 4px 0 0; }
+.referral-guide-steps { margin: 0; padding-left: 22px; }
+.referral-guide-steps li { padding-left: 4px; }
+.referral-guide-steps li + li { margin-top: 16px; }
+.referral-guide-steps li::marker { color: var(--primary-color, #1E3A8A); font-weight: 700; }
+.referral-guide-steps strong, .referral-guide-definitions dt { color: #334155; }
+.referral-guide-actions { margin-top: 18px; padding-top: 12px; border-top: 1px solid #e2e8f0; }
+.referral-guide-actions strong { color: #334155; margin-right: 6px; }
+.referral-guide-definitions { margin: 0; }
+.referral-guide-definitions > div { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 12px; padding: 9px 0; border-bottom: 1px solid #e8edf4; }
+.referral-guide-definitions > div:first-child { padding-top: 0; }
+.referral-guide-definitions dd { margin: 0; }
+.referral-guide-ratios { grid-column: 1 / -1; }
+.referral-guide-formulas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.referral-guide-formulas > div { padding: 14px 16px; border-radius: 10px; background: #fff; border: 1px solid #e2e8f0; }
+.referral-guide-formulas strong { color: #334155; }
+.referral-guide-formulas small { display: block; margin-top: 6px; color: #64748b; font-size: 12px; }
+.referral-guide-section .referral-guide-example { margin-top: 16px; padding: 12px 14px; border-left: 3px solid #cbd5e1; border-radius: 0 8px 8px 0; background: #f1f5f9; }
+.referral-guide-section .referral-guide-footnote { margin-top: 12px; color: #64748b; font-size: 12px; }
+@media (max-width: 1199px) {
+    .referral-guide-grid { grid-template-columns: minmax(0, 1fr); }
+}
+.referral-report-round-help { margin: 0; padding: 12px 16px; background: #f8fafc; border-bottom: 1px solid #e2e8f0; color: #475569; font-size: 12px; line-height: 1.7; }
+.referral-round-row { cursor: pointer; }
+.referral-round-row.is-expanded > td { background: #fff7f7; }
+.referral-round-toggle { display: flex; align-items: center; gap: 12px; width: 100%; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.referral-round-toggle > i { display: grid; place-items: center; flex: 0 0 30px; height: 30px; border: 1px solid #dbe3ef; border-radius: 8px; color: #64748b; font-size: 13px; transition: transform .15s; }
+.referral-round-toggle > span { min-width: 0; }
+.referral-round-toggle:focus-visible { outline: 2px solid var(--primary-color, #1E3A8A); outline-offset: 5px; border-radius: 4px; }
+.is-expanded .referral-round-toggle > i { transform: rotate(90deg); }
+.referral-level-note > td { background: #f8fafc; color: #64748b; font-size: 12px; }
+.referral-level-row > td { background: #fcfdff; }
+.referral-round-row .center-data-cell-sub, .referral-level-row .center-data-cell-sub { white-space: normal; }
+.referral-level-label { display: inline-flex; align-items: center; gap: 10px; padding-left: 42px; color: #334155; font-weight: 600; }
+.referral-level-label > i { color: #94a3b8; }
+.referral-level-row[hidden], .referral-level-note[hidden] { display: none; }
+.referral-distribution-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
+.referral-view-switch { display: inline-flex; gap: 4px; padding: 4px; border: 1px solid #e2e8f0; border-radius: 10px; background: #f8fafc; }
+.referral-page .referral-view-switch button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; margin: 0; padding: 8px 12px; border: 0; border-radius: 7px; background: transparent; color: #64748b; font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; }
+.referral-view-switch button[aria-pressed="true"] { background: #fff; color: var(--primary-color, #1E3A8A); box-shadow: 0 1px 4px rgba(15, 23, 42, .08); }
+.referral-view-switch button:focus-visible { outline: 2px solid var(--primary-color, #1E3A8A); outline-offset: 2px; }
+.referral-chart-controls { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; padding: 16px; }
+.referral-chart-controls > .center-form-select { width: 240px; max-width: 100%; }
+.referral-chart-controls > span, .referral-chart-status { color: #64748b; font-size: 12px; }
+.referral-chart-status { padding: 0 16px; }
+.referral-chart-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 2px 20px 12px; }
+.referral-page #referralDownloadChart { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 30px; width: 30px; height: 30px; margin: 0; padding: 0; border: 1px solid #cbd5e1; border-radius: 8px; background: #f8fafc; color: #64748b; font-size: 13px; cursor: pointer; transition: background .15s, border-color .15s, color .15s; }
+.referral-page #referralDownloadChart:hover:not(:disabled) { background: #f1f5f9; border-color: #94a3b8; color: #334155; }
+.referral-page #referralDownloadChart:focus-visible { outline: 2px solid var(--primary-color, #1E3A8A); outline-offset: 3px; }
+.referral-page #referralDownloadChart:disabled { opacity: .45; cursor: not-allowed; }
+.referral-chart-heading h3 { margin: 0 0 5px; color: #1e293b; font-size: 15px; font-weight: 700; }
+.referral-chart-heading span { color: #94a3b8; font-size: 12px; }
+.referral-chart-scroll { max-height: 600px; overflow-y: auto; padding: 0 16px 16px; }
+#referralChartCanvasWrap { position: relative; min-width: 0; }
+#referralChartView[hidden], #referralTableView[hidden], #referralChartStatus[hidden] { display: none; }
+@media (max-width: 767px) {
+    .referral-guide-section { padding: 16px; }
+    .referral-guide-formulas { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    .referral-guide-definitions > div { grid-template-columns: minmax(0, 1fr); gap: 3px; }
+    .referral-tab { flex: 1; padding: 10px 12px; font-size: 12px; }
+    .referral-report-heading { flex-wrap: wrap; }
+    .referral-report-rates { gap: 8px; }
+    .referral-report-rates > div { padding: 12px 10px; }
+    .referral-report-rates strong { font-size: 22px; }
+    .referral-report-rates span, .referral-report-rates small { font-size: 11px; }
+}
+
+.referral-participants { margin-top: 20px; }
+.referral-participants-summary { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; cursor: pointer; list-style: none; border-radius: 8px; }
+.referral-participants-summary::-webkit-details-marker { display: none; }
+.referral-participants-summary:focus-visible { outline: 2px solid var(--primary-color, #1E3A8A); outline-offset: 6px; }
+.referral-participants-summary:hover .referral-participants-action { background: #fce5e5; }
+.referral-participants[open] .referral-participants-summary { margin-bottom: 18px; padding-bottom: 18px; border-bottom: 1px solid #e2e8f0; }
+.referral-participants-action { display: inline-flex; align-items: center; gap: 10px; padding: 9px 14px; border: 1px solid #f1d5d5; border-radius: 8px; background: #fff5f5; color: var(--primary-color, #1E3A8A); font-size: 13px; font-weight: 600; white-space: nowrap; }
+.referral-participants-hide, .referral-participants[open] .referral-participants-show { display: none; }
+.referral-participants[open] .referral-participants-hide { display: inline; }
+.referral-participants[open] .referral-participants-action i { transform: rotate(180deg); }
+.referral-learner-name { display: block; color: #1e293b; font-weight: 700; overflow-wrap: anywhere; }
+.referral-learner-email, .referral-registration-date { display: block; margin-top: 4px; color: #64748b; font-size: 12px; overflow-wrap: anywhere; }
+
+.referral-date-value, .referral-registration-date { white-space: nowrap; }
+.referral-exam-name { display: block; white-space: nowrap; }
+
+.referral-list-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.referral-column-picker { position: relative; }
+.referral-column-picker summary { display: flex; align-items: center; gap: 8px; padding: 9px 14px; border: 1px solid #e2e8f0; border-radius: 8px; color: var(--primary-color, #1E3A8A); font-weight: 600; cursor: pointer; list-style: none; }
+.referral-column-picker summary::-webkit-details-marker { display: none; }
+.referral-column-picker summary:focus-visible { outline: 2px solid var(--primary-color, #1E3A8A); outline-offset: 3px; }
+.referral-column-menu { position: absolute; right: 0; top: calc(100% + 8px); z-index: 20; width: 270px; max-height: 65vh; overflow-y: auto; max-width: calc(100vw - 48px); padding: 16px; border: 1px solid #e2e8f0; border-radius: 12px; background: #fff; box-shadow: 0 12px 30px #0f172a1a; }
+.referral-column-menu label { display: flex; align-items: center; gap: 10px; margin: 0; padding: 7px 0; font-weight: 400; cursor: pointer; }
+.referral-column-menu input { margin: 0; accent-color: var(--primary-color, #1E3A8A); }
+.referral-column-menu small { display: block; margin-top: 10px; color: #64748b; }
+.referral-column-menu button { margin-top: 10px; }
+
+@media (max-width: 600px) {
+    .referral-column-picker { width: 100%; }
+    .referral-column-picker summary { width: fit-content; }
+    .referral-column-menu { left: 0; right: auto; }
+}
+
+#referralDetailSearch .center-filter-actions { flex-grow: 1; }
+#referralDetailSearch .referral-column-picker { margin-left: auto; }
+
+
+.referral-quick-tracking { padding: 12px 16px; margin-top: 20px; scroll-margin-top: 80px; border: 1px solid #e2e8f0; border-radius: 14px; background: #fff; }
+.referral-quick-tracking-heading { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-bottom: 8px; }
+.referral-quick-tracking-heading strong { color: #1e293b; font-size: 13px; }
+.referral-quick-tracking-heading span { font-size: 12px; color: #64748b; }
+.referral-quick-tracking-options { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 3px 2px 6px; }
+.referral-quick-tracking-chip { display: inline-flex; flex-shrink: 0; padding: 6px 14px; border: 1px solid #e2e8f0; border-radius: 18px; font-size: 13px; color: #475569; font-weight: 600; white-space: nowrap; }
+.referral-quick-tracking-chip:hover, .referral-quick-tracking-chip:focus-visible { color: var(--primary-color, #1E3A8A); background: #fff5f5; text-decoration: none; }
+.referral-quick-tracking-chip.is-active { color: #fff; background: var(--primary-color, #1E3A8A); border-color: var(--primary-color, #1E3A8A); }
+
+.referral-tracking-menu { position: relative; }
+.referral-tracking-menu summary { display: flex; align-items: center; gap: 6px; padding: 6px 14px; border: 1px dashed #cbd5e1; border-radius: 18px; cursor: pointer; list-style: none; font-size: 13px; color: #475569; }
+.referral-tracking-menu summary::-webkit-details-marker { display: none; }
+.referral-tracking-menu-panel { position: absolute; top: calc(100% + 8px); right: 0; width: 300px; max-width: calc(100vw - 64px); padding: 12px; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; box-shadow: 0 12px 30px #0f172a1a; z-index: 25; }
+.referral-tracking-menu-panel .center-filter-search-input { padding-left: 12px !important; }
+.referral-tracking-menu-list { max-height: 200px; overflow-y: auto; overscroll-behavior-y: contain; scrollbar-width: none; margin-top: 8px; }
+.referral-tracking-menu-list::-webkit-scrollbar { display: none; }
+.referral-tracking-entry { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 9px 10px; border-radius: 7px; color: #475569; overflow-wrap: anywhere; }
+.referral-tracking-entry:hover, .referral-tracking-entry.is-active { background: #fff1f1; color: var(--primary-color, #1E3A8A); text-decoration: none; }
+.referral-tracking-entry[hidden], .referral-tracking-empty[hidden] { display: none; }
+.referral-tracking-empty { display: block; padding: 14px; color: #64748b; }
+.referral-tracking-selected { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-top: 10px; margin-top: 8px; border-top: 1px solid #f1f5f9; }
+.referral-tracking-selected > span { color: #64748b; font-size: 12px; }
+.referral-tracking-selected .referral-quick-tracking-chip { gap: 8px; padding: 4px 10px; }
+.referral-tracking-clear { color: var(--primary-color, #1E3A8A); font-size: 12px; text-decoration: underline; }
+.referral-quick-tracking a[aria-disabled="true"] { opacity: .45; cursor: not-allowed; }
+@media (max-width: 600px) { .referral-tracking-menu-panel { position: static; margin-top: 8px; } }
+.referral-link-import { margin-bottom: 20px; }
+.referral-link-import > summary { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; cursor: pointer; list-style: none; color: var(--primary-color, #1E3A8A); font-weight: 700; }
+.referral-link-import > summary::-webkit-details-marker { display: none; }
+.referral-link-import-icon { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: #fff1f1; flex-shrink: 0; }
+.referral-link-import-heading { display: flex; flex: 1; flex-direction: column; gap: 3px; }
+.referral-link-import-heading small { color: #64748b; font-weight: 400; font-size: 12px; }
+.referral-link-import > summary > .fa-chevron-down { transition: transform .15s ease; }
+.referral-link-import[open] > summary > .fa-chevron-down { transform: rotate(180deg); }
+.referral-link-input-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 8px; }
+.referral-link-input-heading label { margin: 0; }
+.referral-link-input-heading > span { color: #64748b; font-size: 12px; }
+.referral-link-input-hint { margin: 8px 0 0; color: #64748b; font-size: 12px; }
+.referral-link-import form { margin-top: 18px; padding-top: 18px; border-top: 1px solid #eef2f7; }
+.referral-link-import textarea { width: 100%; padding: 14px; border: 1px solid #cbd5e1; border-radius: 10px; resize: vertical; font-family: inherit; font-size: 13px; line-height: 1.7; background: #fbfcfe; }
+.referral-link-import-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 12px; }
+.referral-link-import-actions button:disabled { opacity: .5; cursor: not-allowed; }
+.referral-link-import-actions [role="status"] { color: #475569; font-size: 13px; }
+.referral-link-preview { margin-top: 18px; }
+.referral-link-url { display: block; max-height: 64px; overflow-y: auto; overflow-wrap: anywhere; font-size: 12px; }
+
+.referral-link-actions { display: flex; gap: 6px; }
+.referral-link-editor { padding: 20px; }
+.referral-link-editor textarea { width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 10px; font: inherit; resize: vertical; }
+
+.referral-link-import textarea:focus, .referral-link-editor textarea:focus { outline: 2px solid #1E3A8A20; outline-offset: 2px; border-color: var(--primary-color, #1E3A8A); background: #fff; }

@@ -1,0 +1,778 @@
+.center-management-responsive {
+    min-width: 0;
+}
+
+@media (max-width: 1024px) {
+    .center-management-responsive .vl-grid,
+    .center-management-responsive .al-grid,
+    .center-management-responsive .sl-grid,
+    .center-management-responsive .xl-grid {
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    }
+
+    .center-management-responsive .vl-toolbar,
+    .center-management-responsive .al-toolbar,
+    .center-management-responsive .sl-toolbar,
+    .center-management-responsive .xl-toolbar {
+        align-items: stretch;
+    }
+
+    .center-management-responsive .vl-toolbar > *,
+    .center-management-responsive .al-toolbar > *,
+    .center-management-responsive .sl-toolbar > *,
+    .center-management-responsive .xl-toolbar > * {
+        min-width: 0;
+    }
+}
+
+@media (max-width: 768px) {
+    .center-management-responsive .vl-hero,
+    .center-management-responsive .al-hero,
+    .center-management-responsive .sl-hero,
+    .center-management-responsive .xl-hero {
+        padding: 22px 18px;
+    }
+
+    .center-management-responsive .vl-hero h1,
+    .center-management-responsive .al-hero h1,
+    .center-management-responsive .sl-hero h1,
+    .center-management-responsive .xl-hero h1 {
+        font-size: 21px;
+    }
+
+    .center-management-responsive .vl-grid,
+    .center-management-responsive .al-grid,
+    .center-management-responsive .sl-grid,
+    .center-management-responsive .xl-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .center-management-responsive .vl-toolbar,
+    .center-management-responsive .al-toolbar,
+    .center-management-responsive .sl-toolbar,
+    .center-management-responsive .xl-toolbar {
+        flex-direction: column;
+    }
+
+    .center-management-responsive .vl-toolbar > *,
+    .center-management-responsive .al-toolbar > *,
+    .center-management-responsive .sl-toolbar > *,
+    .center-management-responsive .xl-toolbar > * {
+        width: 100%;
+    }
+
+    .center-management-responsive .vl-row,
+    .center-management-responsive .al-row,
+    .center-management-responsive .sl-row,
+    .center-management-responsive .xl-row {
+        flex-direction: column;
+    }
+
+    .center-management-responsive .vl-row .vl-field,
+    .center-management-responsive .al-row .al-field,
+    .center-management-responsive .sl-row .sl-field,
+    .center-management-responsive .xl-row .xl-field {
+        width: 100%;
+    }
+
+    .center-management-responsive .vl-modal,
+    .center-management-responsive .al-modal,
+    .center-management-responsive .sl-modal,
+    .center-management-responsive .xl-modal {
+        width: calc(100vw - 24px);
+        max-height: calc(100vh - 24px);
+    }
+}
+
+@media (max-width: 480px) {
+    .center-management-responsive .vl-tabs,
+    .center-management-responsive .vl-nav,
+    .center-management-responsive .al-nav,
+    .center-management-responsive .sl-nav,
+    .center-management-responsive .xl-nav {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .center-management-responsive .vl-tab,
+    .center-management-responsive .vl-nav a,
+    .center-management-responsive .al-nav a,
+    .center-management-responsive .sl-nav a,
+    .center-management-responsive .xl-nav a {
+        min-width: 0;
+        overflow: hidden;
+        text-align: center;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .center-management-responsive .vl-info,
+    .center-management-responsive .al-card,
+    .center-management-responsive .sl-card {
+        padding: 12px;
+    }
+
+    .center-management-responsive .vl-actions,
+    .center-management-responsive .al-actions,
+    .center-management-responsive .sl-actions,
+    .center-management-responsive .xl-actions {
+        flex-wrap: wrap;
+    }
+}
+
+.center-management-responsive .kh-header,
+.center-management-responsive .kh-detail-header,
+.center-management-responsive .kh-form,
+.center-management-responsive .kh-info-card,
+.center-management-responsive .ctr-header,
+.center-management-responsive .ctr-card,
+.center-management-responsive .qd-header,
+.center-management-responsive .ml-header,
+.center-management-responsive .md-header,
+.center-management-responsive .aig-header,
+.center-management-responsive .aig-card,
+.center-management-responsive .prd-header,
+.center-management-responsive .udm-content-layout,
+.center-management-responsive .udm-main,
+.center-management-responsive .udm-sidebar-column {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.center-management-responsive .kh-form .form-control,
+.center-management-responsive .ctr-card .form-control,
+.center-management-responsive .aig-card .form-control,
+.center-management-responsive .udm-title,
+.center-management-responsive .udm-subtitle,
+.center-management-responsive .udm-section,
+.center-management-responsive .md-header h2 {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+
+.center-management-responsive .table-container,
+.center-management-responsive .aig-table-wrap,
+.center-management-responsive .prd-table-wrap {
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.center-management-responsive .aig-tbl,
+.center-management-responsive .prd-table {
+    min-width: 720px;
+}
+
+.center-management-responsive .udm-content-layout {
+    box-sizing: border-box;
+}
+
+@media (max-width: 768px) {
+    .center-management-responsive .kh-header,
+    .center-management-responsive .kh-detail-header,
+    .center-management-responsive .ctr-header,
+    .center-management-responsive .qd-header,
+    .center-management-responsive .aig-header,
+    .center-management-responsive .prd-header,
+    .center-management-responsive .md-header {
+        padding: 18px;
+    }
+
+    .center-management-responsive .kh-form,
+    .center-management-responsive .kh-info-card,
+    .center-management-responsive .ctr-card,
+    .center-management-responsive .aig-card,
+    .center-management-responsive .md-card {
+        padding: 16px;
+    }
+
+    .center-management-responsive .kh-header > div,
+    .center-management-responsive .kh-detail-header > div,
+    .center-management-responsive .qd-header,
+    .center-management-responsive .aig-header,
+    .center-management-responsive .prd-header,
+    .center-management-responsive .md-header,
+    .center-management-responsive .md-card,
+    .center-management-responsive .udm-meta {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .center-management-responsive .udm-content-layout {
+        flex-direction: column;
+        gap: 16px !important;
+        padding: 20px 16px !important;
+    }
+
+    .center-management-responsive .udm-sidebar-column {
+        width: 100% !important;
+    }
+
+    .center-management-responsive .udm-sidebar {
+        position: static;
+    }
+
+    .center-management-responsive .udm-hero {
+        margin-left: 0;
+        margin-right: 0;
+        padding: 28px 18px;
+    }
+
+    .center-management-responsive .udm-hero-inner,
+    .center-management-responsive .udm-body {
+        max-width: 100%;
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+
+    .center-management-responsive .udm-learn-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .center-management-responsive .md-card > div,
+    .center-management-responsive .md-card > a,
+    .center-management-responsive .ml-header > div,
+    .center-management-responsive .aig-header > * {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .center-management-responsive .ctr-card > div:first-child {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .center-management-responsive .ctr-card > div:first-child > *,
+    .center-management-responsive .ctr-card > div:first-child form {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .center-management-responsive .md-card > div:last-child {
+        width: 100%;
+        justify-content: space-between;
+        margin-top: 12px;
+    }
+
+    .center-management-responsive .ml-header,
+    .center-management-responsive .md-header {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .center-management-responsive .ml-header > *,
+    .center-management-responsive .md-header > * {
+        width: 100%;
+    }
+
+    .center-management-responsive .ctr-nav-btn,
+    .center-management-responsive .aig-btn,
+    .center-management-responsive .prd-btn {
+        max-width: 100%;
+        white-space: normal;
+    }
+}
+
+@media (max-width: 480px) {
+    .center-management-responsive .kh-header,
+    .center-management-responsive .kh-detail-header,
+    .center-management-responsive .ctr-header,
+    .center-management-responsive .qd-header,
+    .center-management-responsive .aig-header,
+    .center-management-responsive .prd-header,
+    .center-management-responsive .md-header {
+        border-radius: 12px;
+        padding: 16px;
+    }
+
+    .center-management-responsive .kh-form,
+    .center-management-responsive .kh-info-card,
+    .center-management-responsive .ctr-card,
+    .center-management-responsive .aig-card,
+    .center-management-responsive .md-card {
+        padding: 14px;
+    }
+
+    .center-management-responsive .kh-header h3,
+    .center-management-responsive .kh-detail-header h3,
+    .center-management-responsive .ctr-header h3,
+    .center-management-responsive .qd-header h3,
+    .center-management-responsive .aig-header h3,
+    .center-management-responsive .prd-header h3 {
+        font-size: 17px;
+    }
+
+    .center-management-responsive .udm-title {
+        font-size: 22px;
+    }
+
+    .center-management-responsive .udm-section,
+    .center-management-responsive .udm-section > div,
+    .center-management-responsive .udm-sidebar-info {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .center-management-responsive .md-card > div:last-child {
+        align-items: flex-start;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .center-management-responsive .aig-stats {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .center-management-responsive .aig-stat-box {
+        min-width: 0;
+    }
+
+    .center-management-responsive .udm-enroll-btn {
+        width: calc(100% - 32px);
+        margin-left: 16px;
+        margin-right: 16px;
+    }
+}
+
+.center-management-responsive img,
+.center-management-responsive iframe,
+.center-management-responsive video {
+    max-width: 100%;
+}
+
+.center-management-responsive .bg-header > div,
+.center-management-responsive .tl-header-layout,
+.center-management-responsive .qb-hero-inner,
+.center-management-responsive .faq-header > div,
+.center-management-responsive .sv-header,
+.center-management-responsive .sv-page-header,
+.center-management-responsive .ml-header {
+    min-width: 0;
+}
+
+.center-management-responsive .bg-title,
+.center-management-responsive .tl-title,
+.center-management-responsive .quiz-card-title,
+.center-management-responsive .faq-q > span:first-child,
+.center-management-responsive .sv-brand-title,
+.center-management-responsive .ml-card h3 {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.center-management-responsive .bg-filter input,
+.center-management-responsive .bg-filter select,
+.center-management-responsive .tl-filter input,
+.center-management-responsive .tl-filter select,
+.center-management-responsive .cat-control,
+.center-management-responsive .sv-form-control,
+.center-management-responsive .sv-input,
+.center-management-responsive .sv-textarea,
+.center-management-responsive .sv-select {
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.center-management-responsive .bg-preview-box,
+.center-management-responsive .tl-modal-content {
+    width: min(95vw, 1000px);
+    max-width: calc(100vw - 24px);
+}
+
+.center-management-responsive .bg-preview-body,
+.center-management-responsive .tl-modal-body {
+    min-width: 0;
+}
+
+.center-management-responsive .qb-table-wrap,
+.center-management-responsive .tl-table-wrap,
+.center-management-responsive .table-responsive,
+.center-management-responsive .prd-table-wrap {
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 1024px) {
+    .center-management-responsive .tl-header-layout {
+        grid-template-columns: minmax(0, 1fr) 280px;
+        gap: 18px;
+    }
+
+    .center-management-responsive .tl-top-tools {
+        grid-template-columns: 1fr;
+    }
+
+    .center-management-responsive .qb-filter-group-fields {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .center-management-responsive .quiz-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .center-management-responsive .bg-header > div,
+    .center-management-responsive .faq-header > div,
+    .center-management-responsive .qb-hero-inner,
+    .center-management-responsive .qb-hero-actions,
+    .center-management-responsive .sv-header,
+    .center-management-responsive .sv-page-header,
+    .center-management-responsive .ml-header {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .center-management-responsive .bg-header button,
+    .center-management-responsive .faq-header button,
+    .center-management-responsive .qb-hero-actions,
+    .center-management-responsive .sv-header a,
+    .center-management-responsive .sv-header button,
+    .center-management-responsive .sv-page-header a,
+    .center-management-responsive .sv-page-header button {
+        align-self: flex-start;
+    }
+
+    .center-management-responsive .qb-hero-actions {
+        width: 100%;
+    }
+
+    .center-management-responsive .qb-hero-actions .qb-btn {
+        width: 100%;
+    }
+
+    .center-management-responsive .bg-filter,
+    .center-management-responsive .tl-filter,
+    .center-management-responsive .tl-filter-side,
+    .center-management-responsive .bg-inline-buttons,
+    .center-management-responsive .tl-inline-buttons,
+    .center-management-responsive .qb-toolbar-footer,
+    .center-management-responsive .cat-toolbar-actions {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .center-management-responsive .bg-filter input,
+    .center-management-responsive .bg-filter select,
+    .center-management-responsive .bg-filter-status,
+    .center-management-responsive .tl-filter-main,
+    .center-management-responsive .tl-filter-side,
+    .center-management-responsive .qb-toolbar-search,
+    .center-management-responsive .qb-toolbar-actions-right,
+    .center-management-responsive .cat-toolbar-actions,
+    .center-management-responsive .bg-inline-buttons .btn,
+    .center-management-responsive .tl-inline-buttons .btn {
+        width: 100%;
+        max-width: none;
+        margin-left: 0;
+    }
+
+    .center-management-responsive .bg-filter-status,
+    .center-management-responsive .tl-filter-side,
+    .center-management-responsive .qb-toolbar-actions-right {
+        flex-wrap: wrap;
+    }
+
+    .center-management-responsive .bg-row,
+    .center-management-responsive .tl-row {
+        align-items: start;
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        gap: 10px;
+    }
+
+    .center-management-responsive .bg-info,
+    .center-management-responsive .tl-info {
+        min-width: 0;
+    }
+
+    .center-management-responsive .bg-usage,
+    .center-management-responsive .tl-stats {
+        display: none;
+    }
+
+    .center-management-responsive .bg-actions,
+    .center-management-responsive .tl-actions {
+        align-items: center;
+        border-top: 1px solid #f1f5f9;
+        grid-column: 1 / -1;
+        justify-content: flex-start;
+        padding-top: 8px;
+        width: 100%;
+        flex-wrap: nowrap;
+    }
+
+    .center-management-responsive .tl-header-layout {
+        display: block;
+    }
+
+    .center-management-responsive .tl-header-side,
+    .center-management-responsive .tl-header-actions {
+        margin-top: 16px;
+    }
+
+    .center-management-responsive .tl-header-actions {
+        justify-content: flex-start;
+    }
+
+    .center-management-responsive .tl-header-metrics,
+    .center-management-responsive .qb-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .center-management-responsive .qb-toolbar-body,
+    .center-management-responsive .qb-filter-group-fields,
+    .center-management-responsive .sv-row-2,
+    .center-management-responsive .sv-brand-row,
+    .center-management-responsive .quiz-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .center-management-responsive .qb-filter-group + .qb-filter-group {
+        border-left: 0;
+        border-top: 1px solid #f1f5f9;
+    }
+
+    .center-management-responsive .qb-table,
+    .center-management-responsive .tl-table,
+    .center-management-responsive .prd-table {
+        min-width: 720px;
+    }
+
+    .center-management-responsive .quiz-card-footer,
+    .center-management-responsive .quiz-card-actions,
+    .center-management-responsive .faq-q,
+    .center-management-responsive .faq-meta,
+    .center-management-responsive .gc-hero,
+    .center-management-responsive .gc-card > .row,
+    .center-management-responsive .qc-header {
+        flex-wrap: wrap;
+    }
+
+    .center-management-responsive .faq-q {
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .center-management-responsive .faq-q > div {
+        flex-shrink: 0;
+    }
+
+    .center-management-responsive .bt-filter-group-fields,
+    .center-management-responsive .bt-toolbar-actions-right {
+        grid-template-columns: 1fr;
+        width: 100%;
+    }
+
+    .center-management-responsive .bt-item-row,
+    .center-management-responsive .bt-file-row,
+    .center-management-responsive .sq-option-row,
+    .center-management-responsive .qp-match-row {
+        flex-wrap: wrap;
+    }
+
+    .center-management-responsive .bt-item-row textarea,
+    .center-management-responsive .bt-file-row input,
+    .center-management-responsive .sq-option-row input {
+        min-width: 0;
+        width: 100%;
+    }
+
+    .center-management-responsive .sv-wrapper,
+    .center-management-responsive .sv-card,
+    .center-management-responsive .gc-card,
+    .center-management-responsive .qc-card,
+    .center-management-responsive .prd-wrap {
+        max-width: 100%;
+    }
+
+    .center-management-responsive .selected-prog-card {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 10px;
+    }
+
+    .center-management-responsive .selected-prog-card > div,
+    .center-management-responsive .selected-prog-card input,
+    .center-management-responsive .selected-prog-card button {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .center-management-responsive .selected-prog-card button {
+        margin-top: 0 !important;
+        justify-self: start;
+    }
+
+    .center-management-responsive .tl-modal-content,
+    .center-management-responsive .bg-preview-box {
+        height: calc(100vh - 24px);
+        max-height: calc(100vh - 24px);
+    }
+
+    .center-management-responsive .tl-modal-header,
+    .center-management-responsive .bg-preview-header {
+        gap: 10px;
+        padding: 14px 16px;
+    }
+
+    .center-management-responsive .tl-modal-header h4,
+    .center-management-responsive .bg-preview-header h5 {
+        overflow-wrap: anywhere;
+    }
+}
+
+@media (max-width: 480px) {
+    .center-management-responsive .bg-header,
+    .center-management-responsive .faq-header,
+    .center-management-responsive .qb-hero,
+    .center-management-responsive .qd-header,
+    .center-management-responsive .tl-header,
+    .center-management-responsive .sv-header,
+    .center-management-responsive .sv-page-header {
+        border-radius: 12px;
+        padding: 16px;
+    }
+
+    .center-management-responsive .bg-header h3,
+    .center-management-responsive .faq-header h3,
+    .center-management-responsive .qb-hero h3,
+    .center-management-responsive .qd-header h3 {
+        font-size: 17px;
+    }
+
+    .center-management-responsive .bg-tabs,
+    .center-management-responsive .tl-tabs {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .center-management-responsive .bg-tab,
+    .center-management-responsive .tl-tab {
+        min-width: 0;
+        overflow: hidden;
+        text-align: center;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .center-management-responsive .bg-thumb {
+        width: 56px;
+        height: 42px;
+    }
+
+    .center-management-responsive .tl-thumb {
+        width: 52px;
+        height: 52px;
+    }
+
+    .center-management-responsive .bg-title,
+    .center-management-responsive .tl-title,
+    .center-management-responsive .quiz-card-title {
+        font-size: 13px;
+    }
+
+    .center-management-responsive .qb-stats,
+    .center-management-responsive .tl-header-metrics {
+        grid-template-columns: 1fr;
+    }
+
+    .center-management-responsive .qb-toolbar-header,
+    .center-management-responsive .qb-toolbar-footer,
+    .center-management-responsive .qb-filter-group,
+    .center-management-responsive .tl-tool-card,
+    .center-management-responsive .tl-inline-form-body {
+        padding-left: 14px;
+        padding-right: 14px;
+    }
+
+    .center-management-responsive .faq-q,
+    .center-management-responsive .faq-a.show {
+        padding-left: 14px;
+        padding-right: 14px;
+    }
+
+    .center-management-responsive .sq-header {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .center-management-responsive .sq-title-input {
+        min-width: 0;
+    }
+
+    .center-management-responsive .sq-type-select {
+        flex: 1 1 100%;
+        min-width: 0;
+        width: 100%;
+    }
+
+    .center-management-responsive .sv-brand-meta,
+    .center-management-responsive .sv-brand-title p {
+        display: none;
+    }
+
+    .center-management-responsive .sv-card,
+    .center-management-responsive .gc-card,
+    .center-management-responsive .qc-card,
+    .center-management-responsive .ml-card {
+        padding: 14px;
+    }
+
+    .center-management-responsive .quiz-card-top {
+        padding: 16px;
+    }
+
+    .center-management-responsive .quiz-card-footer {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .center-management-responsive .quiz-card-actions,
+    .center-management-responsive .ml-header a,
+    .center-management-responsive .prd-btn {
+        width: 100%;
+    }
+
+    .center-management-responsive .quiz-card-actions a,
+    .center-management-responsive .quiz-card-actions button,
+    .center-management-responsive .ml-header a {
+        flex: 1;
+    }
+
+    .center-management-responsive .tl-modal-content,
+    .center-management-responsive .bg-preview-box {
+        max-width: calc(100vw - 12px);
+    }
+}
+
+.vl-modal-overlay, .al-modal-overlay, .sl-modal-overlay, .xl-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(15, 23, 42, 0.6);
+    backdrop-filter: blur(4px);
+    z-index: 99999;
+}
+
+@media (max-width: 640px) {
+    .vl-picker-grid,
+    .al-picker-grid,
+    .sl-picker-grid,
+    .xl-picker-grid {
+        grid-template-columns: 1fr !important;
+        gap: 12px !important;
+    }
+
+    .vl-pick-card,
+    .al-pick-card,
+    .sl-pick-card,
+    .xl-pick-card {
+        padding: 16px 14px !important;
+    }
+}

@@ -1,0 +1,78 @@
+.session-evaluation-teacher {
+    --teacher-primary: var(--primary-color);
+    font-family: Inter, system-ui, -apple-system, sans-serif;
+}
+
+.session-evaluation-teacher .session-evaluation-guide {
+    color: #065f46;
+    background: #f0fdf4;
+    border-color: #bbf7d0;
+}
+
+.session-evaluation-teacher .session-evaluation-guide summary,
+.session-evaluation-teacher .session-evaluation-lessons__header i,
+.session-evaluation-teacher .student-lesson-availability > summary span,
+.session-evaluation-teacher .session-evaluation-card summary {
+    color: var(--teacher-primary);
+}
+
+.session-evaluation-teacher .student-lesson-date,
+.session-evaluation-teacher .session-evaluation-card .student-lesson-action {
+    color: var(--teacher-primary);
+    background: #ecfdf5;
+    border-color: #a7f3d0;
+}
+
+.session-evaluation-teacher .student-lesson-action:hover,
+.session-evaluation-teacher .student-lesson-action:focus-visible {
+    background: #d1fae5;
+}
+
+.session-evaluation-teacher .session-evaluation-button {
+    background: var(--teacher-primary);
+}
+
+.session-evaluation-teacher .session-evaluation-button:hover,
+.session-evaluation-teacher .session-evaluation-button:focus-visible {
+    background: var(--primary-dark);
+}
+
+#teacher-session-evaluation-results[aria-busy="true"] {
+    opacity: .6;
+    pointer-events: none;
+}
+
+#teacher-session-evaluation-filter .center-filter-field {
+    display: block !important;
+    position: relative;
+}
+
+#teacher-session-evaluation-filter.has-date-range-error {
+    margin-bottom: 20px !important;
+}
+
+.session-evaluation-teacher .center-form-date-visible[aria-invalid="true"] {
+    border-color: #ef4444 !important;
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, .1);
+}
+
+@media (min-width: 768px) {
+    #teacher-session-evaluation-filter.has-date-range-error .center-filter-content {
+        padding-bottom: 36px !important;
+    }
+}
+
+@media (max-width: 700px) {
+    .session-evaluation-teacher .center-pagination-arrow,
+    .session-evaluation-teacher .center-pagination-num {
+        width: 28px !important;
+        min-width: 28px !important;
+        height: 28px !important;
+        padding: 0 !important;
+        flex-basis: 28px !important;
+    }
+
+    .session-evaluation-teacher .center-pagination-num-edge {
+        min-width: 28px !important;
+    }
+}

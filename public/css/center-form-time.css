@@ -1,0 +1,76 @@
+.center-form-time {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    height: 42px;
+    box-sizing: border-box;
+}
+
+.center-form-time input {
+    display: block;
+    width: 100%;
+    height: 42px;
+    padding: 0 34px 0 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    background: #fff;
+    color: #334155;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 42px;
+    outline: none;
+    box-shadow: none;
+    box-sizing: border-box;
+    cursor: pointer;
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.center-form-time input:hover { border-color: #94a3b8; }
+.center-form-time input:focus { border-color: #94a3b8; box-shadow: 0 0 0 3px rgba(148, 163, 184, .15); }
+.center-form-time input:disabled { background: #f8fafc; color: #94a3b8; cursor: not-allowed; }
+
+.center-form-time > button {
+    position: absolute;
+    top: 0;
+    right: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 42px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #64748b;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.center-form-time > button:hover { color: #475569; }
+.center-form-time > button:focus-visible { outline: 2px solid #94a3b8; outline-offset: -5px; border-radius: 8px; }
+.center-form-time > button:disabled { color: #94a3b8; cursor: not-allowed; }
+
+.center-form-time-picker {
+    position: fixed;
+    z-index: 999999;
+    width: 252px;
+    padding: 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    background: #fff;
+    color: #334155;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, .12);
+    font: inherit;
+    font-size: 13px;
+    box-sizing: border-box;
+}
+
+.center-form-time-picker__title { text-align: center; padding: 2px 0 12px; border-bottom: 1px solid #f1f5f9; font-weight: 700; }
+.center-form-time-picker__columns { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding-top: 10px; }
+.center-form-time-picker__column-title { text-align: center; margin-bottom: 8px; color: #64748b; font-size: 11px; font-weight: 700; text-transform: uppercase; }
+.center-form-time-picker__options { height: 208px; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; -ms-overflow-style: none; }
+.center-form-time-picker__options::-webkit-scrollbar { display: none; width: 0; height: 0; }
+.center-form-time-picker__option { display: block; width: 100%; height: 34px; border: 0; border-radius: 8px; background: transparent; color: #334155; font: inherit; font-weight: 600; cursor: pointer; }
+.center-form-time-picker__option:hover, .center-form-time-picker__option:focus-visible { background: #f1f5f9; outline: 0; }
+.center-form-time-picker__option.is-selected, .center-form-time-picker__option.is-selected:hover { background: var(--primary-color, #1E3A8A); color: #fff; }

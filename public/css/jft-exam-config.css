@@ -1,0 +1,20 @@
+.jft-question-points{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-height:280px;overflow:auto;padding:2px}
+.jft-question-points>.qb-field{margin-bottom:0}
+.jft-points-hint{font-size:12px;color:#64748b;line-height:1.5;margin-top:6px}
+@media(max-width:768px){.jft-question-points{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.jft-question-points{grid-template-columns:minmax(0,1fr)}}
+.jft-prompt-translations{margin-top:12px;padding:12px;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc}
+.jft-prompt-translations textarea{min-height:110px;width:100%}
+.jft-prompt-translations label{font-size:12px;font-weight:600}
+.jft-prompt-language {font-size:11px;padding:5px 9px;border-radius:999px;background:#eff6ff;color:#1d4ed8;font-weight:700}
+.jft-validation-content{min-width:0;flex:1;overflow-wrap:anywhere;font-size:13px;line-height:1.6}
+.jft-validation-group+.jft-validation-group{margin-top:12px;padding-top:12px;border-top:1px solid #fecaca}
+.jft-validation-details{margin-top:6px}
+.jft-validation-details summary{cursor:pointer;font-weight:600}
+.jft-validation-details summary:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.jft-validation-questions{max-height:180px;overflow-y:auto;margin:8px 0 0;padding-left:22px}
+.jft-validation-questions a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+#jftTimingField[hidden], #jftSharedDurationContainer[hidden], #defaultDurationContainer[hidden], .qb-field[hidden] {display:none!important}
+.qb-row-3.jft-timing-options {grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:1100px){.qb-row-3.jft-timing-options{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.qb-row-3.jft-timing-options{grid-template-columns:minmax(0,1fr)}}

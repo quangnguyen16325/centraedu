@@ -1,0 +1,42 @@
+deptrac:
+  paths:
+    - ../app
+
+  layers:
+    - name: Controller
+      collectors:
+        - type: classNameRegex
+          value: '#^App\\(Http\\Controllers|Controller)\\(?!Handler\\).*#'
+    - name: Handler
+      collectors:
+        - type: classNameRegex
+          value: '#^App\\(Http\\Handlers|Handler|Controller\\Handler)\\.*#'
+    - name: Service
+      collectors:
+        - type: classNameRegex
+          value: '#^App\\Services?\\.*#'
+    - name: Repository
+      collectors:
+        - type: classNameRegex
+          value: '#^App\\Repository\\.*#'
+    - name: DTO
+      collectors:
+        - type: classNameRegex
+          value: '#^App\\DTO\\.*#'
+
+  ruleset:
+    Controller:
+      - Handler
+      - DTO
+    Handler:
+      - Service
+      - Repository
+      - DTO
+    Service:
+      - Service
+      - Repository
+      - DTO
+    Repository:
+      - Repository
+      - DTO
+    DTO: ~

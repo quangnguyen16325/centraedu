@@ -1,0 +1,113 @@
+# PHP Upload Limits (for classroom recording)
+<IfModule mod_php7.c>
+    php_value upload_max_filesize 500M
+    php_value post_max_size 512M
+    php_value max_file_uploads 40
+    php_value max_execution_time 300
+    php_value max_input_time 300
+    php_value memory_limit 512M
+</IfModule>
+<IfModule mod_php.c>
+    php_value upload_max_filesize 500M
+    php_value post_max_size 512M
+    php_value max_file_uploads 40
+    php_value max_execution_time 300
+    php_value max_input_time 300
+    php_value memory_limit 512M
+</IfModule>
+
+<IfModule mod_deflate.c>
+    <IfModule mod_filter.c>
+        AddOutputFilterByType DEFLATE application/json application/javascript application/rss+xml application/xml application/xhtml+xml font/opentype font/otf font/ttf image/svg+xml image/x-icon text/css text/html text/javascript text/plain
+    </IfModule>
+    <IfModule !mod_filter.c>
+        <FilesMatch "\.(html?|php|css|js|json|xml|svg|txt|ttf|otf|eot)$">
+            SetOutputFilter DEFLATE
+        </FilesMatch>
+    </IfModule>
+</IfModule>
+
+<IfModule mod_headers.c>
+    # Security headers (active immediately via mod_headers)
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always unset X-Powered-By
+    Header unset X-Powered-By
+</IfModule>
+
+# Browser & Cloudflare Edge caching for static assets (30 days)
+<FilesMatch "\.(css|js|png|jpe?g|webp|gif|svg|ico|woff2?|ttf|otf|eot)$">
+    <IfModule mod_headers.c>
+        Header set Cache-Control "public, max-age=2592000, stale-while-revalidate=86400"
+    </IfModule>
+</FilesMatch>
+
+<FilesMatch "\.(ttf|otf|eot|woff|woff2)$">
+    <IfModule mod_headers.c>
+        Header set Access-Control-Allow-Origin "*"
+    </IfModule>
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+    <IfModule mod_negotiation.c>
+        Options -MultiViews
+    </IfModule>
+
+    RewriteEngine On
+    #RewriteCond %{HTTPS} !on
+    #RewriteRule ^.*$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+    # Block access to .git and hidden files/directories (except .well-known for SSL)
+    RewriteRule (^|/)\.(?!well-known/) - [F,L]
+
+    # Block direct access to internal Laravel storage (logs, framework, app, fonts) while keeping /storage/* -> public/storage/*
+    RewriteRule ^storage/(logs|framework|app|fonts|debugbar)(/.*)?$ - [F,L]
+
+    # Block direct web access to internal JSON cache directories under storage/
+    RewriteRule ^(public/)?storage/(config|diem|giogiang|hocphi|home|khoiluong)(/.*)?$ - [F,L,NC]
+
+    # Never allow PHP/script execution under storage/ or public/storage/
+    RewriteRule ^(public/)?storage/.*\.(php[0-9]?|phtml|phar|pht|phps|cgi|pl|py|sh)$ - [F,L,NC]
+
+    # Block direct access/execution of real files/dirs inside internal app, vendor, and google folders
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^(app|bootstrap|config|database|google|resources|routes|tests|vendor|node_modules)(/.*)?$ - [F,L]
+
+    # Redirect Trailing Slashes If Not A Folder...
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^(.*)/$ /$1 [L,R=301]
+
+    # Rewrite static assets to public folder
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteRule ^(css|js|images|audio|storage|build)/(.*)$ public/$1/$2 [L]
+
+    # Handle Front Controller...
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^ index.php [L]
+
+    # Handle Authorization Header
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+</IfModule>
+
+# Disable index view
+Options -Indexes
+
+# Block access to git folder completely
+RedirectMatch 404 /\.git
+
+# Block sensitive files, source maps, design sources, and root diagnostic/debug scripts
+<FilesMatch "(^\.|\.env|\.git|\.yml$|\.yaml$|\.lock$|\.log$|\.sql$|\.bak$|\.map$|\.psd$|composer\.(json|lock)|composer-setup\.php|package(-lock)?\.json|phpunit\.xml|^artisan$|^phpstan_.*\.txt$|^(cat_diag|cat_roles|getNhapdiem|tengv_history|out)\.txt$|^tmp_.*\.html$|^find_compact_errors\.php$|_original\.php$)">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>

@@ -1,0 +1,25 @@
+parameters:
+	level: 4 # from 0 to 7
+	paths:
+	    - %currentWorkingDirectory%/src
+	ignoreErrors:
+	    -
+	        message: '#Property (.*)::([^\s]+) is never written, only read.#'
+	        paths:
+	            - ../src/Entity/*
+	            - ../src/ArchiveEntity/*
+	    -
+	        message: '#Property [a-zA-Z0-9\\_]+::\$id is unused.#'
+	        path: ../src/KannelEntity/*
+	    -
+	        identifier: return.unusedType
+	symfony:
+	    containerXmlPath: ../var/cache/dev/App_KernelDevDebugContainer.xml
+	    consoleApplicationLoader: ../bin/phpstan/console-loader.php
+	doctrine:
+		objectManagerLoader: ../bin/phpstan/doctrine-orm-bootstrap.php
+	inferPrivatePropertyTypeFromConstructor: true
+	excludePaths:
+	    - ../src/DataFixtures/*
+	    - ../src/Migrations/*
+	treatPhpDocTypesAsCertain: false

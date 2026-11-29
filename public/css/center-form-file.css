@@ -1,0 +1,101 @@
+.center-form-file {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+    flex-wrap: nowrap;
+    overflow: hidden;
+}
+
+@media (max-width: 768px) {
+    .center-form-file {
+        gap: 8px;
+    }
+
+    .center-form-file__btn {
+        flex-shrink: 0;
+    }
+
+    .center-form-file__name {
+        flex: 1;
+        min-width: 0;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+}
+
+.center-form-file__input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+    opacity: 0;
+}
+
+.center-form-file__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 999px;
+    background: #1E3A8A;
+    color: #fff !important;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.2;
+    white-space: nowrap;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color .15s ease;
+}
+
+.center-form-file__btn:hover,
+.center-form-file__btn:focus,
+.center-form-file__btn:active {
+    background: #172554;
+    color: #fff !important;
+    text-decoration: none;
+}
+
+.center-form-file__name {
+    font-size: 13px;
+    color: #475569;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    min-width: 0;
+}
+
+.center-form-file__name.is-filled {
+    color: #334155;
+    font-weight: 600;
+}
+
+.center-form-file[data-drop-enabled="true"] {
+    min-height: 64px;
+    padding: 10px 12px;
+    border: 1px dashed #94a3b8;
+    border-radius: 12px;
+    background: #f8fafc;
+    cursor: pointer;
+    transition: border-color .15s ease, background-color .15s ease;
+}
+
+.center-form-file[data-drop-enabled="true"]:hover,
+.center-form-file[data-drop-enabled="true"]:focus-visible,
+.center-form-file[data-drop-enabled="true"].is-dragover {
+    border-color: var(--primary-color, #1E3A8A);
+    background: rgba(var(--primary-rgb, 30, 58, 138), .06);
+    outline: none;
+}

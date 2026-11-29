@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+        <!-- Meta, title, CSS, favicons, etc. -->
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <style>
+            .title{
+                font-size: 20px;
+                padding-top:50px;
+            }
+            table {
+                border-collapse: collapse;
+            }
+            #table3 td{
+              font-size: 14px;
+            }
+
+             #table2 th, td{
+              font-size: 16px;
+            }
+
+            #table1 td {
+                
+                font-size: 12.5px;
+                border: 1px solid black;
+            }
+
+            #table1 th{
+                
+                font-size: 10px;
+                border: 1px solid black;
+            }
+
+            #table1 td.name{
+              border-left-style: none;
+            }
+
+            #table4{
+              margin-top:40px;
+            }
+            #table4 th, td{           
+                font-size: 13px;               
+            }
+            .indanhsach{
+                page-break-after:always;
+            }
+        </style>
+
+    </head>
+<body>
+
+ <table style="font-size: 12px; margin-bottom:5px; padding:0px; line-height: 1.2;" width="100%">
+            <tr>
+                <td align="center" width="50%">
+                    ĐẠI HỌC ĐÀ NẴNG <br>
+                    <b>TRƯỜNG ĐẠI HỌC CÔNG NGHỆ THÔNG TIN</b> <br>
+                    <b>VÀ TR<span style='border-bottom: 1px solid #000; '>UYỀN THÔNG VIỆT</span> - HÀN</b>
+                </td>
+                <td align="center" width="60%" style="vertical-align: top;">
+                    <b>CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</b><br>
+                    <b style='border-bottom: 1px solid #000; '>Độc lập - Tự do - Hạnh phúc</b>
+                </td>
+                
+            </tr>
+            
+        </table>
+		
+	  <table width="100%"  id="table3" id="section-to-print">
+       
+        
+     
+        <tr>
+            <td align="center" colspan="2" height="100"><span class="title"><b>DANH SÁCH SINH VIÊN DỰ THI KẾT THÚC HỌC PHẦN</b></span></td>
+        </tr>
+
+    </table>
+	<?php 
+	if (count($dssinhvien) == 0) return;
+	$svid = $dssinhvien[0]->sv_lophocphan_id;
+
+	$chitiet = DB::select("SELECT c.* FROM table_doan_hoidong AS a, table_doan_dot AS b, table_hocphan AS c  WHERE  a.dot_id = b.id AND c.id = b.id_hocphan AND a.id = ? ", [$id]);
+	
+		 
+		 foreach($danhsachchitiet as $s){
+		?>
+             
+			
+				
+    <table width="100%" id="table2">
+        <tr>
+          <td width="50%">
+         <b>  Học kỳ {!! $nhHienhanh["hocky"] !!} Năm học {!! $nhHienhanh["nambatdau"] !!}-{!! $nhHienhanh["namketthuc"] !!}</b>
+          </td>
+          <td>Ngày thi: <?php echo date_format(new DateTime($s->ngaybatdau), "d/m/Y");?></b></td>
+        </tr>
+        <tr>
+          <td>
+            Tên lớp học phần: <b><?php echo $chitiet[0]->tenhocphan;?> - <?php echo $s->ten;?></b>
+          </td>
+           
+          <td width="50%">Giờ thi: <?php echo $s->giovaosang;?>    		&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Phòng thi: <?php echo $s->tenphong;?>   </td>
+        </tr>
+           <tr>
+          <td>
+            Số tín chỉ: <?php echo $chitiet[0]->soTC;?>
+          </td>
+           
+          <td>Hội đồng: <?php echo $s->tenthanhvien1;?> - <?php echo $s->tenthanhvien2;?></td>
+        </tr>
+        
+    </table>
+      
+	  
+				
+            <?php
+
+			}
+			?>
+	  <table border="1" id="table1">
+          <thead>
+				<tr>
+				  <th rowspan="3" width="5%">STT</th>
+				  <th colspan="5" width="60%">THÔNG TIN SINH VIÊN</th>
+				  <th rowspan="2" width="20%">CHỮ KÝ SINH VIÊN DỰ THI</th>
+				  <th rowspan="2" width="25%">GHI CHÚ</th>
+				</tr>
+				<tr>
+				  <th rowspan="2" width="10%">SỐ THẺ</th>
+				  <th rowspan="2" colspan="2">HỌ VÀ TÊN</th>
+				  <th rowspan="2" width="15%">NGÀY SINH</th>
+				  <th rowspan="2" width="10%">LỚP SH</th>
+				  
+				  
+				  
+				</tr>
+				
+			  </thead>
+
+		   <?php $stt=1;  ?>
+           
+          <tbody class="lophocphan">
+		  <?php 
+		  $dssinhvien_new = array();
+		 foreach($dssinhvien as $item){
+			 
+			 if ($item->nhom != ""){
+				$nhom = DB::select("SELECT a.tendetai, a.dinhhuong,a.ketquadukien, a.filedecuong, a.xacnhandecuong, a.filebaocao, a.chophepbaove FROM table_doan AS a, table_doan AS b where a.doan_chitiet_id = b.nhom AND b.doan_chitiet_id = ?", [$item->doan_chitiet_id]);
+				if (count($nhom) > 0) {
+					$item->tendetai = $nhom[0]->tendetai."_";
+					$item->dinhhuong = $nhom[0]->dinhhuong;
+					$item->ketquadukien = $nhom[0]->ketquadukien;
+					$item->filedecuong = $nhom[0]->filedecuong;
+					$item->xacnhandecuong = $nhom[0]->xacnhandecuong;
+					$item->filebaocao = $nhom[0]->filebaocao;
+					$item->chophepbaove = $nhom[0]->chophepbaove;
+				}				
+			}
+			$new = $item;
+			
+			$dssinhvien_new[] = $new;
+			
+		 }
+		 
+		 
+		function cmp($a, $b)
+		{
+			return strcmp($a->tendetai, $b->tendetai);
+		}
+		usort($dssinhvien_new, "cmp");
+		 
+		foreach($dssinhvien_new as $item){
+			if ($item->chophepbaove == "0") continue; 
+			?>
+		  <tr class="content">
+            <td align="center">{!! $stt++ !!}</td>
+            <td>{!! strtoupper($item->masv) !!}</td>
+            <td>{!! $item->hodem !!}</td>
+            <td class="name" >{!! $item->ten !!}</td>
+            <td align="center">{!! date('d/m/Y', strtotime($item->ngaysinh)) !!}</td>
+            <td align="center">{!! $item->tenlop !!}</td>
+            
+            <td></td>
+            <td><?php
+			//if ($item->filebaocao == "") echo "Chưa nộp báo cáo";
+			?></td>
+          </tr>
+		 <?php } ?>
+         
+			
+          </tbody>
+        </table>
+		
+	  
+	  <span id="section-to-print">* <i>Số lượng sinh viên dự thi: .....</i></span>
+    <table width="100%" id="table4">
+      <tr>
+        <th align="center">CÁN BỘ CHẤM THI 1</th>
+        <th align="center">CÁN BỘ CHẤM THI 2</th>
+      </tr>
+      <tr>
+        <td align="center"><br/><br/><br/><br/><br/><br/><br/><b><?php echo $s->tenthanhvien1;?></b></td>
+        <td align="center"><br/><br/><br/><br/><br/><br/><br/><b><?php echo $s->tenthanhvien2;?></b></td>
+      </tr>
+    </table>
+	
+  </div>

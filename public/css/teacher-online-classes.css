@@ -1,0 +1,584 @@
+/* Teacher Online Classes Styles - Matching teacher-classes.css design */
+
+/* 1. Tabs: Natural width on desktop; 50/50 1 row on mobile */
+.teacher-view-tabs {
+    display: flex !important;
+    width: 100% !important;
+    gap: 10px !important;
+    margin-bottom: 18px !important;
+    border-bottom: 1px solid #e2e8f0 !important;
+    padding-bottom: 12px !important;
+    box-sizing: border-box !important;
+}
+
+.teacher-view-tab {
+    flex: 0 0 auto !important;
+    width: auto !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    gap: 8px !important;
+    padding: 8px 16px !important;
+    border-radius: 8px !important;
+    background: #f8fafc;
+    color: #475569;
+    font-weight: 600;
+    font-size: 13.5px !important;
+    text-decoration: none;
+    border: 1px solid #cbd5e1;
+    transition: all .15s ease;
+    white-space: nowrap !important;
+    box-sizing: border-box !important;
+}
+
+.teacher-view-tab:hover {
+    background: #f1f5f9;
+    color: #0f172a;
+    text-decoration: none;
+}
+
+.teacher-view-tab.active {
+    background: var(--primary-color, #0D1B3D) !important;
+    color: #fff !important;
+    border-color: var(--primary-color, #0D1B3D) !important;
+    box-shadow: 0 1px 3px rgba(13, 27, 61, .2) !important;
+}
+
+/* 2. Filter Bar Sizing & Quick Shortcuts */
+.teacher-online-date-shortcuts {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+}
+
+.teacher-online-shortcuts-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: #475569;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.teacher-online-shortcuts-label i {
+    color: #f59e0b;
+}
+
+.teacher-online-shortcuts-pills {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.teacher-online-shortcut-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 16px;
+    border-radius: 20px;
+    background: #ffffff;
+    color: #475569;
+    border: 1px solid #cbd5e1;
+    font-size: 12.5px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all .15s ease;
+    cursor: pointer;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.teacher-online-shortcut-btn:hover {
+    background: #f8fafc;
+    color: #0f172a;
+    border-color: #94a3b8;
+    text-decoration: none;
+}
+
+.teacher-online-shortcut-btn.active {
+    background: var(--primary-color, #0D1B3D) !important;
+    color: #ffffff !important;
+    border-color: var(--primary-color, #0D1B3D) !important;
+    box-shadow: 0 2px 6px rgba(13, 27, 61, 0.25) !important;
+}
+
+.teacher-online-shortcut-btn.active i {
+    color: #60a5fa;
+}
+
+.teacher-classes-page #teacher-online-classes-filter .center-filter-search-box {
+    flex: 1 1 200px !important;
+    min-width: 160px !important;
+    max-width: 250px !important;
+}
+
+.teacher-classes-page #teacher-online-classes-filter .center-filter-fields > .teacher-online-filter-student,
+.teacher-classes-page #teacher-online-classes-filter .teacher-online-filter-student,
+.teacher-online-filter-student {
+    flex: 1.5 1 290px !important;
+    min-width: 230px !important;
+    max-width: 380px !important;
+}
+
+.teacher-classes-page #teacher-online-classes-filter .center-filter-fields > .teacher-online-filter-date,
+.teacher-classes-page #teacher-online-classes-filter .teacher-online-filter-date,
+.teacher-online-filter-date {
+    flex: 0 1 170px !important;
+    min-width: 150px !important;
+    max-width: 190px !important;
+}
+
+.teacher-classes-page #teacher-online-classes-filter .center-filter-fields > .teacher-online-filter-status,
+.teacher-classes-page #teacher-online-classes-filter .teacher-online-filter-status,
+.teacher-online-filter-status {
+    flex: 1.1 1 200px !important;
+    min-width: 190px !important;
+    max-width: 230px !important;
+}
+
+.teacher-classes-page #teacher-online-classes-filter .teacher-online-filter-status .center-form-select,
+.teacher-online-filter-status .center-form-select {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 100% !important;
+    flex: 1 1 100% !important;
+}
+
+.teacher-classes-page #teacher-online-classes-filter .teacher-online-filter-status .center-form-select__button,
+.teacher-online-filter-status .center-form-select__button {
+    width: 100% !important;
+    min-width: 100% !important;
+}
+
+/* 3. Card Container Overflow for Dropdowns */
+.teacher-class-row {
+    overflow: visible !important;
+    position: relative;
+}
+
+.teacher-class-row:focus-within,
+.teacher-class-row:has(.center-ss.is-open) {
+    z-index: 40;
+}
+
+.teacher-class-row__heading-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+/* 4. Single-Col Metadata (Fix overlapping & awkward wrapping) */
+.teacher-class-row__metadata--single-col {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 9px !important;
+    min-width: 0 !important;
+}
+
+.teacher-class-row__metadata--single-col .teacher-class-row__meta-item {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: baseline !important;
+    gap: 4px 8px !important;
+    font-size: 13px !important;
+    color: #334155 !important;
+    line-height: 1.5 !important;
+    min-width: 0 !important;
+}
+
+.teacher-class-row__metadata--single-col .teacher-class-row__meta-item i {
+    width: 14px !important;
+    flex: 0 0 14px !important;
+    color: var(--secondary-color, #64748b) !important;
+    text-align: center !important;
+    align-self: center !important;
+}
+
+.teacher-class-row__metadata--single-col .teacher-class-row__meta-item strong {
+    color: #0f172a !important;
+    font-weight: 700 !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+}
+
+/* Override aggressive span flex rule from teacher-classes.css for inline text flow */
+.teacher-class-row__metadata--single-col span {
+    display: inline !important;
+    min-width: 0 !important;
+    word-break: break-word !important;
+    line-height: 1.5 !important;
+}
+
+.teacher-class-row__metadata--single-col .teacher-class-row__time-val {
+    display: inline !important;
+}
+
+.teacher-class-row__metadata--single-col .teacher-class-row__range-text {
+    display: inline !important;
+    color: #64748b !important;
+    margin-left: 4px !important;
+}
+
+/* Student Hover & Toggle Note */
+.teacher-class-row__students-line {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+    width: 100%;
+}
+
+.teacher-class-row__metadata--single-col .teacher-class-row__students-hover-toggle {
+    display: inline-flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 6px !important;
+    cursor: pointer !important;
+    border-radius: 4px;
+    padding: 1px 4px;
+    margin: -1px -4px;
+    transition: background .15s;
+    vertical-align: baseline !important;
+}
+
+.teacher-class-row__metadata--single-col .teacher-class-row__students-hover-toggle:hover {
+    background: #e0f2fe;
+}
+
+.teacher-class-row__metadata--single-col .student-summary-text {
+    display: inline !important;
+}
+
+.student-hover-note {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--primary-color, #0f766e);
+    background: rgba(var(--primary-rgb, 15, 118, 110), .08);
+    padding: 2px 7px;
+    border-radius: 4px;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 3px !important;
+    transition: all .15s;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+}
+
+.teacher-class-row__students-hover-toggle:hover .student-hover-note {
+    background: var(--primary-color, #0f766e);
+    color: #fff;
+}
+
+.teacher-class-row__student-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 6px;
+    padding: 8px 12px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 12px;
+}
+
+.teacher-class-row__student-list[hidden] {
+    display: none !important;
+}
+
+/* Row Status Badges */
+.teacher-class-row__status--badge-live {
+    background: #dcfce7 !important;
+    color: #166534 !important;
+}
+
+.teacher-class-row__status--badge-pending {
+    background: #fef3c7 !important;
+    color: #92400e !important;
+}
+
+.teacher-class-row__status--badge-ended {
+    background: #f1f5f9 !important;
+    color: #64748b !important;
+}
+
+.teacher-class-row__status--badge-cancelled {
+    background: #fee2e2 !important;
+    color: #991b1b !important;
+}
+
+.teacher-class-row__badge-today {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 4px !important;
+    padding: 3px 8px !important;
+    border-radius: 9999px !important;
+    background: #ecfdf5 !important;
+    color: #047857 !important;
+    border: 1px solid #a7f3d0 !important;
+    font-size: 11.5px !important;
+    font-weight: 700 !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+}
+
+.teacher-class-row__join--upcoming {
+    border-color: #cbd5e1 !important;
+    background: #f8fafc !important;
+    color: #475569 !important;
+    cursor: pointer !important;
+}
+
+.teacher-class-row__join--upcoming:hover {
+    border-color: #94a3b8 !important;
+    background: #f1f5f9 !important;
+    color: #0f172a !important;
+}
+
+.teacher-class-row__join--ended {
+    border-color: #e2e8f0 !important;
+    background: #f1f5f9 !important;
+    color: #94a3b8 !important;
+    cursor: not-allowed !important;
+    opacity: 0.8 !important;
+}
+
+/* 5. Row Footer Layout: Material Select & 50/50 Action Buttons */
+.teacher-class-row__footer {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+    padding: 10px 16px !important;
+    border-top: 1px solid #f1f5f9 !important;
+    background: var(--bg, #f8fafc) !important;
+    flex-wrap: wrap !important;
+}
+
+.teacher-class-row__material-select-wrap {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    flex: 0 1 auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+}
+
+.teacher-class-row__material-select-wrap label {
+    margin: 0 !important;
+    font-size: 12.5px !important;
+    font-weight: 700 !important;
+    color: #475569 !important;
+    white-space: nowrap !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 5px !important;
+    flex-shrink: 0 !important;
+}
+
+.teacher-class-row__material-select-wrap .center-ss {
+    flex: 0 1 230px !important;
+    width: 230px !important;
+    min-width: 170px !important;
+    max-width: 240px !important;
+}
+
+.teacher-class-row__material-select-wrap .center-ss__button {
+    height: 38px;
+    border-radius: 8px !important;
+    font-size: 12.5px;
+    padding: 0 12px;
+}
+
+.teacher-class-row__material-select-wrap .center-ss__menu {
+    border-radius: 10px;
+    max-height: 240px;
+}
+
+.online-save-feedback {
+    font-size: 11.5px !important;
+    font-weight: 700 !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+}
+
+.online-save-feedback:empty {
+    display: none !important;
+}
+
+/* 6. 50/50 Footer Action Buttons */
+.teacher-class-row__footer-actions {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    width: 280px !important;
+    flex: 0 0 280px !important;
+    margin-left: auto;
+}
+
+.teacher-class-row__footer-actions .teacher-class-row__join-form,
+.teacher-class-row__footer-actions form {
+    margin: 0 !important;
+    flex: 1 1 50% !important;
+    width: 50% !important;
+    display: flex !important;
+}
+
+.teacher-class-row__footer-actions .teacher-class-row__join {
+    width: 100% !important;
+    flex: 1 1 100% !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+    box-sizing: border-box !important;
+}
+
+.teacher-class-row__footer-actions .teacher-class-row__attendance {
+    flex: 1 1 50% !important;
+    width: 50% !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+    box-sizing: border-box !important;
+}
+
+/* Platform Info in Upcoming Column */
+.teacher-online-platform-info {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 4px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 11.5px;
+    font-weight: 700;
+    width: fit-content;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, .05);
+}
+
+.teacher-online-platform-info i {
+    font-size: 12px;
+}
+
+/* 7. Tablet and Mobile Responsiveness */
+@media (max-width: 991.98px) {
+    .teacher-class-row__content {
+        grid-template-columns: 1fr !important;
+        gap: 12px !important;
+    }
+}
+
+@media (max-width: 767.98px) {
+    /* Tabs Mobile: Full-width 2 tabs on 1 row */
+    .teacher-view-tabs {
+        display: flex !important;
+        width: 100% !important;
+        gap: 8px !important;
+    }
+
+    .teacher-view-tab {
+        flex: 1 1 50% !important;
+        width: 50% !important;
+        padding: 9px 8px !important;
+        font-size: clamp(12px, 2.8vw, 13.5px) !important;
+        justify-content: center !important;
+        text-align: center !important;
+    }
+
+    /* Filter Bar Mobile */
+    .teacher-classes-page #teacher-online-classes-filter .center-filter-content {
+        padding: 12px !important;
+        gap: 10px !important;
+    }
+
+    .teacher-classes-page #teacher-online-classes-filter .center-filter-fields > *,
+    .teacher-classes-page #teacher-online-classes-filter .teacher-online-filter-field,
+    .teacher-classes-page #teacher-online-classes-filter .center-filter-search-box,
+    .teacher-classes-page #teacher-online-classes-filter .center-form-select,
+    .teacher-classes-page #teacher-online-classes-filter .center-form-date {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        flex: 1 1 100% !important;
+        box-sizing: border-box !important;
+    }
+
+    .teacher-classes-page #teacher-online-classes-filter .center-filter-actions {
+        width: 100% !important;
+        display: flex !important;
+        gap: 8px !important;
+        margin-top: 4px !important;
+    }
+
+    .teacher-classes-page #teacher-online-classes-filter .center-filter-btn-submit,
+    .teacher-classes-page #teacher-online-classes-filter .center-filter-btn-reset {
+        flex: 1 1 50% !important;
+        width: 50% !important;
+        box-sizing: border-box !important;
+    }
+
+    /* Card Heading Mobile */
+    .teacher-class-row__heading {
+        display: flex !important;
+        align-items: flex-start !important;
+        justify-content: space-between !important;
+        gap: 10px !important;
+        padding: 12px !important;
+    }
+
+    .teacher-class-row__detail-link {
+        width: auto !important;
+        min-width: 0 !important;
+        height: auto !important;
+        min-height: 32px !important;
+        padding: 6px 10px !important;
+        font-size: 12px !important;
+        white-space: nowrap !important;
+    }
+
+    /* Footer Mobile: Material full-width, Buttons 50/50 full-width */
+    .teacher-class-row__footer {
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 10px !important;
+        padding: 10px 12px !important;
+    }
+
+    .teacher-class-row__material-select-wrap {
+        width: 100% !important;
+        max-width: 100% !important;
+        flex: 1 1 100% !important;
+    }
+
+    .teacher-class-row__material-select-wrap .center-ss {
+        max-width: 100% !important;
+        flex: 1 1 auto !important;
+    }
+
+    .teacher-class-row__footer-actions {
+        width: 100% !important;
+        flex: 1 1 100% !important;
+        margin-left: 0 !important;
+        display: flex !important;
+        gap: 10px !important;
+    }
+
+    .teacher-class-row__footer-actions .teacher-class-row__join-form,
+    .teacher-class-row__footer-actions form,
+    .teacher-class-row__footer-actions > .teacher-class-row__join {
+        flex: 1 1 50% !important;
+        width: 50% !important;
+    }
+
+    .teacher-class-row__footer-actions .teacher-class-row__attendance {
+        flex: 1 1 50% !important;
+        width: 50% !important;
+    }
+}

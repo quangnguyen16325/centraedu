@@ -1,0 +1,907 @@
+.evaluation-history-page {
+    box-sizing: border-box;
+    padding-bottom: 28px;
+    font-family: Inter, system-ui, -apple-system, sans-serif;
+}
+
+.evaluation-history-page *,
+.evaluation-history-page *::before,
+.evaluation-history-page *::after {
+    box-sizing: border-box;
+}
+
+.evaluation-history-panel {
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.03);
+}
+
+.evaluation-history-panel__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 20px;
+    border-bottom: 1px solid #edf2f7;
+}
+
+.evaluation-history-panel__header h2 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    color: #0f172a;
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.evaluation-history-panel__header h2 i {
+    color: #10b981;
+}
+
+.evaluation-history-panel__header p {
+    margin: 4px 0 0;
+    color: #64748b;
+    font-size: 12px;
+}
+
+.evaluation-history-count {
+    flex: 0 0 auto;
+    padding: 5px 9px;
+    color: #475569;
+    background: #f1f5f9;
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.evaluation-history-list {
+    padding: 0 20px;
+}
+
+.evaluation-history-entry {
+    display: grid;
+    grid-template-columns: 36px minmax(0, 1fr);
+    gap: 12px;
+    padding: 16px 0;
+    border-bottom: 1px solid #edf2f7;
+}
+
+.evaluation-history-entry:last-child {
+    border-bottom: 0;
+}
+
+.evaluation-history-entry__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    color: #1E3A8A;
+    background: #f8eded;
+    border-radius: 10px;
+    font-size: 14px;
+}
+
+.evaluation-history-entry__heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.evaluation-history-transition {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    min-width: 0;
+}
+
+.evaluation-history-transition > i {
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+.evaluation-history-entry__heading time {
+    flex: 0 0 auto;
+    color: #64748b;
+    font-size: 11px;
+}
+
+.evaluation-history-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+    color: #1e293b;
+    font-size: 13px;
+}
+
+.evaluation-history-action i {
+    color: #1E3A8A;
+    font-size: 13px;
+}
+
+.evaluation-history-action.is-published i {
+    color: #059669;
+}
+
+.evaluation-history-action.is-hidden i {
+    color: #d97706;
+}
+
+.evaluation-history-action.is-spam i {
+    color: #dc2626;
+}
+
+.evaluation-history-transition {
+    margin-top: 8px;
+}
+
+.evaluation-history-transition__label {
+    color: #94a3b8;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+}
+
+.evaluation-history-transition .evaluation-moderation-status {
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.evaluation-history-entry__meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+    color: #64748b;
+    font-size: 11.5px;
+}
+
+.evaluation-history-entry__meta span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.evaluation-history-entry__actor {
+    padding: 4px 8px;
+    color: #475569;
+    background: #f8fafc;
+    border: 1px solid #edf2f7;
+    border-radius: 7px;
+}
+
+.evaluation-history-entry__actor-email {
+    padding: 4px 8px;
+    color: #94a3b8;
+    background: #fff;
+    border: 1px solid #edf2f7;
+    border-radius: 7px;
+    overflow-wrap: anywhere;
+}
+
+.evaluation-history-entry__actor-email i {
+    color: #94a3b8;
+}
+
+.evaluation-history-entry__meta i {
+    color: #10b981;
+}
+
+.evaluation-history-entry__reason {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+    margin: 10px 0 0;
+    padding: 9px 11px;
+    color: #334155;
+    background: #f8fafc;
+    border: 1px solid #edf2f7;
+    border-radius: 9px;
+    font-size: 12px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.evaluation-history-entry__reason i {
+    flex: 0 0 auto;
+    margin-top: 3px;
+    color: #64748b;
+}
+
+.evaluation-history-entry__reason.is-empty {
+    color: #94a3b8;
+    font-style: italic;
+}
+
+@media (max-width: 575.98px) {
+    .evaluation-history-panel__header {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 14px 16px;
+    }
+
+    .evaluation-history-count {
+        align-self: flex-start;
+    }
+
+    .evaluation-history-list {
+        padding: 0 14px;
+    }
+
+    .evaluation-history-entry {
+        grid-template-columns: 32px minmax(0, 1fr);
+        gap: 10px;
+        padding: 14px 0;
+    }
+
+    .evaluation-history-entry__icon {
+        width: 32px;
+        height: 32px;
+        border-radius: 9px;
+        font-size: 12px;
+    }
+
+    .evaluation-history-entry__heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 7px;
+    }
+}
+
+.session-evaluation-page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.session-evaluation-student {
+    --primary-rgb: 37, 99, 235;
+    --primary-dark: #1e40af;
+    --primary-color: #2563eb;
+    --primary-light: #60a5fa;
+}
+
+.student-lesson-date {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 64px;
+    min-height: 58px;
+    color: #1d4ed8;
+    background: #eff6ff;
+    border-radius: 10px;
+    line-height: 1.5;
+}
+
+.student-lesson-date strong {
+    font-size: 15px;
+}
+
+.student-lesson-date small {
+    font-size: 11px;
+}
+
+.session-evaluation-card .student-lesson-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 12px;
+    color: #1d4ed8;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+.student-lesson-action:hover,
+.student-lesson-action:focus-visible {
+    background: #dbeafe;
+}
+
+#student-lesson-results[aria-busy="true"] {
+    opacity: .6;
+    pointer-events: none;
+}
+
+.session-evaluation-card {
+    min-width: 0;
+    margin: 16px 0;
+    padding: 20px;
+    background: #fff;
+    border: 1px solid #dfe7ef;
+    border-radius: 14px;
+}
+
+.session-evaluation-guide {
+    margin-bottom: 16px;
+    padding: 12px 16px;
+    color: #475569;
+    background: #eff6ff;
+    border: 1px solid #dbeafe;
+    border-radius: 12px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.session-evaluation-guide summary {
+    color: #1d4ed8;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.session-evaluation-guide p {
+    margin: 8px 0 0;
+}
+
+.session-evaluation-lessons {
+    margin-bottom: 16px;
+    background: #fff;
+    border: 1px solid #dfe7ef;
+    border-radius: 14px;
+}
+
+.session-evaluation-lessons__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 16px 20px;
+    border-bottom: 1px solid #edf2f7;
+}
+
+.session-evaluation-lessons__header h2 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.session-evaluation-lessons__header i {
+    color: #2563eb;
+}
+
+.session-evaluation-lessons__header span {
+    color: #64748b;
+    font-size: 12px;
+}
+
+.session-evaluation-lessons .session-evaluation-card {
+    margin: 0 20px;
+    padding: 16px 0;
+    border: 0;
+    border-bottom: 1px solid #edf2f7;
+    border-radius: 0;
+}
+
+.session-evaluation-lessons .session-evaluation-card:last-child {
+    border-bottom: 0;
+}
+
+.session-evaluation-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+}
+
+.session-evaluation-meta span {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.student-lesson-date-range-error {
+    position: absolute;
+    top: calc(100% + 5px);
+    left: 0;
+    width: max-content;
+    max-width: min(320px, calc(100vw - 32px));
+    margin: 0;
+    color: #dc2626;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+#student-lesson-filter .center-filter-field {
+    display: block !important;
+    position: relative;
+}
+
+.student-lesson-date-range-error[hidden] {
+    display: none !important;
+}
+
+#student-lesson-filter.has-date-range-error {
+    margin-bottom: 20px !important;
+}
+
+@media (min-width: 768px) {
+    #student-lesson-filter.has-date-range-error .center-filter-content {
+        padding-bottom: 36px !important;
+    }
+}
+
+@media (max-width: 767px) {
+    .student-lesson-date-range-error {
+        position: static;
+        width: auto;
+        max-width: 100%;
+        margin-top: 6px;
+    }
+}
+
+.session-evaluation-student .center-form-date-visible[aria-invalid="true"] {
+    border-color: #ef4444 !important;
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, .1);
+}
+
+.session-evaluation-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.session-evaluation-heading > div {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+.session-evaluation-card h2 {
+    margin: 0 0 8px;
+    overflow-wrap: anywhere;
+    font-size: 16px;
+}
+
+.session-evaluation-heading p,
+.session-evaluation-help {
+    margin: 8px 0;
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.session-evaluation-status {
+    padding: 5px 8px;
+    color: #047857;
+    font-size: 12px;
+    background: #ecfdf5;
+    border-radius: 6px;
+}
+
+.session-evaluation-card summary {
+    padding: 10px 0;
+    color: #2563eb;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.session-evaluation-form {
+    display: grid;
+    gap: 12px;
+    padding-top: 12px;
+    font-family: inherit;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.session-evaluation-form textarea,
+.evaluation-moderation-form input[name="reason"] {
+    width: 100%;
+    min-width: 0;
+    padding: 9px 12px;
+    font: inherit;
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+}
+
+.session-evaluation-form textarea {
+    resize: vertical;
+    font-size: 13px;
+    line-height: 1.5;
+    padding: 7px 10px;
+}
+
+.session-evaluation-card .student-lesson-availability > summary {
+    padding: 6px 0 0;
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 400;
+    list-style: none;
+}
+
+.student-lesson-availability > summary span {
+    color: #2563eb;
+}
+
+.student-lesson-availability > summary::-webkit-details-marker {
+    display: none;
+}
+
+.session-evaluation-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    justify-self: end;
+    gap: 8px;
+    margin-top: 0;
+    padding: 6px 12px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 20px;
+    color: #fff;
+    background: #2563eb;
+    border: 0;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.session-evaluation-text {
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.student-lesson-score {
+    width: 100%;
+    max-width: 340px;
+}
+
+.student-lesson-score .center-form-select__button {
+    height: 36px;
+}
+
+.student-lesson-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.student-lesson-field {
+    display: grid;
+    gap: 6px;
+    min-width: 0;
+}
+
+.student-lesson-field > label {
+    margin: 0;
+    color: #475569;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.student-lesson-field small {
+    display: inline-block;
+    color: #64748b;
+    font-size: 11px;
+    font-weight: 400;
+}
+
+@media (max-width: 767px) {
+    .student-lesson-fields {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+.evaluation-bulk-toolbar {
+    position: sticky;
+    top: 72px;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px 16px;
+    margin-bottom: 12px;
+    border: 1px solid #dfe7ef;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 4px 12px #0f172a12;
+}
+
+.evaluation-bulk-toolbar[hidden] {
+    display: none;
+}
+
+.evaluation-bulk-toolbar > span {
+    flex: 1 1 200px;
+    color: #475569;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.evaluation-moderation-dialog {
+    width: min(520px, calc(100% - 32px));
+    max-height: calc(100dvh - 32px);
+    padding: 0;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    overflow: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    color: #0f172a;
+    box-shadow: 0 24px 60px #0f172a26;
+}
+
+.evaluation-moderation-dialog::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+}
+
+.evaluation-moderation-dialog::backdrop {
+    background: #0f172a80;
+}
+
+.evaluation-moderation-form {
+    margin: 0;
+}
+
+.evaluation-dialog-header {
+    padding: 20px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.evaluation-dialog-header h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.evaluation-dialog-header p {
+    margin: 6px 0 0;
+    color: #64748b;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.evaluation-dialog-body {
+    display: grid;
+    gap: 18px;
+    padding: 20px;
+}
+
+.evaluation-moderation-field {
+    min-width: 0;
+}
+
+.evaluation-moderation-field-error {
+    display: block;
+    margin-top: 6px;
+    color: #dc2626;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+.evaluation-moderation-field-error[hidden] {
+    display: none;
+}
+
+.evaluation-moderation-reason {
+    display: grid;
+    gap: 6px;
+    margin: 0;
+    color: #475569;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.evaluation-moderation-reason textarea {
+    width: 100%;
+    min-height: 88px;
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    color: #334155;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.5;
+    resize: vertical;
+}
+
+.evaluation-moderation-dialog .center-form-select__button[aria-invalid="true"],
+.evaluation-moderation-reason textarea[aria-invalid="true"] {
+    border-color: #ef4444 !important;
+    background: #fef2f2 !important;
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, .08) !important;
+}
+
+.evaluation-dialog-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 14px 20px;
+    background: #f8fafc;
+    border-top: 1px solid #e2e8f0;
+}
+
+.evaluation-moderation-dialog .center-form-select__button,
+.evaluation-dialog-footer button,
+.evaluation-bulk-toolbar button,
+.evaluation-review-tools .center-filter-btn-reset {
+    height: 38px;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+.evaluation-dialog-body .center-form-select__button {
+    height: 42px;
+}
+
+.evaluation-moderation-form [data-moderation-submit]:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.evaluation-moderation-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding-top: 12px;
+    font-size: 12px;
+}
+
+.evaluation-review-selection,
+.evaluation-review-tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.evaluation-moderation-actions label,
+.evaluation-overview-panel__header > label {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin: 0;
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.evaluation-moderation-actions input[type="checkbox"],
+.evaluation-overview-panel__header input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    accent-color: var(--primary-color, #1E3A8A);
+}
+
+@media (max-width: 575.98px) {
+    .evaluation-dialog-header,
+    .evaluation-dialog-body {
+        padding: 16px;
+    }
+
+    .evaluation-dialog-footer {
+        padding: 12px 16px;
+    }
+
+    .evaluation-dialog-footer button,
+    .evaluation-bulk-toolbar button {
+        flex: 1;
+    }
+
+    .evaluation-bulk-toolbar > span,
+    .evaluation-review-selection,
+    .evaluation-review-tools {
+        flex-basis: 100%;
+    }
+
+    .evaluation-review-tools .center-filter-btn-reset {
+        flex: 1;
+    }
+}
+
+.evaluation-moderation-status {
+    padding: 4px 7px;
+    color: #475569;
+    background: #f1f5f9;
+    border-radius: 6px;
+}
+
+.evaluation-moderation-status.is-published {
+    color: #047857;
+    background: #ecfdf5;
+}
+
+.evaluation-moderation-status.is-hidden {
+    color: #b45309;
+    background: #fffbeb;
+}
+
+.evaluation-moderation-status.is-spam {
+    color: #b91c1c;
+    background: #fef2f2;
+}
+
+@media (max-width: 575px) {
+    .session-evaluation-heading {
+        display: grid;
+        grid-template-columns: 56px minmax(0, 1fr);
+        column-gap: 8px;
+        row-gap: 4px;
+        align-items: flex-start;
+    }
+
+    .session-evaluation-heading > div {
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    .session-evaluation-heading .student-lesson-date {
+        grid-column: 1;
+        grid-row: 1 / span 2;
+    }
+
+    .session-evaluation-heading .session-evaluation-status {
+        grid-column: 2;
+        grid-row: 2;
+        justify-self: start;
+        margin: 0;
+        font-size: 11px;
+        white-space: nowrap;
+    }
+
+    .student-lesson-date {
+        flex-basis: 56px;
+        min-height: 52px;
+    }
+
+    .session-evaluation-meta {
+        gap: 3px 8px;
+    }
+
+    .session-evaluation-card h2 {
+        font-size: 14px;
+        margin-bottom: 4px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .session-evaluation-heading p {
+        margin: 0;
+        font-size: 12px;
+    }
+
+    .session-evaluation-meta span {
+        white-space: nowrap;
+    }
+
+    .session-evaluation-lessons .session-evaluation-card {
+        margin: 0 14px;
+        padding: 12px 0;
+    }
+
+    .session-evaluation-page {
+        padding: 12px;
+    }
+
+    .session-evaluation-card {
+        padding: 14px;
+    }
+
+    .session-evaluation-button {
+        width: 100%;
+    }
+}

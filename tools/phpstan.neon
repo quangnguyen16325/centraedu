@@ -1,0 +1,89 @@
+includes:
+    - phpstan-baseline.neon
+
+parameters:
+    level: 3
+    paths:
+        - ../app
+    excludePaths:
+        - ../app/Console/Kernel.php
+        - ../app/Exceptions/Handler.php
+        - ../app/Http/Kernel.php
+    stubFiles:
+        - stubs/Carbon.stub.php
+        - stubs/QueryBuilder.stub.php
+        - stubs/S3Client.stub.php
+        - stubs/StreamedResponse.stub.php
+        - stubs/DB.stub.php
+        - stubs/Storage.stub.php
+        - stubs/Broadcast.stub.php
+        - stubs/Session.stub.php
+        - stubs/URL.stub.php
+        - stubs/Collection.stub.php
+        - stubs/EloquentBuilder.stub.php
+        - stubs/EloquentCollection.stub.php
+        - stubs/Filesystem.stub.php
+        - stubs/LengthAwarePaginator.stub.php
+        - stubs/Model.stub.php
+        - stubs/PersonalAccessToken.stub.php
+    ignoreErrors:
+        # Laravel-specific dynamic facade and query builder calls
+        - '#Call to an undefined method Illuminate\\Database\\Query\\Builder#'
+        - '#Call to static method .* on an unknown class DB\.#'
+        - '#Call to static method .* on an unknown class Session\.#'
+        - '#Call to static method .* on an unknown class URL\.#'
+        - '#Call to an undefined static method Illuminate\\Support\\Facades\\DB::#'
+        - '#Call to an undefined static method Illuminate\\Support\\Facades\\Storage::#'
+        - '#Call to an undefined static method Illuminate\\Support\\Facades\\Session::#'
+        # Request magic properties - dynamic in Laravel
+        - '#Access to an undefined property Illuminate\\Http\\Request::\$#'
+        # Model dynamic database columns
+        - '#Access to an undefined property Illuminate\\Database\\Eloquent\\Model.*::\$#'
+        - '#Access to an undefined property App\\Entity\\[a-zA-Z0-9_\\]+::\$#'
+        - '#Access to an undefined property Illuminate\\Support\\Optional::\$#'
+        # compact() variables checked at runtime
+        - '#Call to function compact\(\) contains (possibly )?undefined variable#'
+        -
+            identifier: missingType.iterableValue
+        -
+            identifier: missingType.generics
+        # Blade / dynamic scope variables
+        - '#Variable \$.*might not be defined\.#'
+        # Auth::user() concrete properties
+        - '#Access to an undefined property Illuminate\\Contracts\\Auth\\Authenticatable::\$#'
+        - '#Call to an undefined method Illuminate\\Contracts\\Auth\\Factory::user\(\)#'
+        # CarbonPeriod is iterable at runtime
+        - '#Argument of an invalid type Carbon\\CarbonPeriod supplied for foreach#'
+        # Concrete Laravel implementations behind contracts
+        - '#Call to an undefined method Illuminate\\Contracts\\Session\\Session::flash\(\)#'
+        - '#Access to protected property Illuminate\\Http\\Request::\$content#'
+        - '#Call to an undefined method Laravel\\Socialite\\Contracts\\Provider::stateless\(\)#'
+        # Optional third-party Zalo SDK (not installed via Composer)
+        - '#Instantiated class Zalo\\#'
+        - '#Call to method .* on an unknown class Zalo\\#'
+        - '#Access to constant .* on an unknown class Zalo\\#'
+        # Global Helper alias loaded via classmap
+        - '#Call to static method .* on an unknown class Helper#'
+        # AuthServiceProvider $policies covariance
+        - '#PHPDoc type array<string, string> of property App\\Providers\\AuthServiceProvider::\$policies is not covariant#'
+        # DTO new static() pattern
+        - '#Unsafe usage of new static\(\)#'
+        # Legacy Eloquent collection/model return shapes
+        - '#Access to an undefined property App\\Entity\\[a-zA-Z0-9_\\]+\|\(?Illuminate\\Database\\Eloquent\\Collection.*\)?::\$#'
+        - '#should return Illuminate\\Database\\Eloquent\\Collection but returns Illuminate\\Support\\Collection#'
+        - '#Call to an undefined method App\\Entity\\File::#'
+        - '#Access to an undefined property \(Illuminate\\Database\\Eloquent\\Collection&iterable.*\)\|Illuminate\\Database\\Eloquent\\Model::\$#'
+        # Dynamic stdClass / raw DB query objects
+        - '#Variable \$[a-zA-Z0-9_]+ in isset\(\) always exists and is not nullable\.$#'
+        - '#Cannot access property \$[a-zA-Z0-9_]+ on array.*\|bool#'
+        - '#Access to an undefined property object::\$[a-zA-Z0-9_]+#'
+        - '#Illuminate\\Support\\Collection<int, stdClass> does not accept object#'
+        - '#should return .* but returns Illuminate\\Contracts\\View\\View#'
+        - '#should return .* but returns Illuminate\\Http\\RedirectResponse#'
+        - '#Constructor of class .* has an unused parameter#'
+        - '#PHPDoc tag @param for parameter .* is not subtype of native type#'
+        - '#PHPDoc tag @return with type .* is not subtype of native type#'
+        - '#Cannot access property \$[a-zA-Z0-9_]+ on array<string, mixed>\|object#'
+        - '#Call to an undefined method App\\Controller\\Admin\\CacheController::#'
+        - '#Method App\\Controller\\Admin\\CacheController::.* invoked with 1 parameter, 0 required#'
+    reportUnmatchedIgnoredErrors: false
